@@ -75,6 +75,18 @@ return {
             vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf }), { bufnr = args.buf })
           end, "Toggle inlay hints")
 
+          -- TypeScript import helpers (<leader>o is taken by fzf symbols)
+          local ts_client = vim.lsp.get_client_by_id(args.data.client_id)
+          if ts_client and ts_client.name == "ts_ls" then
+            local function ts_action(kind)
+              return function()
+                vim.lsp.buf.code_action({ context = { only = { kind }, diagnostics = {} }, apply = true })
+              end
+            end
+            map("<leader>I", ts_action("source.addMissingImports.ts"), "Add all missing imports")
+            map("<leader>O", ts_action("source.organizeImports"), "Organize imports")
+          end
+
           -- Replaces ALE's fix_on_save for Ruby (standardrb via ruby-lsp)
           local client = vim.lsp.get_client_by_id(args.data.client_id)
           if client and client.name == "ruby_lsp" then

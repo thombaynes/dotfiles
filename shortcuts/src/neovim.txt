@@ -42,6 +42,8 @@ gri | Implementation
 gO | Document symbols
 [d / ]d | Prev / next diagnostic
 <leader>d | Line diagnostics
+<leader>I | Add all missing imports (TypeScript)
+<leader>O | Organize imports (TypeScript)
 
 ## Git (gitsigns)
 ]c / [c | Next / prev hunk

@@ -7,9 +7,6 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 | Key         | Action               | Key         | Action                                |
 | ----------- | -------------------- | ----------- | ------------------------------------- |
 | `<leader>p` | Find files (fzf-lua) | `<leader>o` | Find symbols / classes (fzf-lua, LSP) |
-| `<leader>/` | Search project text (fzf-lua) | `<leader>*` | Search project for word under cursor (fzf-lua) |
-| `<leader>b` | Find open buffers (fzf-lua) | `<leader>.` | Find recent files (fzf-lua) |
-| `<leader>'` | Resume last fzf search (fzf-lua) | `<leader><leader>` | Toggle last buffer |
 | `<leader>e` | Toggle file tree     | `<leader>?` | Show buffer keymaps                   |
 | `<leader>-` | Maximise window      | `<leader>=` | Equalise windows                      |
 
@@ -18,7 +15,7 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 | Key          | Action                                                                                   | Key          | Action                                                              |
 | ------------ | ---------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------- |
 | `<leader>rm` | Toggle in-buffer markdown preview (render-markdown)                                      | `<leader>rb` | Open / close live markdown preview in the browser (renders mermaid) |
-| `<leader>rh` | Render the Helm chart template in a split (yaml; prompts for a values-*.yaml if several) | `<leader>rp` | Render the mermaid block under the cursor (or a .mmd file) with mmdc and open it in Preview |
+| `<leader>rh` | Render the Helm chart template in a split (yaml; prompts for a values-*.yaml if several) |              |                                                                     |
 
 ## Tabs
 
@@ -39,13 +36,14 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 
 ## LSP
 
-| Key         | Action                 | Key         | Action                |
-| ----------- | ---------------------- | ----------- | --------------------- |
-| `gd`        | Go to definition       | `gD`        | Go to type definition |
-| `K`         | Hover docs             | `grn`       | Rename                |
-| `gra`       | Code action            | `grr`       | References            |
-| `gri`       | Implementation         | `gO`        | Document symbols      |
-| `[d` / `]d` | Prev / next diagnostic | `<leader>d` | Line diagnostics      |
+| Key         | Action                               | Key         | Action                        |
+| ----------- | ------------------------------------ | ----------- | ----------------------------- |
+| `gd`        | Go to definition                     | `gD`        | Go to type definition         |
+| `K`         | Hover docs                           | `grn`       | Rename                        |
+| `gra`       | Code action                          | `grr`       | References                    |
+| `gri`       | Implementation                       | `gO`        | Document symbols              |
+| `[d` / `]d` | Prev / next diagnostic               | `<leader>d` | Line diagnostics              |
+| `<leader>I` | Add all missing imports (TypeScript) | `<leader>O` | Organize imports (TypeScript) |
 
 ## Git (gitsigns)
 
@@ -63,7 +61,7 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 | ----------------- | ------------------------------------ | ----------- | --------------------------------------------------- |
 | `<leader>c`       | Toggle autocomplete (off by default) | `<C-space>` | Open completion menu by hand                        |
 | `<C-n>` / `<C-p>` | Select next / prev item              | `<C-y>`     | Accept item                                         |
-| `<C-e>`           | Hide menu                            | `<leader>f` | Format file (prettier if the project has a config, else the LSP, e.g. standardrb for Ruby) |
+| `<C-e>`           | Hide menu                            | `<leader>f` | Format file (prettier, if the project has a config) |
 
 ## Testing (neotest)
 
