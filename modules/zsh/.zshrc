@@ -98,3 +98,7 @@ test -r ~/.zshrc.local && source ~/.zshrc.local
 
 # Aliases from an old dotfiles setup in ~/.zshrc.local would hide the ll abbreviation and the code script (modules/bin)
 unalias ll code 2>/dev/null
+
+# ~/.zshrc.local can prepend Homebrew to PATH again (the work dotfiles tool does), so put the nodenv and rbenv shims
+# back in front of Homebrew's node and ruby (same line as the end of .zprofile)
+path=(${NODENV_ROOT:-$HOME/.nodenv}/shims(N/) ${RBENV_ROOT:-$HOME/.rbenv}/shims(N/) $path)

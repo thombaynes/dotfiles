@@ -42,3 +42,9 @@ fi
 
 # Machine-specific settings that don't belong in the repo (setup.sh moves an existing ~/.zprofile here)
 test -r ~/.zprofile.local && source ~/.zprofile.local
+
+# nodenv and rbenv shims go ahead of Homebrew's (and asdf's) node and ruby. `nodenv init` and `rbenv init` (in .zshrc)
+# won't move them if they are already on PATH, which is the case in tmux panes and nested shells. The dedupe
+# (typeset -U above) keeps this first copy. This is last so nothing above (e.g. a brew shellenv in .zprofile.local)
+# can put brew's node back in front
+path=(${NODENV_ROOT:-$HOME/.nodenv}/shims(N/) ${RBENV_ROOT:-$HOME/.rbenv}/shims(N/) $path)
