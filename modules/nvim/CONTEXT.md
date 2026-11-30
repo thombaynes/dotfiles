@@ -24,6 +24,7 @@ nvim/
     │   ├── autocmds.lua   Autocommands: resize splits, spell check commits, restore cursor, trim trailing whitespace, highlight yanks, reload files changed outside nvim.
     │   ├── helm.lua       Renders a Helm chart with `helm template` into a scratch split. Finds the chart by walking up to `Chart.yaml`, and passes a `values-*.yaml` from beside it (prompts if several). Needs `helm`.
     │   ├── mermaid.lua    Renders a mermaid block (or a whole `.mmd` file) to a PNG with `mmdc` and opens it in Preview. Needs mermaid-cli, plus a one-off headless Chrome install (see the file header).
+    │   ├── images.lua     Opens image files (png, jpg, gif, webp, pdf...) in Preview instead of loading them as text.
     │   └── lazy.lua       Bootstraps lazy.nvim and imports every spec in lua/plugins/.
     └── plugins/         One lazy.nvim spec per file; a plugin's own keys live beside it.
         ├── beacon.lua     Flashes the cursor line after a jump.

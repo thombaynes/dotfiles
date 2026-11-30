@@ -5,6 +5,7 @@ require("config.keymaps")
 require("config.autocmds")
 require("config.helm")
 require("config.mermaid")
+require("config.images")
 
 -- Plugin manager (lazy.nvim); plugin specs live in lua/plugins/
 require("config.lazy")
