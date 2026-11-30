@@ -17,14 +17,13 @@ info "Setting default applications using duti..."
 # Bundle IDs aren't case-sensitive, so compare the current one without case
 shopt -s nocasematch
 
-# Counts the apps skipped and the defaults that failed. The loop reads from a process substitution, not a pipe, so it can set this
+# Counts the defaults that failed. The loop reads from a process substitution, not a pipe, so it can set this
 PROBLEMS=0
 
 while read fn; do
     # duti -s fails for an app that isn't installed, and a dry run can't tell that from a different default app
     if [ -z "$(mdfind "kMDItemCFBundleIdentifier == '$fn'" | head -1)" ]; then
-        substep_error "$fn is not installed, so its extensions were skipped."
-        PROBLEMS=$((PROBLEMS + 1))
+        substep_info "$fn is not installed, so its extensions were skipped."
         continue
     fi
     while read -r ext || [ -n "$ext" ]; do
@@ -45,5 +44,5 @@ shopt -u nocasematch
 if [ "$PROBLEMS" -eq 0 ]; then
     success "Successfully set all default applications."
 else
-    error "Finished, but $PROBLEMS skipped or failed. See the errors above."
+    error "Finished, but $PROBLEMS failed. See the errors above."
 fi
