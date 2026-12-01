@@ -18,12 +18,12 @@ fi
 info "Setting up zsh..."
 
 for file in .zprofile .zshrc; do
-    # An existing file is machine-specific (work tools and the like): keep it as the .local file the repo's copy sources
-    if [ -f "$HOME/$file" ] && [ ! -h "$HOME/$file" ] && [ ! -e "$HOME/$file.local" ]; then
+    # An existing file (often just an installer's line, like brew's) is set aside as a .bak, which nothing sources
+    if [ -f "$HOME/$file" ] && [ ! -h "$HOME/$file" ] && [ ! -e "$HOME/$file.bak" ]; then
         if dry_run; then
-            would "move existing ~/$file to ~/$file.local"
+            would "move existing ~/$file to ~/$file.bak"
         else
-            mv "$HOME/$file" "$HOME/$file.local" && substep_success "Moved existing ~/$file to ~/$file.local"
+            mv "$HOME/$file" "$HOME/$file.bak" && substep_success "Moved existing ~/$file to ~/$file.bak"
         fi
     fi
     symlink "$SOURCE/$file" "$HOME/$file"
@@ -32,6 +32,9 @@ done
 # The starship prompt reads its config from ~/.config
 make_dir "$HOME/.config"
 symlink "$SOURCE/starship.toml" "$HOME/.config/starship.toml"
+
+# asdf reads its global tool versions from here
+symlink "$SOURCE/.tool-versions" "$HOME/.tool-versions"
 
 set_zsh_shell() {
     if [ ! -x "$ZSH_PATH" ]; then

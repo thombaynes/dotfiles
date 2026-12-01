@@ -93,12 +93,12 @@ bindkey '^[[B' $down '^[OB' $down '^N' $down
 unset up down
 unfunction _plugin
 
-# Machine-specific settings that don't belong in the repo (setup.sh moves an existing ~/.zshrc here)
+# Machine-specific settings that don't belong in the repo. Written by hand: setup.sh sets an existing ~/.zshrc aside as ~/.zshrc.bak
 test -r ~/.zshrc.local && source ~/.zshrc.local
 
 # Aliases from an old dotfiles setup in ~/.zshrc.local would hide the ll abbreviation and the code script (modules/bin)
 unalias ll code 2>/dev/null
 
 # ~/.zshrc.local can prepend Homebrew to PATH again (the work dotfiles tool does), so put the nodenv and rbenv shims
-# back in front of Homebrew's node and ruby (same line as the end of .zprofile)
-path=(${NODENV_ROOT:-$HOME/.nodenv}/shims(N/) ${RBENV_ROOT:-$HOME/.rbenv}/shims(N/) $path)
+# back in front of Homebrew's node and ruby (same file as the end of .zprofile)
+source $ZSH_CONFIG/.zsh-path-shims

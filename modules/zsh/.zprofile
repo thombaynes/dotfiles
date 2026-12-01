@@ -1,6 +1,9 @@
 # Login shells (every new terminal tab and tmux pane on macOS): PATH and environment. Interactive setup is in .zshrc.
 # PATH lives here rather than .zshenv because macOS's /etc/zprofile reorders PATH after .zshenv runs.
 
+# Folder of this file in the repo (it is symlinked into ~), so its neighbours can be sourced
+ZSH_CONFIG=${${(%):-%x}:A:h}
+
 test -x /opt/homebrew/bin/brew && eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # Keep PATH entries unique, so nested shells don't stack duplicates
@@ -40,11 +43,6 @@ if [[ -r ~/.config/dotfiles/profile.sh ]]; then
     export HOME_REPO SSH_KEY
 fi
 
-# Machine-specific settings that don't belong in the repo (setup.sh moves an existing ~/.zprofile here)
-test -r ~/.zprofile.local && source ~/.zprofile.local
-
-# nodenv and rbenv shims go ahead of Homebrew's (and asdf's) node and ruby. `nodenv init` and `rbenv init` (in .zshrc)
-# won't move them if they are already on PATH, which is the case in tmux panes and nested shells. The dedupe
-# (typeset -U above) keeps this first copy. This is last so nothing above (e.g. a brew shellenv in .zprofile.local)
-# can put brew's node back in front
-path=(${NODENV_ROOT:-$HOME/.nodenv}/shims(N/) ${RBENV_ROOT:-$HOME/.rbenv}/shims(N/) $path)
+# nodenv and rbenv shims go first on PATH. This is last so nothing above (e.g. a brew shellenv in .zprofile.local) can
+# put brew's node back in front
+source $ZSH_CONFIG/.zsh-path-shims
