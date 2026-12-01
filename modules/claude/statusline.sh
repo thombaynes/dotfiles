@@ -3,7 +3,7 @@
 # Claude Code pipes session JSON on stdin; whatever we print becomes the status line.
 
 # Quality degrades with absolute tokens, not window percentage, so a 1M window
-# gets no extra headroom. Green until WARN_TOKENS, yellow until LIMIT_TOKENS,
+# gets no extra headroom. Green until WARN_TOKENS, amber until LIMIT_TOKENS,
 # red after that.
 WARN_TOKENS=120000
 LIMIT_TOKENS=150000
@@ -15,9 +15,10 @@ TOKENS_PER_CELL=10000
 BUDGET_CELLS=$((LIMIT_TOKENS / TOKENS_PER_CELL))
 BAR_CELLS=$((BUDGET_CELLS + 1))
 
-COLOR_GREEN=32
-COLOR_YELLOW=33
-COLOR_RED=31
+# True-colour (R;G;B), brighter than the terminal's own ANSI colours. Green is cyberdream's, as used in nvim and tmux
+COLOR_GREEN='38;2;94;255;108'   # #5eff6c
+COLOR_YELLOW='38;2;255;201;51'  # #ffc933, golden amber
+COLOR_RED='38;2;255;64;64'      # #ff4040, alarming red
 
 input=$(cat)
 

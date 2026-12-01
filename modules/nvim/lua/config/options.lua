@@ -55,4 +55,4 @@ opt.wildmode = { "longest:full", "full" }
 
 -- Yank and paste through the system clipboard: set up in clipboard.lua (debounced, to keep key repeat fast)
 
--- The colourscheme is set by plugins/tokyonight.lua, because it has to be installed first
+-- The colourscheme is set by plugins/cyberdream.lua, because it has to be installed first

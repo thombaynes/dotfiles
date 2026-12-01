@@ -7,3 +7,6 @@ macos-option-as-alt = left
 adjust-cursor-height = 20%
 # Ghostty draws box-drawing characters itself, so tmux's "heavy" pane borders look thin. Thicken them by 100% (tune to taste).
 adjust-box-thickness = 100%
+# Nudge any text colour that is too close to its background (dim ANSI blues, greys in tmux and nvim) until it reaches this
+# contrast ratio. 1 is off, 4.5 is WCAG AA, 21 is black on white. Tune to taste
+minimum-contrast = 4.5

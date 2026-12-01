@@ -41,7 +41,7 @@ nvim/
         ├── markdown-preview.lua  markdown-preview.nvim: live browser preview that renders mermaid. Needs node for its build step.
         ├── render-markdown.lua   render-markdown.nvim: in-buffer rendering. Off until toggled; mermaid stays as code.
         ├── tmux-navigator.lua  Moves between nvim splits and tmux panes. Pairs with the `is_vim` bindings in `modules/tmux/.tmux.conf`.
-        ├── tokyonight.lua Colourscheme for nvim.
+        ├── cyberdream.lua Colourscheme for nvim (cyberdream: neutral dark with neon accents).
         ├── treesitter.lua Parsers for Ruby, JS/TS, JSON (needed by neotest) and markdown (needed by render-markdown), and treesitter highlighting for the non-markdown ones (nvim starts it for markdown itself). Needs `tree-sitter-cli` (Brewfile) to compile parsers.
         └── which-key.lua  Popup of available keys after a prefix, plus a buffer-local keymap list.
 ```
