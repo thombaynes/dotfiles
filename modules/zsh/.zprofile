@@ -43,6 +43,5 @@ if [[ -r ~/.config/dotfiles/profile.sh ]]; then
     export HOME_REPO SSH_KEY
 fi
 
-# nodenv and rbenv shims go first on PATH. This is last so nothing above (e.g. a brew shellenv in .zprofile.local) can
-# put brew's node back in front
-source $ZSH_CONFIG/.zsh-path-shims
+# nodenv and rbenv shims go first on PATH. This is last so nothing above can put brew's node back in front
+source $ZSH_CONFIG/shims/.zsh-path-shims

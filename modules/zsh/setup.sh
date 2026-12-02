@@ -33,8 +33,12 @@ done
 make_dir "$HOME/.config"
 symlink "$SOURCE/starship.toml" "$HOME/.config/starship.toml"
 
-# asdf reads its global tool versions from here
-symlink "$SOURCE/.tool-versions" "$HOME/.tool-versions"
+# Runtime versions (see shims/CONTEXT.md). asdf reads its global tool versions from ~/.tool-versions. rbenv global and
+# nodenv global write their version files with a plain redirect, which follows the link, so changes show up in the repo
+symlink "$SOURCE/shims/.tool-versions" "$HOME/.tool-versions"
+make_dir "$HOME/.rbenv" "$HOME/.nodenv"
+symlink "$SOURCE/shims/rbenv_version" "$HOME/.rbenv/version"
+symlink "$SOURCE/shims/nodenv_version" "$HOME/.nodenv/version"
 
 set_zsh_shell() {
     if [ ! -x "$ZSH_PATH" ]; then

@@ -101,4 +101,4 @@ unalias ll code 2>/dev/null
 
 # ~/.zshrc.local can prepend Homebrew to PATH again (the work dotfiles tool does), so put the nodenv and rbenv shims
 # back in front of Homebrew's node and ruby (same file as the end of .zprofile)
-source $ZSH_CONFIG/.zsh-path-shims
+source $ZSH_CONFIG/shims/.zsh-path-shims

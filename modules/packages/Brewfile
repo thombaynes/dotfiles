@@ -14,7 +14,7 @@ cask "ngrok"                # Local dev can be shared
 brew "openjdk@21"           # Needed by node openapitools (openapi-generator-cli) that generate clients, e.g. core-authorization/client. Keg-only: brew info says how to symlink it so /usr/bin/java finds it
 
 # General
-brew "asdf"                 # Version manager for other tools. Its shims go on the PATH in zsh/.zsh-path-shims
+brew "asdf"                 # Version manager for other tools. Its shims go on the PATH in zsh/shims/.zsh-path-shims
 brew "awscli"               # For AWS apps
 brew "coreutils"            # Used to bring in a bunch of Linux utilities and make things more Linux like
 brew "curl"                 # Great for one off API calls

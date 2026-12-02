@@ -17,7 +17,6 @@ The login shell, set up to feel like fish. `.zprofile` and `.zshrc` are symlinke
 - **Command**: a bash script in `bin/` (re-run `bin/setup.sh` to link it), so it works in every shell. Add it to the Scripts section of `shortcuts/src/zsh.txt` and run `shortcuts/generate.sh`.
 - **Environment variable or `PATH` entry**: `.zprofile`. It runs for login shells, which is every terminal tab and tmux pane on macOS. It is not `.zshenv` because macOS's `/etc/zprofile` reorders `PATH` after `.zshenv`.
 - **Alias, option, key binding**: `.zshrc`. Bindings must come before the plugins are loaded, because zsh-syntax-highlighting wraps the widgets that exist when it loads.
-- **Machine-specific settings** (work tools and the like): `~/.zprofile.local` or `~/.zshrc.local`, sourced last, not in the repo, and written by hand. `setup.sh` sets an existing `~/.zprofile` or `~/.zshrc` aside as `~/.zprofile.bak` or `~/.zshrc.bak` before linking. Nothing sources the `.bak` files, so check them for anything worth keeping, then delete them.
 
 ## Folder structure
 
@@ -27,10 +26,14 @@ zsh/
 ├── .zshrc               Interactive shells: history, options, nodenv/rbenv, completion, key bindings, starship, plugins.
 ├── abbreviations.list   Every abbreviation, one `name expansion` per line.
 ├── abbreviations.zsh    Reads the list and binds Space/Enter to expand it. Sourced by `.zshrc`.
-├── .zsh-path-shims      Puts the nodenv, rbenv and asdf shims first on `PATH` (in that order). Sourced last.
-├── .tool-versions       asdf's global tool versions. Symlinked to `~/.tool-versions`.
+├── shims/               Runtime version managers (rbenv, nodenv, asdf). Has its own `CONTEXT.md`: read it before adding a runtime.
+│   ├── .zsh-path-shims  Puts the nodenv, rbenv and asdf shims first on `PATH` (in that order). Sourced last by `.zprofile` and `.zshrc`.
+│   ├── .tool-versions   asdf's global tool versions. Symlinked to `~/.tool-versions`.
+│   ├── rbenv_version    The global Ruby. Symlinked to `~/.rbenv/version`; `rbenv global` writes through the link.
+│   ├── nodenv_version   The global Node. Symlinked to `~/.nodenv/version`; `nodenv global` writes through the link.
+│   └── CONTEXT.md       How the runtime managers are split, and how to add one.
 ├── CONTEXT.md           This file.
 ├── starship.toml        Prompt config (full path in the directory module). Symlinked to `~/.config/starship.toml`.
-└── setup.sh             Symlinks `.zprofile`, `.zshrc` and `.tool-versions` into `~` and `starship.toml` into `~/.config`, and makes the package manager's zsh (brew or MacPorts, not `/bin/zsh`) the login shell, adding it to `/etc/shells` first.
+└── setup.sh             Symlinks `.zprofile` and `.zshrc` into `~`, `starship.toml` into `~/.config`, and the `shims/` version files into `~`, `~/.rbenv` and `~/.nodenv`, and makes the package manager's zsh (brew or MacPorts, not `/bin/zsh`) the login shell, adding it to `/etc/shells` first.
 ```
 
