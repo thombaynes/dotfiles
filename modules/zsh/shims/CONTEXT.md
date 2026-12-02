@@ -8,3 +8,7 @@ Things that are less frequent in use (and in the number of shims available) use 
 
 If adding a new plugin or runtime, ask the user how frequently it is going to be used. Based on that, and a search of different options, suggest alternatives. Don't be pushy.
 
+
+## Python
+
+Python is managed by `uv` (in `modules/packages/`), which needs no shims: `uv tool install` and `uv python install` put their commands in `~/.local/bin`, which is already on the `PATH`, and project environments are used with `uv run` or by activating `.venv`.

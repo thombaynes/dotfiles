@@ -28,7 +28,9 @@ terraform-1.17
 tmux
 ttf-nerd-fonts-symbols
 tree-sitter-cli
+uv
 wget
+yt-dlp
 zsh
 zsh-autosuggestions
 zsh-history-substring-search

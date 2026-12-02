@@ -33,6 +33,7 @@ brew "ripgrep"              # MacOS grep is slooooow. This installs rg in the pa
 brew "mas"                  # For installing App store apps (see bottom of this file)
 brew "hashicorp/tap/terraform" # Infrastructure as code. One version, no version manager
 brew "tree-sitter-cli"      # Compiles treesitter parsers for nvim (neotest needs the Ruby one)
+brew "uv"                   # Python: installs tools (uv tool install), project dependencies and Python versions. Needs no shims, see zsh/shims/CONTEXT.md. Trying out manim
 brew "neovim"               # Editor. Config lives in nvim; `vi` is aliased to nvim in zsh/.zshrc
 brew "nmap"                 # Network Utility
 brew "postgresql"           # Great DB
@@ -40,6 +41,7 @@ brew "redis"                # Great caching and sub tool
 brew "ssh-copy-id"          # Utility for SSH keys
 brew "tmux"                 # Terminal window manager. Will have a growing config file in this repo
 brew "wget"                 # Utility for retrieving files
+brew "yt-dlp"               # Downloads video and audio from YouTube and other sites (the maintained fork of youtube-dl)
 brew "zsh"                  # The login shell, newer than the one macOS ships. zsh/setup.sh makes it the login shell
 brew "zsh-autosuggestions"  # Fish-style grey suggestions from history as you type (zsh is the login shell, see ./zsh)
 brew "zsh-history-substring-search" # Fish-style Up/Down history search for what's typed so far
