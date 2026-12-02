@@ -31,7 +31,7 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 
 | Key       | Action                                          | Key          | Action             |
 | --------- | ----------------------------------------------- | ------------ | ------------------ |
-| `Y`       | Yank to end of line                             | `<leader>ss` | Toggle spell check |
+| `Y`       | Yank to end of line                             |              |                    |
 | `*` / `#` | Visual mode: search for the selection (default) |              |                    |
 
 ## LSP
