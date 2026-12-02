@@ -38,6 +38,7 @@ worktree-cleanup | List git worktrees merged into the default branch across `$HO
 pubkey | Copy the profile's `$SSH_KEY.pub` to the clipboard
 emptytrash | Empty the Trash and the download quarantine history
 code | Open Visual Studio Code, on the current directory when given no arguments
+ytaudio | Download just the audio of a YouTube (or other yt-dlp) URL in its original format (usually .opus, no re-encoding) in the current directory; extra args go to yt-dlp (e.g. `--yes-playlist`)
 
 ## Abbreviations
 @abbreviations modules/zsh/abbreviations.list

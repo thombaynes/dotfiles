@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#
+# Download just the audio from a YouTube (or other yt-dlp supported) URL in its original format (usually .opus) in the current directory, with no re-encoding.
+# - Extra arguments go straight to yt-dlp, e.g. `ytaudio --yes-playlist <url>` or `ytaudio -o '%(uploader)s - %(title)s.%(ext)s' <url>`.
+# - A link to a video inside a playlist downloads only that video, unless --yes-playlist is given.
+# - Needs ffmpeg to pull the audio out of the download and write the tags (modules/packages/).
+
+if [ $# -eq 0 ]; then
+    echo "usage: ytaudio <url> [yt-dlp options]" >&2
+    exit 1
+fi
+
+exec yt-dlp -f bestaudio -x --embed-metadata --no-playlist -o '%(title)s.%(ext)s' "$@"
