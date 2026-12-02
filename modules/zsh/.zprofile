@@ -37,10 +37,10 @@ if [[ -d ${HOMEBREW_PREFIX:-/opt/homebrew}/opt/openjdk@21/libexec/openjdk.jdk/Co
     path=($JAVA_HOME/bin $path)
 fi
 
-# This machine's profile (see profiles/, linked by the setup scripts): HOME_REPO and SSH_KEY for interactive use
+# This machine's profile (see profiles/, linked by the setup scripts): HOME_REPO, DOT_REPO and SSH_KEY for interactive use
 if [[ -r ~/.config/dotfiles/profile.sh ]]; then
     source ~/.config/dotfiles/profile.sh
-    export HOME_REPO SSH_KEY
+    export HOME_REPO DOT_REPO SSH_KEY
 fi
 
 # nodenv and rbenv shims go first on PATH. This is last so nothing above can put brew's node back in front

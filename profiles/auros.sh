@@ -3,6 +3,7 @@
 
 PROFILE=auros                          # Profile name
 HOME_REPO="$HOME/home_repo"            # Location of home_repo
+DOT_REPO="$HOME/tdot"                  # Location of this dotfiles repo
 TERMINAL=ghostty                       # Terminal of choice
 LOCAL_CLUSTER=true                     # Indicates if the local cluster is active
 PACKAGE_MANAGER=brew                   # Package manager of choice

@@ -1,0 +1,12 @@
+# Profiles
+
+Because this repo is being used on at least two laptops, there are profiles to store the major difference between them. This prevents the need to hard code any usernames or install paths. Use values from the loaded profile whenever possible.
+
+The profiles live in this folder as `<name>.sh`, which are plain shell assignments. The active one for the local environment is `~/.config/dotfiles/profile.sh`, a symlink outside the repo, so a pull never changes which profile a laptop uses. 
+
+`load_profile` (in `scripts/functions.sh`) creates it on first run by asking, or switches it when given a name (`./bootstrap.sh personal`, `modules/git/setup.sh auros`, `make profile NAME=auros`), then sources it.
+
+- Every `setup.sh` calls `profile_guard` right after sourcing `scripts/functions.sh`. It uses the profile's `SKIP_MODULES` list and if the module is present, logs a skip message and exits.
+- Setup scripts call `load_profile` when they need a value before the guard (`modules/git/setup.sh`, to switch profile first).
+- `modules/zsh/.zprofile` sources it too and exports `HOME_REPO`, `DOT_REPO` and `SSH_KEY`.
+- A new value goes in every profile.

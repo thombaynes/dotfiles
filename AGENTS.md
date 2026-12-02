@@ -4,19 +4,6 @@ Personal dotfiles for macOS. Everything the `Makefile` runs lives in `modules/`.
 
 Make changes only if requested. Agents DO NOT commit - only humans do.
 
-## Profiles
-
-Because this repo is being used on at least two laptops, there are profiles to store the major difference between them. This prevents the need to hard code any usernames or install paths. Use values from the loaded profile whenever possible.
-
-The profiles live in `profiles/<name>.sh`, which are plain shell assignments. The active one for the local environment is `~/.config/dotfiles/profile.sh`, a symlink outside the repo, so a pull never changes which profile a laptop uses. 
-
-`load_profile` (in `scripts/functions.sh`) creates it on first run by asking, or switches it when given a name (`./bootstrap.sh personal`, `modules/git/setup.sh auros`, `make profile NAME=auros`), then sources it.
-
-- Every `setup.sh` calls `profile_guard` right after sourcing `scripts/functions.sh`. It loads the profile, and when the profile's `SKIP_MODULES` lists the module it logs "Skipping <module> - not part of the <profile> profile." and exits.
-- Setup scripts call `load_profile` when they need a value before the guard (`modules/git/setup.sh`, to switch profile first).
-- `modules/zsh/.zprofile` sources it too and exports `HOME_REPO` and `SSH_KEY`.
-- A new value goes in every profile.
-
 ## Folder Structure
 
 The `modules/<name>/` rows are the modules the `Makefile` runs, in alphabetical order (the install order is in `MODULES` in the `Makefile`). The rows after them are the other folders at the root.
@@ -38,7 +25,7 @@ The `modules/<name>/` rows are the modules the `Makefile` runs, in alphabetical 
 | `modules/vscode/` | ❌ | VS Code `settings.json`, symlinked into the app's User folder. |
 | `modules/zsh/` | ✅ | The login shell. `.zprofile` and `.zshrc`, symlinked into `~`, set up to feel like fish: abbreviations (`abbreviations.list`), autosuggestions, syntax highlighting, substring history search. `setup.sh` also sets zsh as the login shell. |
 | `TODO/` | ❌ | `TODO.txt`, loose ideas for this repo. |
-| `profiles/` | ❌ | One file of settings per kind of machine (`auros.sh`, `personal.sh`). `load_profile` links the active one. See Profiles above. |
+| `profiles/` | ✅ | One file of settings per kind of machine (`auros.sh`, `personal.sh`). `load_profile` links the active one. |
 | `scripts/` | ❌ | `functions.sh`, the shared helpers sourced by every `setup.sh`, including the dry run ones. `status.sh` runs each `setup.sh` in a dry run for `make status`. |
 | `shortcuts/` | ✅ | One-stop keyboard shortcut cheat sheets (`neovim.md`, `tmux.md`, `zsh.md`, `claude.md`) in a two-column markdown table that prints nicely. Also `workflows.md`, a hand-written file of how-tos that combine them. No `setup.sh`: `make shortcuts` regenerates the sheets (it runs `shortcuts/generate.sh`), and it is not part of `make all` or `bootstrap.sh`. |
 

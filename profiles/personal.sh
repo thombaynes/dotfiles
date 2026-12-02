@@ -2,7 +2,8 @@
 # Plain assignments only: sourced by bash (scripts/functions.sh, bin/) and zsh (zsh/.zprofile).
 
 PROFILE=personal                       # Name of profiles
-HOME_REPO="$HOME/dotfiles"             # Location of home_repo
+HOME_REPO="$HOME/home_repo"             # Location of home_repo
+DOT_REPO="$HOME/dotfiles"              # Location of this dotfiles repo
 TERMINAL=iterm2                        # Ghostty doesn't work on older laptops
 LOCAL_CLUSTER=false                    # No cluster on old laptop. Not enough memory
 PACKAGE_MANAGER=macports               # Package manager of choice

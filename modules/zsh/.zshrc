@@ -19,6 +19,11 @@ setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS HIST_IGNORE_SPACE
 # Use neovim wherever I type vi
 alias vi=nvim
 
+# Jump to the home repo, its repos/ folder and this dotfiles repo (paths come from the profile).
+home() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}" }
+dot() { cd "${DOT_REPO:?DOT_REPO is not set in the profile}" }
+repos() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}/repos" }
+
 # Podman stands in for docker, where it is installed
 command -v podman >/dev/null && alias docker=podman
 
