@@ -85,6 +85,17 @@ Parsers are installed by `lua/plugins/treesitter.lua`. A FileType autocmd there 
 | Terraform / HCL | `terraform` and `hcl` parsers (needed by neotest). `terraform-vars` is mapped to `terraform`. |
 | Markdown | `markdown` and `markdown_inline` parsers (needed by render-markdown). |
 
+## Colourscheme customisations
+
+`lua/plugins/cyberdream.lua` overrides a few highlight groups. Any replacement theme must define these too (the groups are just unstyled without them):
+
+- `Comment`: lighter grey `#aab4c8`, italic, for contrast on the cursor line and selections.
+- `DiagnosticFloat` and `DiagnosticFloatBorder`: the lighter background and blue border of the `<leader>d` float, applied by `lsp.lua`. Without them that float has no border colour and blends into the buffer.
+- `TabLineFill`, `TabLine` and `TabLineSel`: a darker bar, grey inactive tabs and a blue active tab.
+- The statusline bar under each split is set in `lua/plugins/lualine.lua`, not as highlight groups: it copies the cyberdream lualine theme, with a lighter bar (`#3c4048`) and a solid coloured mode block for the active window and a dim bar (`#1e2124`) for inactive ones. Contrast is noted in the file. A replacement theme needs a lualine theme of its own, or that file needs pointing at a different one.
+
+neo-tree's tints are derived from `Normal` on every `ColorScheme` event, so they follow any theme.
+
 ## fzf-lua
 
 fzf-lua (`lua/plugins/fzf.lua`) is a Lua front end that drives the `fzf` binary (Brewfile) inside nvim. It is loaded lazily, on `:FzfLua` or its keys.

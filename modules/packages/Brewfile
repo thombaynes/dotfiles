@@ -66,6 +66,7 @@ cask "ghostty" unless ENV["HOMEBREW_TERMINAL"] == "iterm2" # Terminal of choice.
 # cask "google-chrome"                # Gotta have Chrome (Managed by Auros)
 cask "hammerspoon"                  # ./hammerspoon has config details (left control is hyper key)
 cask "iterm2" unless ENV["HOMEBREW_TERMINAL"] == "ghostty" # Terminal for older Macs that Ghostty doesn't support
+cask "neovide-app"                  # GUI for Neovim, to try out
 cask "podman-desktop"                # GUI for managing containers and images with Podman
 # cask "slack"                        # Messaging app (managed by Auros)
 cask "sourcetree"                   # Git GUI app
