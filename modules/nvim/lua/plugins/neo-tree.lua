@@ -17,9 +17,10 @@ return {
       buffers = { 0, 40, 90 }, -- blue
       git_status = { 90, 40, 0 }, -- orange
     }
+    -- LuaJIT is Lua 5.1, so no `>>`/`&` operators: use its `bit` library.
     local function blend(bg, tint, amount)
-      local function chan(shift) return math.floor(((bg >> shift) & 0xff) * (1 - amount) + tint[shift == 16 and 1 or shift == 8 and 2 or 3] * amount) end
-      return (chan(16) << 16) | (chan(8) << 8) | chan(0)
+      local function chan(shift) return math.floor(bit.band(bit.rshift(bg, shift), 0xff) * (1 - amount) + tint[shift == 16 and 1 or shift == 8 and 2 or 3] * amount) end
+      return bit.bor(bit.lshift(chan(16), 16), bit.lshift(chan(8), 8), chan(0))
     end
     local function define_tints()
       local bg = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg or 0x1e1e2e
