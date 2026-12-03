@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+#
+# Removes zsh history entries that point at directories that no longer exist, so autosuggestions stop offering them. Dry run unless -r/--remove is passed.
+# - HOME_REPO comes from this machine's profile (see profiles/).
+# - History has no record of where a command ran, so a relative `cd foo` is kept if foo exists under $HOME, $HOME_REPO, $HOME_REPO/repos, $DOT_REPO/modules or any folder directly inside $HOME_REPO/repos.
+# - `cd` and `pushd` targets, and absolute, ~/ and $HOME/ paths in other commands, are checked. Commands that create paths (mkdir, touch, git, curl, cp, mv, redirects and so on) are never removed.
+# - Multi-line commands are left alone. A backup is written to ~/.zsh_history.bak before the history is rewritten.
+# - Open shells share ~/.zsh_history, so entries they write while this runs can be lost. The weekly LaunchAgent runs it at a quiet time (see modules/zsh).
+
+usage() {
+    echo "usage: histprune [-r|--remove]" >&2
+    exit 1
+}
+
+remove=
+for arg in "$@"; do
+    case $arg in
+        -r|--remove) remove=1 ;;
+        *) usage ;;
+    esac
+done
+
+# shellcheck disable=SC1090
+. "$HOME/.config/dotfiles/profile.sh"
+
+HISTFILE="${HISTFILE:-$HOME/.zsh_history}"
+[ -f "$HISTFILE" ] || { echo "No history at $HISTFILE" >&2; exit 1; }
+
+TMP="$(mktemp "$HISTFILE.XXXXXX")" || exit 1
+trap 'rm -f "$TMP"' EXIT
+
+HIST_REMOVE="$remove" HOME_REPO="$HOME_REPO" DOT_REPO="$DOT_REPO" perl -e '
+    use strict; use warnings;
+    my $home = $ENV{HOME};
+    my @roots = ($home, $ENV{HOME_REPO}, "$ENV{HOME_REPO}/repos");
+    push @roots, ($ENV{DOT_REPO}, "$ENV{DOT_REPO}/modules");
+    push @roots, grep { -d } glob("\"$ENV{HOME_REPO}/repos/*\"");
+    my %creates = map { $_ => 1 } qw(mkdir touch git curl wget cp mv ln tee scp rsync tar unzip zip install);
+
+    sub expand { my $p = shift; $p =~ s/^~(?=\/|$)/$home/; $p =~ s/^\$HOME(?=\/|$)/$home/; $p =~ s/^\$\{HOME\}(?=\/|$)/$home/; $p }
+    sub missing {
+        my ($t) = @_;
+        $t =~ s/^(["\x27])(.*)\1$/$2/;
+        return 0 if $t eq "" || $t =~ /[\$`*?\[{(=]/ && $t !~ /^\$\{?HOME\}?\//;
+        $t = expand($t);
+        return 0 if $t =~ /^-/ || $t eq "~" || $t eq "..";
+        if ($t =~ m{^/}) { return !-e $t }
+        return 0 if $t eq "." || $t =~ m{^\.\.?/};
+        for my $r (@roots) { return 0 if -e "$r/$t" }
+        return 1;
+    }
+    sub stale {
+        my ($cmd) = @_;
+        return 0 if $cmd =~ /[;&|><]|\$\(|`/;
+        my @w = split " ", $cmd;
+        return 0 unless @w;
+        return missing($w[1]) if @w == 2 && ($w[0] eq "cd" || $w[0] eq "pushd");
+        return 0 if $creates{$w[0]};
+        for my $t (@w[1 .. $#w]) {
+            next unless $t =~ m{^(~/|/|\$HOME/|\$\{HOME\}/)};
+            return 1 if missing($t) && $t =~ m{/};
+        }
+        0;
+    }
+
+    my $remove = $ENV{HIST_REMOVE};
+    my $color = -t STDERR;
+    my ($green, $red, $reset) = ("\e[32m", "\e[31m", "\e[0m");
+    my ($kept, $dropped, $continued) = (0, 0, 0);
+    while (my $line = <STDIN>) {
+        chomp(my $raw = $line);
+        my $cmd = $raw; $cmd =~ s/^: \d+:\d+;//;
+        my $was_continued = $continued;
+        $continued = $raw =~ /\\$/ ? 1 : 0;
+        if (!$was_continued && !$continued && stale($cmd)) {
+            $dropped++;
+            if (!$remove) {
+                # The command word is green, as zsh-syntax-highlighting shows a command or builtin
+                my $shown = $cmd;
+                $shown =~ s/^(\S+)/$green$1$reset/ if $color;
+                print STDERR "remove: $shown\n";
+            }
+            next;
+        }
+        $kept++;
+        print $line;
+    }
+    my $n = $color ? "$red$dropped$reset" : $dropped;
+    print STDERR "histprune: $n removed, $kept kept\n";
+' < "$HISTFILE" > "$TMP" || exit 1
+
+if [ -n "$remove" ]; then
+    cp "$HISTFILE" "$HISTFILE.bak" && mv "$TMP" "$HISTFILE"
+else
+    echo "Dry run: pass -r to remove them." >&2
+fi

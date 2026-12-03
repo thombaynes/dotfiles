@@ -5,10 +5,11 @@ return {
   lazy = false,
   build = ":TSUpdate",
   config = function()
-    require("nvim-treesitter").install({ "ruby", "javascript", "typescript", "tsx", "json", "markdown", "markdown_inline" })
+    require("nvim-treesitter").install({ "ruby", "javascript", "typescript", "tsx", "json", "markdown", "markdown_inline", "terraform", "hcl" })
+    vim.treesitter.language.register("terraform", "terraform-vars")
 
     vim.api.nvim_create_autocmd("FileType", {
-      pattern = { "ruby", "javascript", "javascriptreact", "typescript", "typescriptreact", "json" },
+      pattern = { "ruby", "javascript", "javascriptreact", "typescript", "typescriptreact", "json", "terraform", "terraform-vars", "hcl" },
       desc = "Highlight and indent with treesitter",
       callback = function(args)
         local lang = vim.treesitter.language.get_lang(args.match)
