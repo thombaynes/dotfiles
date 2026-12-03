@@ -9,7 +9,7 @@ return {
       {
         "mason-org/mason-lspconfig.nvim",
         opts = {
-          ensure_installed = { "ts_ls", "ruby_lsp", "eslint", "lua_ls" },
+          ensure_installed = { "ts_ls", "ruby_lsp", "eslint", "lua_ls", "helm_ls" },
           automatic_enable = false,
         },
       },
@@ -18,8 +18,7 @@ return {
       vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
 
       vim.lsp.config("ruby_lsp", {
-        -- Mason's ruby-lsp has a hardcoded shebang for whichever Ruby was active when it was installed (it once
-        -- ended up on truffleruby), so it ignores the project's .ruby-version. Prefer, in order:
+        -- Mason's ruby-lsp has a hardcoded shebang for whichever Ruby was active when it was installed, so it ignores the project's .ruby-version. Prefer, in order:
         --   1. `bundle exec ruby-lsp` when the project's Gemfile.lock has ruby-lsp
         --   2. `rbenv exec ruby-lsp` when the project's rbenv Ruby has the ruby-lsp gem installed
         --   3. Mason's ruby-lsp as a last resort
@@ -56,7 +55,7 @@ return {
       })
 
       -- eslint only starts where the project has an eslint config
-      vim.lsp.enable({ "ts_ls", "ruby_lsp", "eslint", "lua_ls" })
+      vim.lsp.enable({ "ts_ls", "ruby_lsp", "eslint", "lua_ls", "helm_ls" })
 
       -- Extras on top of the nvim 0.11+ defaults (K, grn, gra, grr, gri, gO, [d, ]d; see :help lsp-defaults).
       vim.api.nvim_create_autocmd("LspAttach", {
@@ -87,7 +86,7 @@ return {
             map("<leader>O", ts_action("source.organizeImports"), "Organize imports")
           end
 
-          -- Replaces ALE's fix_on_save for Ruby (standardrb via ruby-lsp)
+          -- Format Ruby on save (standardrb via ruby-lsp)
           local client = vim.lsp.get_client_by_id(args.data.client_id)
           if client and client.name == "ruby_lsp" then
             vim.api.nvim_create_autocmd("BufWritePre", {

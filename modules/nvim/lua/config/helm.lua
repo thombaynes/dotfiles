@@ -3,6 +3,29 @@
 -- If the chart has per-env `values-*.yaml` next to Chart.yaml, it is passed with -f (you are prompted when there are several).
 local group = vim.api.nvim_create_augroup("config_helm", { clear = true })
 
+-- nvim has no Helm filetype detection of its own. Inside a chart (a folder with Chart.yaml):
+--   templates/*.yaml, *.yml, *.tpl, *.txt -> helm (Go template over yaml), values*.yaml next to Chart.yaml -> yaml.helm-values.
+-- A .tpl anywhere else is a plain Go template (nvim would call it smarty).
+local function in_chart(path)
+  return vim.fs.root(path, "Chart.yaml") ~= nil
+end
+local function helm_template(path) return in_chart(path) and "helm" or nil end
+vim.filetype.add({
+  extension = {
+    tpl = function(path) return in_chart(path) and "helm" or "gotmpl" end,
+  },
+  pattern = {
+    [".*/templates/.*%.ya?ml"] = { helm_template, { priority = 10 } },
+    [".*/templates/.*%.txt"] = { helm_template, { priority = 10 } },
+    [".*/values[^/]*%.ya?ml"] = {
+      function(path)
+        return vim.uv.fs_stat(vim.fs.dirname(path) .. "/Chart.yaml") and "yaml.helm-values" or nil
+      end,
+      { priority = 10 },
+    },
+  },
+})
+
 local function show(result)
   local out = result.code == 0 and result.stdout or (result.stderr ~= "" and result.stderr or result.stdout)
   vim.cmd("botright vnew")

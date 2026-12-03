@@ -5,7 +5,7 @@
 # - History has no record of where a command ran, so a relative `cd foo` is kept if foo exists under $HOME, $HOME_REPO, $HOME_REPO/repos, $DOT_REPO/modules or any folder directly inside $HOME_REPO/repos.
 # - `cd` and `pushd` targets, and absolute, ~/ and $HOME/ paths in other commands, are checked. Commands that create paths (mkdir, touch, git, curl, cp, mv, redirects and so on) are never removed.
 # - Multi-line commands are left alone. A backup is written to ~/.zsh_history.bak before the history is rewritten.
-# - Open shells share ~/.zsh_history, so entries they write while this runs can be lost. The weekly LaunchAgent runs it at a quiet time (see modules/zsh).
+# - Open shells share ~/.zsh_history, so entries they write while this runs can be lost. Run it when few shells are open.
 
 usage() {
     echo "usage: histprune [-r|--remove]" >&2

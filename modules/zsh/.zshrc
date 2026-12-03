@@ -24,7 +24,7 @@ home() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}" }
 dot() { cd "${DOT_REPO:?DOT_REPO is not set in the profile}" }
 repos() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}/repos" }
 
-# Podman stands in for docker, where it is installed
+# docker runs podman, where it is installed
 command -v podman >/dev/null && alias docker=podman
 
 command -v nodenv >/dev/null && eval "$(nodenv init - zsh)"
@@ -101,7 +101,7 @@ unfunction _plugin
 # Machine-specific settings that don't belong in the repo. Written by hand: setup.sh sets an existing ~/.zshrc aside as ~/.zshrc.bak
 test -r ~/.zshrc.local && source ~/.zshrc.local
 
-# Aliases from an old dotfiles setup in ~/.zshrc.local would hide the ll abbreviation and the code script (modules/bin)
+# Aliases in ~/.zshrc.local would hide the ll abbreviation and the code script (modules/bin)
 unalias ll code 2>/dev/null
 
 # ~/.zshrc.local can prepend Homebrew to PATH again (the work dotfiles tool does), so put the nodenv and rbenv shims

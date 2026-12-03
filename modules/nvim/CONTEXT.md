@@ -32,7 +32,7 @@ nvim/
     │   ├── clipboard.lua  Shares the system clipboard through a debounced pbcopy provider. See "Keep it VERY FAST" above.
     │   ├── keymaps.lua    Global key mappings, each with a desc for which-key.
     │   ├── autocmds.lua   Autocommands: resize splits, spell check commits, restore cursor, trim trailing whitespace, highlight yanks, reload files changed outside nvim.
-    │   ├── helm.lua       Renders a Helm chart with `helm template` into a scratch split. Finds the chart by walking up to `Chart.yaml`, and passes a `values-*.yaml` from beside it (prompts if several). Needs `helm`.
+    │   ├── helm.lua       Detects Helm filetypes (see LSP + treesitter below) and renders a Helm chart with `helm template` into a scratch split. Finds the chart by walking up to `Chart.yaml`, and passes a `values-*.yaml` from beside it (prompts if several). Needs `helm`.
     │   ├── mermaid.lua    Renders a mermaid block (or a whole `.mmd` file) to a PNG with `mmdc` and opens it in Preview. Needs mermaid-cli, plus a one-off headless Chrome install (see the file header).
     │   ├── images.lua     Opens image files (png, jpg, gif, webp, pdf...) in Preview instead of loading them as text.
     │   └── lazy.lua       Bootstraps lazy.nvim and imports every spec in lua/plugins/.
@@ -44,25 +44,46 @@ nvim/
         ├── fugitive.lua   Git stuff via vim-fugitive, loaded on its commands.
         ├── fzf.lua        fzf-lua for file, text, buffer, recent-file and symbol lookups. See "fzf-lua" below.
         ├── gitsigns.lua   A bunch of useful git stuff in the window.
-        ├── lualine.lua    Statusline (replaces airline). Shows the relative path, with folders cut to one letter past 40 columns.
-        ├── lsp.lua        nvim-lspconfig with mason and blink's capabilities. See LSP section below.
+        ├── lualine.lua    Statusline. Shows the relative path, with folders cut to one letter past 40 columns.
+        ├── lsp.lua        nvim-lspconfig with mason and blink's capabilities. See the LSP + treesitter section below.
         ├── neo-tree.lua   File tree with Files / Buffers / Git sources, each tinted differently. Follows the current file and watches the disk. Some customization for speed.
         ├── neotest.lua    neotest with neotest-rspec and neotest-vitest.
         ├── markdown-preview.lua  markdown-preview.nvim: live browser preview that renders mermaid. Needs node for its build step.
         ├── render-markdown.lua   render-markdown.nvim: in-buffer rendering. Off until toggled; mermaid stays as code.
         ├── tmux-navigator.lua  Moves between nvim splits and tmux panes. Pairs with the `is_vim` bindings in `modules/tmux/.tmux.conf`.
         ├── cyberdream.lua Colourscheme for nvim (cyberdream: neutral dark with neon accents).
-        ├── treesitter.lua Parsers for Ruby, JS/TS, JSON, Terraform/HCL (needed by neotest) and markdown (needed by render-markdown), and treesitter highlighting for the non-markdown ones (nvim starts it for markdown itself). Needs `tree-sitter-cli` (Brewfile) to compile parsers.
+        ├── treesitter.lua Parsers and treesitter highlighting. See the LSP + treesitter section below. Needs `tree-sitter-cli` (Brewfile) to compile parsers.
         └── which-key.lua  Popup of available keys after a prefix, plus a buffer-local keymap list.
 ```
 
-## LSP
+## LSP + treesitter
+
+### LSP
 
 Language servers come from `lua/plugins/lsp.lua`, installed by mason (`ensure_installed`) and enabled explicitly with `vim.lsp.enable`. Every server gets blink.cmp's capabilities. Supported languages:
 
-- **Ruby:** `ruby_lsp` with standardrb for formatting and linting. Mason's ruby-lsp has a hardcoded shebang for whichever Ruby was active when it was installed, so the `cmd` is overridden to pick, in order: `bundle exec ruby-lsp` when the project's `Gemfile.lock` has ruby-lsp, `rbenv exec ruby-lsp` when the project's rbenv Ruby has the gem, then mason's copy. It runs with the project root as cwd so rbenv sees the `.ruby-version`.
-- **JavaScript / TypeScript (including JSX and TSX):** `ts_ls`, plus `eslint` where the project has an eslint config. Prettier formats on save via conform, not the LSP.
-- **Lua:** `lua_ls`, set up for LuaJIT with the `vim` global and the nvim runtime as its library. Telemetry is off.
+| Language | Specifics |
+| --- | --- |
+| Ruby | `ruby_lsp` with standardrb for formatting and linting (formats on save). Picks the project's ruby-lsp over mason's; the detail is in the comments in `lsp.lua`. |
+| JavaScript / TypeScript (including JSX and TSX) | `ts_ls`, plus `eslint` where the project has an eslint config. Prettier formats on save via conform, not the LSP. |
+| Lua | `lua_ls`, set up for LuaJIT with the `vim` global and the nvim runtime as its library. Telemetry is off. |
+| Helm | `helm_ls` (needs the chart's `Chart.yaml`): completion for `.Values`, hover and go to definition across templates and `values.yaml`. |
+
+### Treesitter parsers
+
+Parsers are installed by `lua/plugins/treesitter.lua`. A FileType autocmd there starts treesitter highlighting and indent for the filetypes below (nvim starts it for markdown itself). If a file has no colour, run `:TSInstall! <lang>`.
+
+| Language / template | Specifics |
+| --- | --- |
+| Ruby | `ruby` parser. |
+| JavaScript / TypeScript | `javascript`, `typescript` and `tsx` parsers, for `.js`, `.ts`, `.jsx` and `.tsx`. |
+| JSON | `json` parser. |
+| YAML | `yaml` parser for every `.yaml` file. |
+| TOML | `toml` parser. |
+| Helm templates | `helm` parser (it needs `gotmpl` as well). nvim has no Helm detection, so `lua/config/helm.lua` sets the filetype `helm` for `.yaml`, `.yml`, `.tpl` and `.txt` files under `templates/` of a folder with a `Chart.yaml`, and `yaml.helm-values` (mapped to the `yaml` parser) for `values*.yaml` next to `Chart.yaml`. |
+| Go templates (`.tpl`) | `gotmpl` parser, for a `.tpl` outside a chart (nvim would call it smarty). |
+| Terraform / HCL | `terraform` and `hcl` parsers (needed by neotest). `terraform-vars` is mapped to `terraform`. |
+| Markdown | `markdown` and `markdown_inline` parsers (needed by render-markdown). |
 
 ## fzf-lua
 
