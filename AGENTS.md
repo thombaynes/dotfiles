@@ -43,9 +43,11 @@ When asked about the state of part of this laptop's config (is something set up,
 
 A dry run depends on every change in a `setup.sh` going through the helpers in `scripts/functions.sh` (`symlink`, `make_dir`, `clear_broken_symlinks`), or being wrapped in `dry_run` with a `would "..."` report in its place. A plain command would run for real during `make status`.
 
-## fzf, fzf-lua, ripgrep and nvim
+## Available tools - fzf, fzf-lua, ripgrep and nvim
 
 `FZF_DEFAULT_COMMAND` in `modules/zsh/.zprofile` (an `rg --files` command) is the single source of truth for file listing. The `fzf` binary runs it in the shell and nvim's fzf-lua reads it from the environment (`modules/nvim/lua/plugins/fzf.lua`), so change it there. See `modules/nvim/CONTEXT.md` for the fzf-lua details.
+
+Nvim is also equipped with plugins and key-mapping and LSP integrations to make it a fully functioning IDE. It is the tool of choice for if a diff is requested between files and folders.
 
 ## When making changes
 

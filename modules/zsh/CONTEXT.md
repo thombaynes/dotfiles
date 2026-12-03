@@ -34,6 +34,6 @@ zsh/
 │   └── CONTEXT.md       How the runtime managers are split, and how to add one.
 ├── CONTEXT.md           This file.
 ├── starship.toml        Prompt config (full path in the directory module). Symlinked to `~/.config/starship.toml`.
-└── setup.sh             Symlinks `.zprofile` and `.zshrc` into `~`, `starship.toml` into `~/.config`, and the `shims/` version files into `~`, `~/.rbenv` and `~/.nodenv`, and makes the package manager's zsh (brew or MacPorts, not `/bin/zsh`) the login shell, adding it to `/etc/shells` first.
+└── setup.sh             Symlinks `.zprofile` and `.zshrc` into `~`, `starship.toml` into `~/.config`, and the `shims/` version files into `~`, `~/.rbenv` and `~/.nodenv`, and loads the history-prune LaunchAgent, and makes the package manager's zsh (brew or MacPorts, not `/bin/zsh`) the login shell, adding it to `/etc/shells` first.
 ```
 

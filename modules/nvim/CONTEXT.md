@@ -2,7 +2,17 @@
 
 My Neovim configuration (symlinked to `~/.config/nvim`): a lazy.nvim setup.
 
-## Keep it VERY FAST
+There are a few key design principles, and plugins that create functionality using those principles.
+
+## Principle - A fully functioning IDE
+
+This is being maintained to keep us indenpendent of Intellij or VS Code, and to have complete control over the display and rendering of our tooling.
+
+Lean toward complete tooling solutions that are consistent and robust across numerous techologies, frameworks, runtimes. If things will be incomplete or inconsistent between use cases then offer to track the issue in a TODO.
+
+When making change use a headless version of nvim to test functionality. if making LSP changes look at other languages to confirm consistent key mapping that expses nehaviour and actions.
+
+## Principle - Keep it VERY FAST
 
 Speed is a priority. Key repeat is set very fast (15ms), and holding a key must never leave nvim behind: if keystrokes queue up and keep landing after release, that is a bug. Treat anything that runs per keystroke or per cursor move as suspect: autocommands on `CursorMoved`, `TextChanged` or `InsertCharPre`, per-edit plugin work, and anything that spawns a process or waits on one.
 
@@ -42,7 +52,7 @@ nvim/
         ├── render-markdown.lua   render-markdown.nvim: in-buffer rendering. Off until toggled; mermaid stays as code.
         ├── tmux-navigator.lua  Moves between nvim splits and tmux panes. Pairs with the `is_vim` bindings in `modules/tmux/.tmux.conf`.
         ├── cyberdream.lua Colourscheme for nvim (cyberdream: neutral dark with neon accents).
-        ├── treesitter.lua Parsers for Ruby, JS/TS, JSON (needed by neotest) and markdown (needed by render-markdown), and treesitter highlighting for the non-markdown ones (nvim starts it for markdown itself). Needs `tree-sitter-cli` (Brewfile) to compile parsers.
+        ├── treesitter.lua Parsers for Ruby, JS/TS, JSON, Terraform/HCL (needed by neotest) and markdown (needed by render-markdown), and treesitter highlighting for the non-markdown ones (nvim starts it for markdown itself). Needs `tree-sitter-cli` (Brewfile) to compile parsers.
         └── which-key.lua  Popup of available keys after a prefix, plus a buffer-local keymap list.
 ```
 
