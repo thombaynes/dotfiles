@@ -31,12 +31,12 @@ Prefix is `Ctrl-Space`. Pressing `Prefix Space` sends a literal `Ctrl-Space` to 
 
 ## Copy Mode (vi keys)
 
-| Key        | Action                     | Key        | Action                  |
-| ---------- | -------------------------- | ---------- | ----------------------- |
-| `Prefix [` | Enter copy mode            | `Prefix ]` | Paste buffer            |
-| `Space`    | Begin selection            | `Enter`    | Copy selection and exit |
-| `v`        | Toggle rectangle selection | `q`        | Leave copy mode         |
-| `/` / `?`  | Search forward / backward  |            |                         |
+| Key           | Action                                         | Key        | Action                                                           |
+| ------------- | ---------------------------------------------- | ---------- | ---------------------------------------------------------------- |
+| `Prefix [`    | Enter copy mode                                | `Prefix ]` | Paste buffer                                                     |
+| `v` / `Space` | Begin selection                                | `C-v`      | Toggle rectangle (block) selection                               |
+| `y`           | Copy selection to the macOS clipboard and exit | `Enter`    | Copy selection to the tmux buffer and exit (paste with Prefix ]) |
+| `q`           | Leave copy mode                                | `/` / `?`  | Search forward / backward                                        |
 
 ## Misc
 

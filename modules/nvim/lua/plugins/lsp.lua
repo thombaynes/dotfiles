@@ -74,8 +74,8 @@ return {
             end
           end, "Line diagnostics")
           map("<leader>q", vim.diagnostic.setloclist, "Buffer diagnostics to location list")
-          map("<leader>F", function() vim.lsp.buf.format({ bufnr = args.buf }) end, "Format buffer")
-          map("<C-k>", vim.lsp.buf.signature_help, "Signature help")
+          -- gK beside K (hover). Not <C-k>: that's tmux-navigator's pane up. Insert mode has <C-s> by default.
+          map("gK", vim.lsp.buf.signature_help, "Signature help")
           map("<leader>i", function()
             vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf }), { bufnr = args.buf })
           end, "Toggle inlay hints")

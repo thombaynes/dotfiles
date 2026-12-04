@@ -33,9 +33,10 @@ Prefix ( / ) | Previous / next session
 ## Copy Mode (vi keys)
 Prefix [ | Enter copy mode
 Prefix ] | Paste buffer
-Space | Begin selection
-Enter | Copy selection and exit
-v | Toggle rectangle selection
+v / Space | Begin selection
+C-v | Toggle rectangle (block) selection
+y | Copy selection to the macOS clipboard and exit
+Enter | Copy selection to the tmux buffer and exit (paste with Prefix ])
 q | Leave copy mode
 / / ? | Search forward / backward
 

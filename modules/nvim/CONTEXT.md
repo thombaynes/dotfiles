@@ -39,7 +39,7 @@ nvim/
     └── plugins/         One lazy.nvim spec per file; a plugin's own keys live beside it.
         ├── beacon.lua     Flashes the cursor line after a jump.
         ├── blink.lua      blink.cmp completion. Off by default. Enable with <leader>c.
-        ├── conform.lua    Formatting on save. Prettier only where the project has a prettier config (searches upwards); `xmllint` for XML. Ruby LSP used on save.
+        ├── conform.lua    Formatting for JS/TS/JSON/CSS (prettier), XML (xmllint), JSON (jq) and Ruby (LSP).
         ├── dropbar.lua    Breadcrumbs in the winbar (symbols only, from LSP with a treesitter fallback).
         ├── fugitive.lua   Git stuff via vim-fugitive, loaded on its commands.
         ├── fzf.lua        fzf-lua for file, text, buffer, recent-file and symbol lookups. See "fzf-lua" below.
@@ -50,6 +50,7 @@ nvim/
         ├── neotest.lua    neotest with neotest-rspec and neotest-vitest.
         ├── markdown-preview.lua  markdown-preview.nvim: live browser preview that renders mermaid. Needs node for its build step.
         ├── render-markdown.lua   render-markdown.nvim: in-buffer rendering. Off until toggled; mermaid stays as code.
+        ├── review.lua     review.nvim: PR-style line comments, copied to the clipboard for Claude Code.
         ├── tmux-navigator.lua  Moves between nvim splits and tmux panes. Pairs with the `is_vim` bindings in `modules/tmux/.tmux.conf`.
         ├── cyberdream.lua Colourscheme for nvim (cyberdream: neutral dark with neon accents).
         ├── treesitter.lua Parsers and treesitter highlighting. See the LSP + treesitter section below. Needs `tree-sitter-cli` (Brewfile) to compile parsers.
