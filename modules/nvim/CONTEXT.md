@@ -32,7 +32,7 @@ nvim/
     │   ├── clipboard.lua  Shares the system clipboard through a debounced pbcopy provider. See "Keep it VERY FAST" above.
     │   ├── keymaps.lua    Global key mappings, each with a desc for which-key.
     │   ├── autocmds.lua   Autocommands: resize splits, spell check commits, restore cursor, trim trailing whitespace, highlight yanks, reload files changed outside nvim.
-    │   ├── helm.lua       Detects Helm filetypes (see LSP + treesitter below) and renders a Helm chart with `helm template` into a scratch split. Finds the chart by walking up to `Chart.yaml`, and passes a `values-*.yaml` from beside it (prompts if several). Needs `helm`.
+    │   ├── helm.lua       Detects Helm filetypes (see LSP + treesitter below) and renders a Helm chart with `helm template` into a scratch split. Finds the chart by walking up to `Chart.yaml`. In a layered tree (`charts/`, `images/images.yaml`, `values/<env>/<region>/{region,<chart>}.yaml`, as in platform-foundations) it passes images + region + chart values, inferring env/region from a values buffer or prompting from a chart file; otherwise passes a `values-*.yaml` from beside the chart (prompts if several). Needs `helm`.
     │   ├── mermaid.lua    Renders a mermaid block (or a whole `.mmd` file) to a PNG with `mmdc` and opens it in Preview. Needs mermaid-cli, plus a one-off headless Chrome install (see the file header).
     │   ├── images.lua     Opens image files (png, jpg, gif, webp, pdf...) in Preview instead of loading them as text.
     │   └── lazy.lua       Bootstraps lazy.nvim and imports every spec in lua/plugins/.

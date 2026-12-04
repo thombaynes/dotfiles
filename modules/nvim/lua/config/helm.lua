@@ -1,6 +1,9 @@
 -- Helm: `<leader>rh` in a yaml file inside a Helm chart renders it with `helm template` into a split.
 -- In templates/ it renders just that template; anywhere else in the chart (e.g. values.yaml) it renders the whole chart.
 -- If the chart has per-env `values-*.yaml` next to Chart.yaml, it is passed with -f (you are prompted when there are several).
+-- Layered layout (platform-foundations): <root>/charts/<name>, <root>/images/images.yaml, <root>/values/<env>/<region>/{region,<name>}.yaml.
+-- There it passes images.yaml + region.yaml + <name>.yaml, prompting for env/region. From a values/<env>/<region>/<name>.yaml
+-- buffer the chart, env and region are inferred, so no prompt.
 local group = vim.api.nvim_create_augroup("config_helm", { clear = true })
 
 -- nvim has no Helm filetype detection of its own. Inside a chart (a folder with Chart.yaml):
@@ -39,47 +42,93 @@ local function show(result)
   vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf, desc = "Close helm render" })
 end
 
+local function exists(path) return vim.uv.fs_stat(path) ~= nil end
+
+-- Layered layout root for a chart dir (<root>/charts/<name>), or nil.
+local function layered_root(chart)
+  local root = vim.fs.dirname(vim.fs.dirname(chart))
+  if vim.fs.basename(vim.fs.dirname(chart)) == "charts"
+    and exists(root .. "/images/images.yaml") and exists(root .. "/values") then
+    return root
+  end
+end
+
+-- Layered files for chart `name` in env/region.
+local function layered_files(root, name, env_region)
+  local dir = root .. "/values/" .. env_region
+  local files = { root .. "/images/images.yaml" }
+  for _, f in ipairs({ dir .. "/region.yaml", dir .. "/" .. name .. ".yaml" }) do
+    if exists(f) then table.insert(files, f) end
+  end
+  return files
+end
+
+local function helm_cmd(name, chart, files, show_only)
+  local cmd = { "helm", "template", name, chart }
+  if show_only then vim.list_extend(cmd, { "--show-only", show_only }) end
+  for _, f in ipairs(files) do vim.list_extend(cmd, { "-f", f }) end
+  return cmd
+end
+
+local function run(cmd)
+  show(vim.system(cmd, { text = true }):wait())
+end
+
+local function select_one(items, prompt, on_choice, format_item)
+  if #items == 1 then return on_choice(items[1]) end
+  vim.ui.select(items, { prompt = prompt, format_item = format_item }, function(choice)
+    if choice then on_choice(choice) end
+  end)
+end
+
 local function render()
   local file = vim.api.nvim_buf_get_name(0)
-  local chart_file = vim.fs.find("Chart.yaml", { upward = true, path = vim.fs.dirname(file) })[1]
-  if not chart_file then
-    vim.notify("Not inside a Helm chart (no Chart.yaml found)", vim.log.levels.WARN)
-    return
-  end
   if vim.fn.executable("helm") == 0 then
     vim.notify("helm is not installed", vim.log.levels.ERROR)
     return
   end
 
+  -- Case 1: a values file in a layered tree (<root>/values/<env>/<region>/<name>.yaml) -> infer everything.
+  local vroot, env_region, vname = file:match("^(.*)/values/([^/]+/[^/]+)/([^/]+)%.ya?ml$")
+  if vroot and vname ~= "region" and exists(vroot .. "/charts/" .. vname .. "/Chart.yaml") then
+    local chart = vroot .. "/charts/" .. vname
+    return run(helm_cmd(vname, chart, layered_files(vroot, vname, env_region)))
+  end
+
+  local chart_file = vim.fs.find("Chart.yaml", { upward = true, path = vim.fs.dirname(file) })[1]
+  if not chart_file then
+    vim.notify("Not inside a Helm chart (no Chart.yaml found)", vim.log.levels.WARN)
+    return
+  end
   local chart = vim.fs.dirname(chart_file)
-
-  local cmd = { "helm", "template", "release", chart }
   local rel = file:sub(#chart + 2)
-  if rel:match("^templates/") then
-    vim.list_extend(cmd, { "--show-only", rel })
-  end
+  local show_only = rel:match("^templates/") and rel or nil
 
-  local function run(values)
-    if values then
-      vim.list_extend(cmd, { "-f", values })
+  -- Case 2: inside a chart of a layered tree -> prompt for env/region.
+  local root = layered_root(chart)
+  if root then
+    local name = vim.fs.basename(chart)
+    local choices = {}
+    for _, f in ipairs(vim.fn.glob(root .. "/values/*/*/" .. name .. ".yaml", false, true)) do
+      table.insert(choices, f:match("/values/([^/]+/[^/]+)/[^/]+$"))
     end
-    local result = vim.system(cmd, { text = true }):wait()
-    show(result)
-  end
-
-  local values = vim.fn.glob(chart .. "/values-*.yaml", false, true)
-  if #values == 0 then
-    run()
-  elseif #values == 1 then
-    run(values[1])
-  else
-    vim.ui.select(values, {
-      prompt = "Helm values file:",
-      format_item = function(v) return vim.fs.basename(v) end,
-    }, function(choice)
-      if choice then run(choice) end
+    if #choices == 0 then
+      vim.notify("No values/<env>/<region>/" .. name .. ".yaml found under " .. root, vim.log.levels.WARN)
+      return
+    end
+    return select_one(choices, "Env/region:", function(er)
+      run(helm_cmd(name, chart, layered_files(root, name, er), show_only))
     end)
   end
+
+  -- Case 3: standalone chart; optional values-*.yaml beside Chart.yaml.
+  local values = vim.fn.glob(chart .. "/values-*.yaml", false, true)
+  if #values == 0 then
+    return run(helm_cmd("release", chart, {}, show_only))
+  end
+  select_one(values, "Helm values file:", function(v)
+    run(helm_cmd("release", chart, { v }, show_only))
+  end, vim.fs.basename)
 end
 
 vim.api.nvim_create_autocmd("FileType", {
