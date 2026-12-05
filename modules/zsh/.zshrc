@@ -50,6 +50,20 @@ _prepend_sudo() { [[ $BUFFER == sudo\ * ]] || BUFFER="sudo $BUFFER"; CURSOR=$#BU
 zle -N _prepend_sudo
 bindkey '^[s' _prepend_sudo
 
+# Ctrl-Z on an empty line resumes the suspended job (runs fg), so Ctrl-Z in and out of nvim toggles it.
+# With text typed it stashes the line for the next prompt instead of suspending
+_ctrl_z() {
+    if [[ -z $BUFFER ]]; then
+        BUFFER=fg
+        zle accept-line
+    else
+        zle push-input
+        zle clear-screen
+    fi
+}
+zle -N _ctrl_z
+bindkey '^Z' _ctrl_z
+
 # Alt-Left / Alt-Right move by word (and Alt-Right accepts one word of an autosuggestion).
 # The second pair is what iTerm2's Option-arrow key mappings send (see modules/iterm2/)
 bindkey '^[[1;3D' backward-word '^[[1;3C' forward-word

@@ -4,14 +4,14 @@ Emacs-style bindings, set up to feel like fish (see `modules/zsh/CONTEXT.md`). C
 
 ## Cursor & Editing
 
-| Key                 | Action                | Key                      | Action                                                      |
-| ------------------- | --------------------- | ------------------------ | ----------------------------------------------------------- |
-| `Ctrl-A` / `Ctrl-E` | Start / end of line   | `Alt-Left` / `Alt-Right` | Back / forward one word                                     |
-| `Ctrl-W`            | Delete word backward  | `Alt-D`                  | Delete word forward                                         |
-| `Ctrl-U`            | Delete the whole line | `Ctrl-K`                 | Delete to end of line                                       |
-| `Ctrl-Y`            | Paste deleted text    | `Ctrl-_`                 | Undo                                                        |
-| `Ctrl-C`            | Cancel line           | `Ctrl-D`                 | Exit (empty line) / delete char                             |
-| `Ctrl-L`            | Clear the screen      | `Ctrl-Z`                 | Suspend foreground job (resume with `fg`, list with `jobs`) |
+| Key                 | Action                | Key                      | Action                                                                                                                                                          |
+| ------------------- | --------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Ctrl-A` / `Ctrl-E` | Start / end of line   | `Alt-Left` / `Alt-Right` | Back / forward one word                                                                                                                                         |
+| `Ctrl-W`            | Delete word backward  | `Alt-D`                  | Delete word forward                                                                                                                                             |
+| `Ctrl-U`            | Delete the whole line | `Ctrl-K`                 | Delete to end of line                                                                                                                                           |
+| `Ctrl-Y`            | Paste deleted text    | `Ctrl-_`                 | Undo                                                                                                                                                            |
+| `Ctrl-C`            | Cancel line           | `Ctrl-D`                 | Exit (empty line) / delete char                                                                                                                                 |
+| `Ctrl-L`            | Clear the screen      | `Ctrl-Z`                 | Empty line: resume the suspended job (`fg`). Typed text: stash the line for the next prompt. (Inside a program like nvim it suspends it; list jobs with `jobs`) |
 
 ## History & Completion
 

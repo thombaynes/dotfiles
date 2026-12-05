@@ -13,7 +13,7 @@ Ctrl-_ | Undo
 Ctrl-C | Cancel line
 Ctrl-D | Exit (empty line) / delete char
 Ctrl-L | Clear the screen
-Ctrl-Z | Suspend foreground job (resume with `fg`, list with `jobs`)
+Ctrl-Z | Empty line: resume the suspended job (`fg`). Typed text: stash the line for the next prompt. (Inside a program like nvim it suspends it; list jobs with `jobs`)
 
 ## History & Completion
 Up / Down | Search history for what's typed, anywhere in the line

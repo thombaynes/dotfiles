@@ -7,3 +7,10 @@ command_timeout = 1000
 [directory]
 truncation_length = 0
 truncate_to_repo = false
+
+# Make suspended or background jobs (e.g. nvim after Ctrl-Z) hard to forget: a bold yellow pause symbol with the count
+[jobs]
+symbol = "⏸  "
+style = "bold yellow"
+format = "[$symbol$number]($style) "
+number_threshold = 1
