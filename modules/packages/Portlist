@@ -4,6 +4,9 @@
 # Auros
 # We don't add Kubernetes related dependencies to MacPorts: local clusters are only run with Homebrew.
 libsodium
+# awscli2 is the same major version as Homebrew's awscli. After installing, run `sudo port select --set awscli py313-awscli2`
+# to put `aws` on the PATH
+py313-awscli2
 rbenv
 ruby-build
 
@@ -38,7 +41,6 @@ zsh-history-substring-search
 zsh-syntax-highlighting
 
 # Versioned or differently named in MacPorts, pick the right one with `port search`
-# awscli (py313-awscli)
 # postgresql (postgresql16 or postgresql17)
 
 # No port, install another way
