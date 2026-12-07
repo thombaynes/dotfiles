@@ -8,29 +8,28 @@ cd "$DIR"
 profile_guard
 
 SOURCE="$(pwd -P)"
+CONFIG="$HOME/.config/key-mappings"
 DESTINATION="$HOME/Library/LaunchAgents"
+PLIST="com.local.KeyRemapping.plist"
 
 info "Setting up key mappings..."
 
-make_dir "$DESTINATION"
+make_dir "$CONFIG" "$DESTINATION"
+symlink "$SOURCE/keyboard-remap.swift" "$CONFIG/keyboard-remap.swift"
+symlink "$SOURCE/keyboards.json" "$CONFIG/keyboards.json"
+symlink "$SOURCE/$PLIST" "$DESTINATION/$PLIST"
 
-# One LaunchAgent per scope: global, plus one per keyboard (com.local.KeyRemapping.<name>.plist)
-for file in "$SOURCE"/com.local.KeyRemapping.*.plist; do
-    PLIST="$(basename "$file")"
-    symlink "$SOURCE/$PLIST" "$DESTINATION/$PLIST"
-
-    if dry_run; then
-        # The plist's Label is its file name
-        launchctl print "gui/$(id -u)/${PLIST%.plist}" >/dev/null 2>&1 || would "load $PLIST"
+if dry_run; then
+    # The plist's Label is its file name
+    launchctl print "gui/$(id -u)/${PLIST%.plist}" >/dev/null 2>&1 || would "load $PLIST"
+else
+    # Reload so the new mappings apply now rather than at next login. bootout fails harmlessly if it isn't loaded yet.
+    launchctl bootout "gui/$(id -u)" "$DESTINATION/$PLIST" 2>/dev/null
+    if launchctl bootstrap "gui/$(id -u)" "$DESTINATION/$PLIST"; then
+        substep_success "Loaded $PLIST."
     else
-        # Reload so the mapping applies now rather than at next login. bootout fails harmlessly if it isn't loaded yet.
-        launchctl bootout "gui/$(id -u)" "$DESTINATION/$PLIST" 2>/dev/null
-        if launchctl bootstrap "gui/$(id -u)" "$DESTINATION/$PLIST"; then
-            substep_success "Loaded $PLIST."
-        else
-            substep_error "Failed to load $PLIST."
-        fi
+        substep_error "Failed to load $PLIST."
     fi
-done
+fi
 
 success "Finished setting up key mappings."

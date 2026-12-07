@@ -1,0 +1,25 @@
+{
+  "global": {
+    "leftctrl": "f18",
+    "capslock": "rightctrl"
+  },
+  "keyboards": {
+    "K68": {
+      "vendor": "0x9aea",
+      "product": "0x1029",
+      "mappings": {
+        "escape": "grave"
+      }
+    },
+    "K2": {
+      "vendor": "0x5ac",
+      "product": "0x24f",
+      "mappings": {
+        "leftalt": "leftgui",
+        "leftgui": "leftalt",
+        "rightalt": "rightgui",
+        "rightgui": "rightalt"
+      }
+    }
+  }
+}

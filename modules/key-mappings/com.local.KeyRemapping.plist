@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.local.KeyRemapping</string>
+    <!--
+      Keeps keyboard-remap.swift running. It applies the mappings in keyboards.json at login and
+      again whenever a keyboard connects (see CONTEXT.md). setup.sh symlinks both files into
+      ~/.config/key-mappings, so the path below works for any user.
+      KeepAlive restarts it if it ever exits. Output goes to /tmp/key-remap.log.
+    -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-c</string>
+        <string>exec /usr/bin/swift "$HOME/.config/key-mappings/keyboard-remap.swift" "$HOME/.config/key-mappings/keyboards.json"</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/tmp/key-remap.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/key-remap.log</string>
+</dict>
+</plist>
