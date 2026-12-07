@@ -8,9 +8,9 @@ adjust-cursor-height = 20%
 # Ghostty draws box-drawing characters itself, so tmux's "heavy" pane borders look thin. Thicken them by 100% (tune to taste).
 adjust-box-thickness = 100%
 # Nudge any text colour that is too close to its background (dim ANSI blues, greys in tmux and nvim) until it reaches this
-# contrast ratio. 1 is off, 4.5 is WCAG AA, 21 is black on white. Tune to taste. Keep it at or below ~3.9: the Arthur theme's
+# contrast ratio. 1 is off, 4.5 is WCAG AA, 21 is black on white. Tune to taste. Keep it at or below ~3.9 (and at or below ~2.7 or zsh autosuggestions get lifted back to bright grey): the Arthur theme's
 # reds are 4.29 (red) and 3.99 (bright red) against its background, so a higher value washes them out to white
-minimum-contrast = 3.5
+minimum-contrast = 2.5
 # Neovide-style cursor trail: the cursor glides between positions, so it is easy to follow across nvim splits and tmux
 # panes. A GPU shader over the whole window, so it costs nothing inside nvim or tmux. See shaders/cursor_warp.glsl to tune.
 custom-shader = shaders/cursor_warp.glsl

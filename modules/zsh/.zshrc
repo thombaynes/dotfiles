@@ -71,6 +71,9 @@ command -v starship >/dev/null && eval "$(starship init zsh)"
 # Grey suggestion from history as you type, like fish. Ctrl-F accepts it (so do Right arrow and End); Tab stays plain completion
 if _plugin zsh-autosuggestions; then
     ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(_abbr_accept)
+    # Dim grey (256-colour 59, #5f5f5f), about 2.7:1 against the terminal background so it can't pass for typed text. Needs
+    # ghostty's minimum-contrast at or below that, or the terminal lifts it back up
+    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=59'
     bindkey '^F' autosuggest-accept
 fi
 
