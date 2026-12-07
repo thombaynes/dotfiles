@@ -13,9 +13,9 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 
 ## Render
 
-| Key          | Action                                                                                   | Key          | Action                                                              |
-| ------------ | ---------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------- |
-| `<leader>rm` | Toggle in-buffer markdown preview (render-markdown)                                      | `<leader>rb` | Open / close live markdown preview in the browser (renders mermaid) |
+| Key          | Action                                                                                                                                                        | Key          | Action                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------- |
+| `<leader>rm` | Toggle in-buffer markdown rendering (on by default, render-markdown)                                                                                          | `<leader>rb` | Open / close live markdown preview in the browser (renders mermaid) |
 | `<leader>rh` | Render the Helm chart template in a split (yaml; layered values/<env>/<region> trees infer or prompt env/region, else prompts for a values-*.yaml if several) |              |                                                                     |
 
 ## Tabs

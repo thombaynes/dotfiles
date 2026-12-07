@@ -49,7 +49,7 @@ nvim/
         ├── neo-tree.lua   File tree with Files / Buffers / Git sources, each tinted differently. Follows the current file and watches the disk. Some customization for speed.
         ├── neotest.lua    neotest with neotest-rspec and neotest-vitest.
         ├── markdown-preview.lua  markdown-preview.nvim: live browser preview that renders mermaid. Needs node for its build step.
-        ├── render-markdown.lua   render-markdown.nvim: in-buffer rendering. Off until toggled; mermaid stays as code.
+        ├── render-markdown.lua   render-markdown.nvim: in-buffer rendering. On by default (`<leader>rm` toggles); mermaid stays as code.
         ├── review.lua     review.nvim: PR-style line comments, copied to the clipboard for Claude Code.
         ├── tmux-navigator.lua  Moves between nvim splits and tmux panes. Pairs with the `is_vim` bindings in `modules/tmux/.tmux.conf`.
         ├── cyberdream.lua Colourscheme for nvim (cyberdream: neutral dark with neon accents).

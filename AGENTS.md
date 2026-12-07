@@ -17,7 +17,7 @@ The `modules/<name>/` rows are the modules the `Makefile` runs, in alphabetical 
 | `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile. |
 | `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |
 | `modules/iterm2/` | ❌ | The terminal for older Macs. iTerm2 preferences plist (iTerm2 reads it from this folder) and a font copy step for the Nerd Font symbols. |
-| `modules/key-mappings/` | ❌ | `hidutil` LaunchAgent plist for key remapping (left Ctrl as F18 for Hammerspoon, Escape as backtick). Caps Lock as Ctrl is not here: set it by hand in System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys. `setup.sh` symlinks it into `~/Library/LaunchAgents`. |
+| `modules/key-mappings/` | ✅ | `hidutil` LaunchAgent plists for key remapping: one global (left Ctrl as F18 for Hammerspoon, Caps Lock as Ctrl) and one per external keyboard. See `modules/key-mappings/CONTEXT.md`. |
 | `modules/macos/` | ❌ | `setup.sh` only: a long list of `defaults write` macOS preferences. |
 | `modules/nvim/` | ✅ | Neovim config, with the whole folder symlinked to `~/.config/nvim`. lazy.nvim with `config/` files (options keymaps and autocmds) and `plugins/` specs. See `modules/nvim/CONTEXT.md` for file map. Its `setup.sh` does the symlink. |
 | `modules/packages/` | ✅ | `Brewfile` of Homebrew formulae and casks, and `Portlist`, the MacPorts equivalent. `setup.sh` uses the profile's `PACKAGE_MANAGER` to choose between them. |

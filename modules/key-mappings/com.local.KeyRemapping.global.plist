@@ -3,17 +3,18 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.local.KeyRemapping</string>
+    <string>com.local.KeyRemapping.global</string>
     <!--
-      Runs hidutil at login to remap keys at the HID level. The mappings below are applied in
-      this order, and each one is source -> destination (usage codes are 0x700000000 + the
-      HID usage ID).
+      Mappings for ALL keyboards. Runs hidutil at login to remap keys at the HID level.
+      Each mapping is source -> destination (usage codes are 0x700000000 + the HID usage ID).
 
-        1. Left Control (0xE0) -> F18 (0x6D)           Left Ctrl becomes F18, which Hammerspoon uses as the hyper key
-        2. Escape (0x29)       -> Grave / Tilde (0x35) Escape types ` and ~
+        1. Left Control (0xE0) -> F18 (0x6D)   Left Ctrl becomes F18, which Hammerspoon uses as the hyper key
+        2. Caps Lock (0x39)    -> Right Control (0xE4)   Caps Lock acts as Ctrl
 
-      Caps Lock as Ctrl is set in System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys,
-      not here: a Caps Lock -> Control rule here gets caught by the Left Ctrl -> F18 rule.
+      Per-keyboard mappings live in their own com.local.KeyRemapping.<keyboard>.plist. A
+      per-keyboard mapping REPLACES this one on its device, so it must repeat these rules.
+
+      Caps Lock maps to Right Control, not Left Control, so it is not caught by the Left Ctrl -> F18 rule.
 
       HID usage IDs: https://developer.apple.com/library/archive/technotes/tn2450/_index.html
     -->
@@ -27,10 +28,7 @@
               "HIDKeyboardModifierMappingSrc": 0x7000000E0,
               "HIDKeyboardModifierMappingDst": 0x70000006D
             },
-            {
-              "HIDKeyboardModifierMappingSrc": 0x700000029,
-              "HIDKeyboardModifierMappingDst": 0x700000035
-            }
+            { "HIDKeyboardModifierMappingSrc": 0x700000039, "HIDKeyboardModifierMappingDst": 0x7000000E4 }
         ]}</string>
     </array>
     <key>RunAtLoad</key>
