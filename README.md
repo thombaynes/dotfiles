@@ -1,6 +1,6 @@
 # Dotfiles
 
-## Usage
+## Initial Usage - when running for the first time
 1. Restore your safely backed up ssh keys to `~/.ssh/`
     1. Alternatively, generate new ssh keys, and add these to your GitHub account
 2. Install (Homebrew or Macports) and git

@@ -16,5 +16,6 @@ info "Setting up Ghostty..."
 
 make_dir "$DESTINATION"
 symlink "$SOURCE/config.ghostty" "$DESTINATION/config.ghostty"
+symlink "$SOURCE/shaders" "$DESTINATION/shaders"
 
 success "Finished setting up Ghostty."

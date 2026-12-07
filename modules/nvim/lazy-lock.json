@@ -1,6 +1,7 @@
 {
   "beacon.nvim": { "branch": "master", "commit": "098ff96c33874339d5e61656f3050dbd587d6bd5" },
   "blink.cmp": { "branch": "main", "commit": "78336bc89ee5365633bcf754d93df01678b5c08f" },
+  "codediff.nvim": { "branch": "main", "commit": "4373a5cde3da0477d356c425e23a1542b996d48e" },
   "conform.nvim": { "branch": "master", "commit": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82" },
   "cyberdream.nvim": { "branch": "main", "commit": "39dad901aded43828feb6fbc4f76c8260130fc63" },
   "dropbar.nvim": { "branch": "master", "commit": "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5" },
@@ -21,6 +22,7 @@
   "nvim-treesitter": { "branch": "main", "commit": "d3b72927d068ca6d30a7e2abf2eea660a14414a9" },
   "nvim-web-devicons": { "branch": "master", "commit": "0dc0cfb0c6858041174a53c7aa4adaf65e994b3c" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
+  "review.nvim": { "branch": "main", "commit": "46fa59f63d71c883baf1f0f89cf52f91b42eaeb0" },
   "render-markdown.nvim": { "branch": "main", "commit": "d0eec75532054052517b493f70d9e804fb40a35c" },
   "vim-fugitive": { "branch": "master", "commit": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0" },
   "vim-tmux-navigator": { "branch": "master", "commit": "fb217852efb294a50a10507fc8d53709696b6e23" },

@@ -24,7 +24,7 @@ home() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}" }
 dot() { cd "${DOT_REPO:?DOT_REPO is not set in the profile}" }
 repos() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}/repos" }
 
-# Podman stands in for docker, where it is installed
+# docker runs podman, where it is installed
 command -v podman >/dev/null && alias docker=podman
 
 command -v nodenv >/dev/null && eval "$(nodenv init - zsh)"
@@ -85,6 +85,9 @@ command -v starship >/dev/null && eval "$(starship init zsh)"
 # Grey suggestion from history as you type, like fish. Ctrl-F accepts it (so do Right arrow and End); Tab stays plain completion
 if _plugin zsh-autosuggestions; then
     ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(_abbr_accept)
+    # Dim grey (256-colour 59, #5f5f5f), about 2.7:1 against the terminal background so it can't pass for typed text. Needs
+    # ghostty's minimum-contrast at or below that, or the terminal lifts it back up
+    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=59'
     bindkey '^F' autosuggest-accept
 fi
 
@@ -115,7 +118,7 @@ unfunction _plugin
 # Machine-specific settings that don't belong in the repo. Written by hand: setup.sh sets an existing ~/.zshrc aside as ~/.zshrc.bak
 test -r ~/.zshrc.local && source ~/.zshrc.local
 
-# Aliases from an old dotfiles setup in ~/.zshrc.local would hide the ll abbreviation and the code script (modules/bin)
+# Aliases in ~/.zshrc.local would hide the ll abbreviation and the code script (modules/bin)
 unalias ll code 2>/dev/null
 
 # ~/.zshrc.local can prepend Homebrew to PATH again (the work dotfiles tool does), so put the nodenv and rbenv shims

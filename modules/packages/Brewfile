@@ -39,6 +39,7 @@ brew "neovim"               # Editor. Config lives in nvim; `vi` is aliased to n
 brew "nmap"                 # Network Utility
 brew "postgresql"           # Great DB
 brew "redis"                # Great caching and sub tool
+brew "sox"                  # Audio CLI (sox, rec, play). Experimenting with it for playing a guitar through an audio interface, e.g. `sox -d -d overdrive 15 reverb 20`
 brew "ssh-copy-id"          # Utility for SSH keys
 brew "tmux"                 # Terminal window manager. Will have a growing config file in this repo
 brew "wget"                 # Utility for retrieving files
@@ -66,6 +67,7 @@ cask "ghostty" unless ENV["HOMEBREW_TERMINAL"] == "iterm2" # Terminal of choice.
 # cask "google-chrome"                # Gotta have Chrome (Managed by Auros)
 cask "hammerspoon"                  # ./hammerspoon has config details (left control is hyper key)
 cask "iterm2" unless ENV["HOMEBREW_TERMINAL"] == "ghostty" # Terminal for older Macs that Ghostty doesn't support
+cask "neovide-app"                  # GUI for Neovim, to try out
 cask "podman-desktop"                # GUI for managing containers and images with Podman
 # cask "slack"                        # Messaging app (managed by Auros)
 cask "sourcetree"                   # Git GUI app

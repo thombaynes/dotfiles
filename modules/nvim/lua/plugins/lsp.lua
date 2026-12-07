@@ -9,7 +9,7 @@ return {
       {
         "mason-org/mason-lspconfig.nvim",
         opts = {
-          ensure_installed = { "ts_ls", "ruby_lsp", "eslint", "lua_ls" },
+          ensure_installed = { "ts_ls", "ruby_lsp", "eslint", "lua_ls", "helm_ls" },
           automatic_enable = false,
         },
       },
@@ -18,8 +18,7 @@ return {
       vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
 
       vim.lsp.config("ruby_lsp", {
-        -- Mason's ruby-lsp has a hardcoded shebang for whichever Ruby was active when it was installed (it once
-        -- ended up on truffleruby), so it ignores the project's .ruby-version. Prefer, in order:
+        -- Mason's ruby-lsp has a hardcoded shebang for whichever Ruby was active when it was installed, so it ignores the project's .ruby-version. Prefer, in order:
         --   1. `bundle exec ruby-lsp` when the project's Gemfile.lock has ruby-lsp
         --   2. `rbenv exec ruby-lsp` when the project's rbenv Ruby has the ruby-lsp gem installed
         --   3. Mason's ruby-lsp as a last resort
@@ -56,7 +55,7 @@ return {
       })
 
       -- eslint only starts where the project has an eslint config
-      vim.lsp.enable({ "ts_ls", "ruby_lsp", "eslint", "lua_ls" })
+      vim.lsp.enable({ "ts_ls", "ruby_lsp", "eslint", "lua_ls", "helm_ls" })
 
       -- Extras on top of the nvim 0.11+ defaults (K, grn, gra, grr, gri, gO, [d, ]d; see :help lsp-defaults).
       vim.api.nvim_create_autocmd("LspAttach", {
@@ -67,10 +66,16 @@ return {
 
           map("gd", vim.lsp.buf.definition, "Go to definition")
           map("gD", vim.lsp.buf.type_definition, "Go to type definition")
-          map("<leader>d", vim.diagnostic.open_float, "Line diagnostics")
+          map("<leader>d", function()
+            -- Own colours (see cyberdream.lua) so the float stands out from the buffer behind it
+            local _, win = vim.diagnostic.open_float({ border = "rounded", source = true })
+            if win then
+              vim.wo[win].winhighlight = "NormalFloat:DiagnosticFloat,FloatBorder:DiagnosticFloatBorder"
+            end
+          end, "Line diagnostics")
           map("<leader>q", vim.diagnostic.setloclist, "Buffer diagnostics to location list")
-          map("<leader>F", function() vim.lsp.buf.format({ bufnr = args.buf }) end, "Format buffer")
-          map("<C-k>", vim.lsp.buf.signature_help, "Signature help")
+          -- gK beside K (hover). Not <C-k>: that's tmux-navigator's pane up. Insert mode has <C-s> by default.
+          map("gK", vim.lsp.buf.signature_help, "Signature help")
           map("<leader>i", function()
             vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf }), { bufnr = args.buf })
           end, "Toggle inlay hints")
@@ -87,7 +92,7 @@ return {
             map("<leader>O", ts_action("source.organizeImports"), "Organize imports")
           end
 
-          -- Replaces ALE's fix_on_save for Ruby (standardrb via ruby-lsp)
+          -- Format Ruby on save (standardrb via ruby-lsp)
           local client = vim.lsp.get_client_by_id(args.data.client_id)
           if client and client.name == "ruby_lsp" then
             vim.api.nvim_create_autocmd("BufWritePre", {

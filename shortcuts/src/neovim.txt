@@ -1,5 +1,5 @@
 # Neovim
-> Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-key, lualine, tmux-navigator, neotest, blink.cmp, conform, render-markdown, markdown-preview, built-in LSP.
+> Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-key, lualine, tmux-navigator, neotest, blink.cmp, conform, render-markdown, markdown-preview, review.nvim, built-in LSP.
 
 ## Files & Navigation
 <leader>p | Find files (fzf-lua)
@@ -8,11 +8,12 @@
 <leader>? | Show buffer keymaps
 <leader>- | Maximise window
 <leader>= | Equalise windows
+<leader><leader> | Toggle last buffer
 
 ## Render
 <leader>rm | Toggle in-buffer markdown preview (render-markdown)
 <leader>rb | Open / close live markdown preview in the browser (renders mermaid)
-<leader>rh | Render the Helm chart template in a split (yaml; prompts for a values-*.yaml if several)
+<leader>rh | Render the Helm chart template in a split (yaml; layered values/<env>/<region> trees infer or prompt env/region, else prompts for a values-*.yaml if several)
 
 ## Tabs
 gt | Next tab
@@ -35,6 +36,8 @@ Y | Yank to end of line
 gd | Go to definition
 gD | Go to type definition
 K | Hover docs
+gK | Signature help (function parameters)
+<C-s> | Insert mode: signature help (default)
 grn | Rename
 gra | Code action
 grr | References
@@ -42,6 +45,8 @@ gri | Implementation
 gO | Document symbols
 [d / ]d | Prev / next diagnostic
 <leader>d | Line diagnostics
+<leader>q | Buffer diagnostics to the location list
+<leader>i | Toggle inlay hints (inline type / parameter names)
 <leader>I | Add all missing imports (TypeScript)
 <leader>O | Organize imports (TypeScript)
 
@@ -56,13 +61,30 @@ gO | Document symbols
 <leader>hb | Toggle line blame
 <leader>hB | Full blame for line
 
+## Code review (review.nvim) - comment, then paste into Claude
+<leader>vv | Review uncommitted changes (diff tab)
+<leader>vb | Review branch against master
+<leader>vc | Review picked commits
+<leader>vn | Note on the line / selection (any file)
+<leader>ve | Edit the comment under the cursor
+<leader>vd | Delete the comment under the cursor
+<leader>vl | List all comments
+<leader>vx | Copy all comments to the clipboard
+i | Diff tab: add a comment (visual for a range)
+F | Diff tab: comment on the whole file
+r | Diff tab: mark file reviewed, go to next
+]n / [n | Diff tab: next / prev comment
+C | Diff tab: copy comments to the clipboard
+q | Diff tab: copy, archive the comments and close
+? | Diff tab: all keys
+
 ## Completion (blink.cmp) and formatting
 <leader>c | Toggle autocomplete (off by default)
 <C-space> | Open completion menu by hand
 <C-n> / <C-p> | Select next / prev item
 <C-y> | Accept item
 <C-e> | Hide menu
-<leader>f | Format file (prettier, if the project has a config)
+<leader>f | Format file (prettier if the project has a config, jq for other JSON, else the LSP)
 
 ## Testing (neotest)
 <leader>t | Run spec file
