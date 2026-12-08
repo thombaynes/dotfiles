@@ -20,6 +20,7 @@ The `modules/<name>/` rows are the modules the `Makefile` runs, in alphabetical 
 | `modules/key-mappings/` | ✅ | Key remapping with `hidutil`. `keyboards.json` holds a global mapping and a profile per keyboard (left Ctrl as F18 for Hammerspoon and Caps Lock as Ctrl everywhere, K68: Escape as backtick, K2: Alt/Win swap). `keyboard-remap.swift` is a daemon, run by a LaunchAgent, that applies them and re-applies when a keyboard connects. See `modules/key-mappings/CONTEXT.md`. |
 | `modules/macos/` | ❌ | `setup.sh` only: a long list of `defaults write` macOS preferences. |
 | `modules/nvim/` | ✅ | Neovim config, with the whole folder symlinked to `~/.config/nvim`. lazy.nvim with `config/` files (options keymaps and autocmds) and `plugins/` specs. See `modules/nvim/CONTEXT.md` for file map. Its `setup.sh` does the symlink. |
+| `modules/opencode/` | ❌ | OpenCode TUI settings. `cli.json` is symlinked into `~/.config/opencode/`; provider config in `opencode.json` is managed separately. |
 | `modules/packages/` | ✅ | `Brewfile` of Homebrew formulae and casks, and `Portlist`, the MacPorts equivalent. `setup.sh` uses the profile's `PACKAGE_MANAGER` to choose between them. |
 | `modules/tmux/` | ❌ | `.tmux.conf`, symlinked into `~`.  `setup.sh` also clones tpm to `~/.tmux/plugins/tpm`. Plugins are declared in the conf and installed with `prefix + I`. |
 | `modules/vscode/` | ❌ | VS Code `settings.json`, symlinked into the app's User folder. |

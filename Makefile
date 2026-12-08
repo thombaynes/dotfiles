@@ -10,6 +10,7 @@ MODULES += zsh          # Login shell and zsh config, including the abbreviation
 MODULES += git          # Config and the SSH signing key setup
 MODULES += tmux         # Clones tpm
 MODULES += nvim         # nvim and plugins and custom scripts
+MODULES += opencode     # OpenCode TUI settings, symlinked into ~/.config/opencode
 MODULES += bin          # global scripts
 MODULES += claude
 MODULES += duti         # Default apps, needs the apps installed by packages
