@@ -4,6 +4,7 @@ Older Macs use MacPorts (`Portlist`) and newer Macs use Homebrew (`Brewfile`). T
 
 ## Adding or removing a package
 
+- When installing packages, check which laptop you are running on (the active profile's `PACKAGE_MANAGER`, see `profiles/`) and use that manager only. Don't install with the other one.
 - Consider both managers. If it isn't clear whether a package belongs in one or both, ask the user.
 - MacPorts has a narrower range than Homebrew. Check whether the package exists there (`port search`, or https://ports.macports.org) and tell the user what you found, so they can decide. Port names often differ or are versioned (`terraform-1.17`, `helm-4.3`). Packages with no port go in the "No port" comments at the bottom of `Portlist`.
 - Kubernetes tools are Homebrew only (see the comment in `Portlist`).

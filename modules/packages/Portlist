@@ -11,6 +11,7 @@ rbenv
 ruby-build
 
 # General
+claude-code
 coreutils
 curl
 duti

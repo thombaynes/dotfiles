@@ -37,6 +37,7 @@ brew "tree-sitter-cli"      # Compiles treesitter parsers for nvim (neotest need
 brew "uv"                   # Python: installs tools (uv tool install), project dependencies and Python versions. Needs no shims, see zsh/shims/CONTEXT.md. Trying out manim
 brew "neovim"               # Editor. Config lives in nvim; `vi` is aliased to nvim in zsh/.zshrc
 brew "nmap"                 # Network Utility
+brew "opencode"             # Open source AI coding agent for the terminal. Alternative to claude-code
 brew "postgresql"           # Great DB
 brew "redis"                # Great caching and sub tool
 brew "sox"                  # Audio CLI (sox, rec, play). Experimenting with it for playing a guitar through an audio interface, e.g. `sox -d -d overdrive 15 reverb 20`
@@ -60,7 +61,8 @@ unless ENV["HOMEBREW_LOCAL_CLUSTER"] == "false"
 end
 
 cask "alfred"                       # Used instead of Spotlight (and also offers a clipboard history)
-cask "firefox"                      # Gotta have the fox
+cask "claude-code"                  # Anthropic's agentic coding tool for the terminal. Config lives in ./claude
+cask "firefox"                    # Gotta have the fox
 # The profile's TERMINAL (see profiles/) picks one of ghostty and iterm2. brew drops variables without the HOMEBREW_ prefix,
 # so setup.sh passes it as HOMEBREW_TERMINAL. Without it, e.g. a hand-run brew bundle, both install
 cask "ghostty" unless ENV["HOMEBREW_TERMINAL"] == "iterm2" # Terminal of choice. Config lives in ./ghostty

@@ -12,6 +12,9 @@ typeset -U PATH path
 # MacPorts (no-op if it isn't installed), then the scripts from modules/bin/
 path=(/opt/local/bin(N/) /opt/local/sbin(N/) $HOME/.local/bin $path)
 
+# opencode, where its curl installer (https://opencode.ai/v2/install) puts it on machines without the Homebrew formula. No-op without it
+path=($HOME/.opencode/bin(N/) $path)
+
 # Language settings
 export LC_ALL=en_CA.UTF-8
 export LANG=en_CA.UTF-8

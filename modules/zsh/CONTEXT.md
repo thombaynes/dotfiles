@@ -27,7 +27,7 @@ zsh/
 ├── abbreviations.list   Every abbreviation, one `name expansion` per line.
 ├── abbreviations.zsh    Reads the list and binds Space/Enter to expand it. Sourced by `.zshrc`.
 ├── shims/               Runtime version managers (rbenv, nodenv, asdf). Has its own `CONTEXT.md`: read it before adding a runtime.
-│   ├── .zsh-path-shims  Puts the nodenv, rbenv and asdf shims first on `PATH` (in that order). Sourced last by `.zprofile` and `.zshrc`.
+│   ├── .zsh-path-shims  Puts the nodenv, rbenv and asdf shims first on `PATH` (in that order). Sourced last by `.zprofile`.
 │   ├── .tool-versions   asdf's global tool versions. Symlinked to `~/.tool-versions`.
 │   ├── rbenv_version    The global Ruby. Symlinked to `~/.rbenv/version`; `rbenv global` writes through the link.
 │   ├── nodenv_version   The global Node. Symlinked to `~/.nodenv/version`; `nodenv global` writes through the link.
