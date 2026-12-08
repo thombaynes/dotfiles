@@ -37,6 +37,7 @@ week | Print the current week number
 worktree-cleanup | List git worktrees merged into the default branch across `$HOME_REPO`, `repos/` and `legacy-repos/`; `-r` removes them and their branches, `-rf` also discards uncommitted/untracked changes, `-t` also selects worktrees whose last commit is over 2 weeks old (abbr `wtc`)
 pubkey | Copy the profile's `$SSH_KEY.pub` to the clipboard
 emptytrash | Empty the Trash and the download quarantine history
+bedrock-login | Set `AWS_BEARER_TOKEN_BEDROCK` in the current shell to a short-term Bedrock token signed by the `ergo-bedrock` role (override with `$BEDROCK_ROLE_ARN`; optional region arg, default `$AWS_REGION` or us-west-2); the zsh function evals the `export` line the `bin/` script prints
 code | Open Visual Studio Code, on the current directory when given no arguments
 ytaudio | Download just the audio of a YouTube (or other yt-dlp) URL in its original format (usually .opus, no re-encoding) in the current directory; extra args go to yt-dlp (e.g. `--yes-playlist`)
 

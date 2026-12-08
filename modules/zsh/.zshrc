@@ -24,6 +24,9 @@ home() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}" }
 dot() { cd "${DOT_REPO:?DOT_REPO is not set in the profile}" }
 repos() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}/repos" }
 
+# Set AWS_BEARER_TOKEN_BEDROCK in this shell
+bedrock-login() { eval "$(command bedrock-login "$@")" }
+
 # docker runs podman, where it is installed
 command -v podman >/dev/null && alias docker=podman
 
