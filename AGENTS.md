@@ -14,6 +14,7 @@ The `modules/<name>/` rows are the modules the `Makefile` runs, in alphabetical 
 | `modules/claude/` | ❌ | Claude Code status line, and `skills/`. Symlinks into `~/.claude/` |
 | `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |
 | `modules/ghostty/` | ❌ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. |
+| `modules/alacritty/` | ❌ | Basic Alacritty config, symlinked. A terminal for older Macs where iTerm2 is slow (no Metal renderer). |
 | `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile. |
 | `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |
 | `modules/iterm2/` | ❌ | The terminal for older Macs. iTerm2 preferences plist (iTerm2 reads it from this folder) and a font copy step for the Nerd Font symbols. |

@@ -18,6 +18,7 @@ MODULES += macos
 MODULES += key-mappings
 MODULES += hammerspoon  # Skips itself when Hammerspoon is not installed
 MODULES += ghostty      # Likewise
+MODULES += alacritty    # Likewise. The terminal for older Macs where iTerm2 is slow
 MODULES += iterm2       # Likewise. Also copies the Nerd Font symbols that packages installed
 MODULES += vscode       # Likewise
 
