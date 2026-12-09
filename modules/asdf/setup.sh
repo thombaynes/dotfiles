@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Install the runtimes in zsh/shims/.tool-versions with asdf and its plugins.
+# Install the runtimes in zsh/runtime-versions/.tool-versions with asdf and its plugins.
 # The asdf binary itself comes from the profile's package manager (modules/packages).
 # This module only installs plugins and versions.
 
@@ -11,7 +11,7 @@ cd "$DIR"
 
 profile_guard
 
-TOOLS_FILE="$DOT_REPO/modules/zsh/shims/.tool-versions"
+TOOLS_FILE="$DOT_REPO/modules/zsh/runtime-versions/.tool-versions"
 
 if ! command -v asdf > /dev/null 2>&1; then
     if dry_run; then

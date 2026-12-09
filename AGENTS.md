@@ -11,7 +11,7 @@ The `modules/<name>/` rows are the modules the `Makefile` runs, in alphabetical 
 | Path | CONTEXT.md | Contents |
 | --- | --- | --- |
 | `modules/bin/` | ✅ | Small custom scripts, symlinked into `~/.local/bin/` (on the zsh `PATH`). Shell-independent commands go here as bash scripts, not as shell functions. |
-| `modules/asdf/` | ✅ | Installs the runtime versions in `modules/zsh/shims/.tool-versions` with asdf plugins, including Go for the `ergo` CLI. The `asdf` binary comes from `modules/packages`. |
+| `modules/asdf/` | ✅ | Installs the runtime versions in `modules/zsh/runtime-versions/.tool-versions` with asdf plugins, including Go for the `ergo` CLI. The `asdf` binary comes from `modules/packages`. |
 | `modules/claude/` | ❌ | Claude Code status line, and `skills/`. Symlinks into `~/.claude/` |
 | `modules/ergo/` | ✅ | Builds the Go `ergo` CLI from `$HOME_REPO/ergo/cli` and links it as `~/.local/bin/ergo`. The login forms are evaled by the zsh `ergo` function. |
 | `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |

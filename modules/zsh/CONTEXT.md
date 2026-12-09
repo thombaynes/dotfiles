@@ -26,14 +26,14 @@ zsh/
 ├── .zshrc               Interactive shells: history, options, nodenv/rbenv, completion, key bindings, starship, plugins.
 ├── abbreviations.list   Every abbreviation, one `name expansion` per line.
 ├── abbreviations.zsh    Reads the list and binds Space/Enter to expand it. Sourced by `.zshrc`.
-├── shims/               Runtime version managers (rbenv, nodenv, asdf). Has its own `CONTEXT.md`: read it before adding a runtime.
-│   ├── .zsh-path-shims  Puts the nodenv, rbenv and asdf shims first on `PATH` (in that order). Sourced last by `.zprofile`.
+├── .zsh-path-runtimes   Puts the nodenv, rbenv and asdf shim dirs first on `PATH` (in that order). Sourced last by `.zprofile`.
+├── runtime-versions/    The runtime managers' version pins (rbenv, nodenv, asdf). Has its own `CONTEXT.md`: read it before adding a runtime.
 │   ├── .tool-versions   asdf's global tool versions. Symlinked to `~/.tool-versions`. The `asdf` module installs them.
 │   ├── rbenv_version    The global Ruby. Symlinked to `~/.rbenv/version`; `rbenv global` writes through the link.
 │   ├── nodenv_version   The global Node. Symlinked to `~/.nodenv/version`; `nodenv global` writes through the link.
 │   └── CONTEXT.md       How the runtime managers are split, and how to add one.
 ├── CONTEXT.md           This file.
 ├── starship.toml        Prompt config (full path in the directory module). Symlinked to `~/.config/starship.toml`.
-└── setup.sh             Symlinks `.zprofile` and `.zshrc` into `~`, `starship.toml` into `~/.config`, and the `shims/` version files into `~`, `~/.rbenv` and `~/.nodenv`, and makes the package manager's zsh (brew or MacPorts, not `/bin/zsh`) the login shell, adding it to `/etc/shells` first.
+└── setup.sh             Symlinks `.zprofile` and `.zshrc` into `~`, `starship.toml` into `~/.config`, and the `runtime-versions/` version files into `~`, `~/.rbenv` and `~/.nodenv`, and makes the package manager's zsh (brew or MacPorts, not `/bin/zsh`) the login shell, adding it to `/etc/shells` first.
 ```
 
