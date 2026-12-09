@@ -10,6 +10,8 @@ be      bundle exec
 bi      bundle install
 dcu     docker-compose up -d
 dcd     docker-compose down
+el      ergo login
+eo      ergo opencode
 ga      git add
 gaa     git add --all
 gb      git branch

@@ -2,7 +2,8 @@
 
 There are many different ways to manage the shims for runtimes. The most frequently used languages (Ruby and Node) use "first party" managers that are build just for those languages.
 
-Things that are less frequent in use (and in the number of shims available) use asdf.
+Things that are less frequent in use (and in the number of shims available) use asdf. `modules/asdf`
+installs the versions in `.tool-versions`, so add a runtime there as well as to this list.
 
 ## When making changes
 

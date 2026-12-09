@@ -38,6 +38,7 @@ worktree-cleanup | List git worktrees merged into the default branch across `$HO
 pubkey | Copy the profile's `$SSH_KEY.pub` to the clipboard
 emptytrash | Empty the Trash and the download quarantine history
 bedrock-login | Set `AWS_BEARER_TOKEN_BEDROCK` in the current shell to a short-term Bedrock token signed by the `ergo-bedrock` role (override with `$BEDROCK_ROLE_ARN`; optional region arg, default `$AWS_REGION` or us-west-2); the zsh function evals the `export` line the `bin/` script prints
+ergo | Ergo CLI in `$HOME_REPO/ergo/cli`. `ergo`/`ergo login` set `AWS_BEARER_TOKEN_BEDROCK` in this shell; `ergo claude` starts the LiteLLM proxy if needed then runs Claude Code; `ergo opencode` runs opencode; `ergo help` summarises the commands. The zsh function evals only the login forms
 code | Open Visual Studio Code, on the current directory when given no arguments
 ytaudio | Download just the audio of a YouTube (or other yt-dlp) URL in its original format (usually .opus, no re-encoding) in the current directory; extra args go to yt-dlp (e.g. `--yes-playlist`)
 

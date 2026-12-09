@@ -46,22 +46,58 @@ elif [ "$PACKAGE_MANAGER" = macports ]; then
         error "Homebrew has formulae installed, which clash with MacPorts. Uninstall them (casks are OK) and try again."
         exit 1
     fi
-    dry_run || info "Installing Portlist packages..."
+    dry_run || info "Installing and updating Portlist packages..."
+    # One snapshot of the port state instead of a `port` call per Portlist entry:
+    # installed says what is missing, outdated says what has an update.
+    installed_ports="$(port -q installed < /dev/null 2>/dev/null | awk '{print $1}')"
+    outdated_ports="$(port -q outdated < /dev/null 2>/dev/null | awk '{print $1, $2, $4}')"
+    updates=""
     while read package; do
         if [[ $package == $COMMENT ]] || [ -z "$package" ]; then
             continue
         fi
-        if dry_run; then
-            # port install doesn't upgrade, so only a missing port is a change
-            [ -n "$(port -q installed "$package" < /dev/null 2>/dev/null)" ] || would "install $package"
+        if ! grep -qxF "$package" <<< "$installed_ports"; then
+            if dry_run; then
+                would "install $package"
+            else
+                substep_info "Installing $package..."
+                if ! sudo port -N install "$package"; then
+                    substep_error "Failed to install $package."
+                fi
+            fi
             continue
         fi
-        substep_info "Installing or updating $package..."
-        if ! sudo port -N install "$package"; then
-            substep_error "Failed to install $package."
+        # port install doesn't upgrade, so an installed port is only a change when outdated
+        outdated_line="$(awk -v p="$package" '$1 == p {print $2, $3}' <<< "$outdated_ports")"
+        if [ -n "$outdated_line" ]; then
+            updates="$updates$package $outdated_line
+"
         fi
     done < Portlist
-    success "Finished installing Portlist packages."
+    # Installed on this machine but not listed in Portlist. Only report it: removing a
+    # port can take things with it, so that stays a deliberate `sudo port uninstall`.
+    if dry_run; then
+        portlist_ports="$(grep -vE '^\s*(#|$)' Portlist)"
+        while read -r package; do
+            [ -n "$package" ] || continue
+            if ! grep -qxF "$package" <<< "$portlist_ports"; then
+                would "review $package (installed but not in Portlist)"
+            fi
+        done <<< "$(port -q installed requested < /dev/null 2>/dev/null | awk '{print $1}' | sort -u)"
+    fi
+    # Updates come after installs, so a first run gets everything in one go
+    while read -r package from to; do
+        [ -n "$package" ] || continue
+        if dry_run; then
+            would "upgrade $package ($from → $to)"
+            continue
+        fi
+        substep_info "Upgrading $package..."
+        if ! sudo port -N upgrade "$package"; then
+            substep_error "Failed to upgrade $package."
+        fi
+    done <<< "$updates"
+    success "Finished installing and updating Portlist packages."
 else
     error "Unknown PACKAGE_MANAGER '$PACKAGE_MANAGER' in profile '$PROFILE'. Expected brew or macports."
     exit 1
