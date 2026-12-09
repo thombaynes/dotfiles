@@ -20,6 +20,11 @@
         "rightalt": "rightgui",
         "rightgui": "rightalt"
       }
+    },
+    "Kinesis": {
+      "vendor": "0x58f",
+      "product": "0x9410",
+      "mappings": {}
     }
   }
 }

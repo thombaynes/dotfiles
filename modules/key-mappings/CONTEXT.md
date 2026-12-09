@@ -45,3 +45,12 @@ The `K2` profile, Keychron K2 (`0x5ac` / `0x24f`). It has a Windows layout, so A
 | Left Win | Left Option |
 | Right Alt | Right Command |
 | Right Win | Right Option |
+
+## Kinesis
+
+The `Kinesis` profile, KB800 Kinesis Freestyle (`0x58f` / `0x9410`), connected over USB. It has no mappings of its own yet, so it gets only the global rules.
+
+| Key | Becomes |
+| --- | --- |
+| Left Control | F18 (as global) |
+| Caps Lock | Right Control (as global) |
