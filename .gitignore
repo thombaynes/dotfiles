@@ -3,3 +3,5 @@
 .DS_Store
 # The LSP uses ruby to run brew commands, but I don't really want this in the repo
 .ruby-lsp
+# Stops Spotlight indexing this repo. Created by modules/macos/setup.sh
+/.metadata_never_index

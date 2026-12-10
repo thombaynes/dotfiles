@@ -39,6 +39,33 @@ while read fn; do
     done < $fn
 done < <(find * -not -name "$(basename ${0})" -type f)
 
+# Default browser: the profile's DEFAULT_BROWSER handles web links. Hammerspoon's Hyper + B opens the same app
+case "$DEFAULT_BROWSER" in
+    chrome) BROWSER_ID=com.google.Chrome ;;
+    safari) BROWSER_ID=com.apple.Safari ;;
+    firefox) BROWSER_ID=org.mozilla.firefox ;;
+    *) BROWSER_ID="" ;;
+esac
+if [ -z "$BROWSER_ID" ]; then
+    substep_error "Unknown DEFAULT_BROWSER '$DEFAULT_BROWSER' in the $PROFILE profile, so the default browser was not set."
+    PROBLEMS=$((PROBLEMS + 1))
+elif [ -z "$(mdfind "kMDItemCFBundleIdentifier == '$BROWSER_ID'" | head -1)" ]; then
+    substep_info "$BROWSER_ID is not installed, so the default browser was not set."
+else
+    for scheme in http https; do
+        # duti -d prints the bundle ID of the current handler
+        if [[ "$(duti -d $scheme 2>/dev/null)" == "$BROWSER_ID" ]]; then
+            continue
+        elif dry_run; then
+            would "open $scheme links with $BROWSER_ID"
+        else
+            # macOS asks to confirm a default browser change
+            substep_info "Setting the default browser for $scheme links to $BROWSER_ID..."
+            duti -s $BROWSER_ID $scheme || { substep_error "Failed to set $BROWSER_ID as the default for $scheme."; PROBLEMS=$((PROBLEMS + 1)); }
+        fi
+    done
+fi
+
 shopt -u nocasematch
 
 if [ "$PROBLEMS" -eq 0 ]; then
