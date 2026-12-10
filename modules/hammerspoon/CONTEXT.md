@@ -12,10 +12,10 @@ Hammerspoon gives the Mac a global Hyper key. Left Control is remapped to F18 at
 * Hyper + L --> Lock Screen
 
 ## Apps (`apps.lua`)
-Each opens the app, or brings it to the front if it is running. The terminal and browser come from the profile's `TERMINAL` and `DEFAULT_BROWSER`, read by `profile.lua`, and a new value needs its bundle ID in `apps.lua`.
-* Hyper + Z --> Terminal
-* Hyper + C --> Slack
-* Hyper + B --> Browser
+Each opens the profile's app, or brings it to the front if it is running. `profile.lua` reads the profile, and a new value needs its bundle ID in `apps.lua`. A value of `NONE`, or a missing or unknown one, only logs to the Hammerspoon console.
+* Hyper + Z --> Terminal (`TERMINAL`)
+* Hyper + C --> Chat (`CHAT_APP`)
+* Hyper + B --> Browser (`DEFAULT_BROWSER`)
 
 ## Window management
 * Hyper + F --> Next fullscreen step

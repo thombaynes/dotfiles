@@ -6,6 +6,7 @@ HOME_REPO="$HOME/home_repo"             # Location of home_repo
 DOT_REPO="$HOME/dotfiles"              # Location of this dotfiles repo
 TERMINAL=alacritty                      # Faster than iTerm2 on older laptops
 DEFAULT_BROWSER=chrome                  # macOS default browser (set by modules/duti), opened by Hyper + B
+CHAT_APP=NONE                           # No Slack at home. Hyper + C only logs to the Hammerspoon console
 LOCAL_CLUSTER=false                    # No cluster on old laptop. Not enough memory
 PACKAGE_MANAGER=macports               # Package manager of choice
 SSH_KEY="$HOME/.ssh/id_ed25519"        # Location of public SSH key

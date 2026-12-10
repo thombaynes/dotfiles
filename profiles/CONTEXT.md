@@ -9,6 +9,6 @@ The profiles live in this folder as `<name>.sh`, which are plain shell assignmen
 - Every `setup.sh` calls `profile_guard` right after sourcing `scripts/functions.sh`. It uses the profile's `SKIP_MODULES` list and if the module is present, logs a skip message and exits.
 - Setup scripts call `load_profile` when they need a value before the guard (`modules/git/setup.sh`, to switch profile first).
 - `modules/zsh/.zprofile` sources it too and exports `HOME_REPO`, `DOT_REPO` and `SSH_KEY`.
-- `modules/hammerspoon/profile.lua` parses it for `TERMINAL` and `DEFAULT_BROWSER`, the apps on Hyper + Z and Hyper + B.
+- `modules/hammerspoon/profile.lua` parses it for `TERMINAL`, `CHAT_APP` and `DEFAULT_BROWSER`, the apps on Hyper + Z, C and B. `NONE` means no app on that laptop.
 - `modules/duti/setup.sh` makes `DEFAULT_BROWSER` the macOS default browser, so the OS and the profile agree.
 - A new value goes in every profile.
