@@ -34,13 +34,14 @@ brew "ripgrep"              # MacOS grep is slooooow. This installs rg in the pa
 brew "mas"                  # For installing App store apps (see bottom of this file)
 brew "hashicorp/tap/terraform" # Infrastructure as code. One version, no version manager
 brew "tree-sitter-cli"      # Compiles treesitter parsers for nvim (neotest needs the Ruby one)
-brew "uv"                   # Python: installs tools (uv tool install), project dependencies and Python versions. Needs no shims, see zsh/runtime-versions/CONTEXT.md. Trying out manim
+brew "uv"                   # Python: installs tools (uv tool install), project dependencies and Python versions. Needs no shims, see zsh/runtime-versions/CONTEXT.md.
 brew "neovim"               # Editor. Config lives in nvim; `vi` is aliased to nvim in zsh/.zshrc
 brew "nmap"                 # Network Utility
 brew "opencode"             # Open source AI coding agent for the terminal. Alternative to claude-code
 brew "postgresql"           # Great DB
 brew "redis"                # Great caching and sub tool
 brew "sox"                  # Audio CLI (sox, rec, play). Experimenting with it for playing a guitar through an audio interface, e.g. `sox -d -d overdrive 15 reverb 20`
+brew "manim"                # Math animation engine (Python). From Homebrew so it needs no uv setup
 brew "ssh-copy-id"          # Utility for SSH keys
 brew "tmux"                 # Terminal window manager. Will have a growing config file in this repo
 brew "wget"                 # Utility for retrieving files
@@ -60,7 +61,6 @@ unless ENV["HOMEBREW_LOCAL_CLUSTER"] == "false"
   brew "k3d"                # Runs k3s clusters in containers (on Podman)
 end
 
-cask "alfred"                       # Used instead of Spotlight (and also offers a clipboard history)
 cask "claude-code"                  # Anthropic's agentic coding tool for the terminal. Config lives in ./claude
 cask "firefox"                    # Gotta have the fox
 # The profile's TERMINAL (see profiles/) picks one of alacritty, ghostty and iterm2. brew drops variables without the HOMEBREW_ prefix,

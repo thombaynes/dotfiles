@@ -18,6 +18,7 @@ return {
     { "<leader>vd", "<cmd>Review delete<cr>", desc = "Review delete comment" },
     { "<leader>vl", "<cmd>Review list<cr>", desc = "Review list comments" },
     { "<leader>vx", "<cmd>Review export<cr>", desc = "Review export to clipboard" },
+    { "<leader>vC", "<cmd>Review clear<cr>", desc = "Review clear all comments (archived)" },
   },
   opts = {},
 }

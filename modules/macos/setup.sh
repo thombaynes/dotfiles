@@ -336,4 +336,20 @@ defaults write com.apple.messageshelper.MessageController SOInputLineSettings -d
 # Disable continuous spell checking
 defaults write com.apple.messageshelper.MessageController SOInputLineSettings -dict-add "continuousSpellCheckingEnabled" -bool false
 
+###############################################################################
+# Spotlight                                                                   #
+###############################################################################
+
+# Keep Spotlight from indexing code folders. Constant reindexing while agents edit files uses a lot of CPU.
+# A .metadata_never_index file does the same as adding the folder to Spotlight's "Don't index" list, without sudo.
+# The folders come from the profile (HOME_REPO and DOT_REPO)
+for code_dir in "$HOME_REPO" "$DOT_REPO"; do
+    if [ ! -d "$code_dir" ]; then
+        substep_info "$code_dir does not exist, so Spotlight indexing was not turned off for it."
+    elif [ ! -e "$code_dir/.metadata_never_index" ]; then
+        substep_info "Turning off Spotlight indexing for $code_dir..."
+        touch "$code_dir/.metadata_never_index"
+    fi
+done
+
 success "FInished setting macOS defaults. Note that some of these changes require a logout/restart to take effect."
