@@ -23,7 +23,14 @@ local function bindApp(key, bundleID, description)
     return
   end
   hyper:bind({}, key, function()
-    hs.application.launchOrFocusByBundleID(bundleID)
+    -- Focus a running copy first. With two installs of one app (like Slack in /Applications and ~/Applications),
+    -- launching by bundle ID lets macOS pick one, and it can start the copy that isn't running
+    local app = hs.application.get(bundleID)
+    if app then
+      app:activate()
+    else
+      hs.application.launchOrFocusByBundleID(bundleID)
+    end
     hyper.triggered = true
   end)
 end
