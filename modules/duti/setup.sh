@@ -8,7 +8,7 @@ cd "$DIR"
 profile_guard
 
 if ! command -v duti > /dev/null 2>&1; then
-    error "duti is not installed. Install it with the packages module (make packages)."
+    error "duti is not installed. Install it with the packages module (task packages)."
     exit 1
 fi
 

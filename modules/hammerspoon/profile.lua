@@ -17,7 +17,7 @@ if file then
   end
   file:close()
 else
-  hs.alert.show("No dotfiles profile found. Run make profile in the dotfiles repo")
+  hs.alert.show("No dotfiles profile found. Run task profile in the dotfiles repo")
 end
 
 return profile

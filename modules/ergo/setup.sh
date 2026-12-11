@@ -27,7 +27,7 @@ if ! command -v go > /dev/null 2>&1; then
     if dry_run; then
         would "install Go with asdf (modules/asdf)"
     else
-        error "go is not on the PATH. Run make asdf first."
+        error "go is not on the PATH. Run task asdf first."
         exit 1
     fi
 fi

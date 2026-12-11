@@ -1,0 +1,121 @@
+# Dotfiles for this laptop. See AGENTS.md.
+# bootstrap.sh is still the first step on a new Mac: it installs go-task and ends with task all.
+
+version: '3'
+
+silent: true
+
+vars:
+  # Install order for task all. Every module after packages needs something it installed
+  MODULES:
+    - packages      # Brewfile or Portlist, from the profile's PACKAGE_MANAGER
+    - zsh           # Login shell and zsh config, including the abbreviations list
+    - git           # Config and the SSH signing key setup
+    - tmux          # Clones tpm
+    - nvim          # nvim and plugins and custom scripts
+    - opencode      # OpenCode TUI settings, symlinked into ~/.config/opencode
+    - skills        # Clones the shared agent skills into ~/skillz
+    - bin           # global scripts
+    - asdf          # Runtime versions from zsh/runtime-versions/.tool-versions (after packages installs asdf)
+    - ergo          # Ergo Go CLI, built from $HOME_REPO/ergo/cli (needs the asdf Go runtime)
+    - claude
+    - duti          # Default apps, needs the apps installed by packages
+    - macos
+    - key-mappings
+    - hammerspoon   # Skips itself when Hammerspoon is not installed
+    - ghostty       # Likewise
+    - alacritty     # Likewise. The terminal for older Macs where iTerm2 is slow
+    - iterm2        # Likewise. Also copies the Nerd Font symbols that packages installed
+    - vscode        # Likewise
+  # What task status covers. macos has no dry run yet (see TODO/TODO.txt)
+  DRY_RUN_MODULES:
+    ref: 'without .MODULES "macos"'
+
+tasks:
+  default:
+    desc: List the public tasks and modules
+    cmds:
+      - task: help
+        silent: true
+
+  help:
+    desc: Show every module task and the install order
+    cmds:
+      - task --list-all --sort none
+      - cmd: echo ""
+      - cmd: 'echo "Modules: {{.MODULES | join " "}}"'
+        silent: true
+
+  all:
+    desc: Run every module's setup.sh in install order (bootstrap.sh does this)
+    cmds:
+      # Task calls in cmds run one at a time. Never use deps here: setup.sh scripts ask for sudo.
+      - for: { var: MODULES, as: MODULE }
+        task: '{{.MODULE}}'
+
+  status:
+    desc: What each setup.sh would change (read-only)
+    cmds:
+      - scripts/status.sh {{.DRY_RUN_MODULES | join " "}} || true
+
+  profile:
+    desc: Show this laptop's profile, or switch it with NAME=<name>
+    interactive: true
+    cmds:
+      - /bin/bash -c '. scripts/functions.sh && load_profile "$1" && info "Using the $PROFILE profile."' _ '{{.NAME}}'
+
+  shortcuts:
+    desc: Regenerate the shortcuts/ cheat sheets
+    cmds:
+      - shortcuts/generate.sh
+
+  status-*:
+    vars:
+      MODULE: '{{index .MATCH 0}}'
+    cmds:
+      - scripts/status.sh -v '{{.MODULE}}' || true
+
+  # Each module has its own task, e.g. task nvim. Keep the list in install order.
+  packages:
+    cmds: [{ task: run, vars: { MODULE: packages } }]
+  zsh:
+    cmds: [{ task: run, vars: { MODULE: zsh } }]
+  git:
+    cmds: [{ task: run, vars: { MODULE: git } }]
+  tmux:
+    cmds: [{ task: run, vars: { MODULE: tmux } }]
+  nvim:
+    cmds: [{ task: run, vars: { MODULE: nvim } }]
+  opencode:
+    cmds: [{ task: run, vars: { MODULE: opencode } }]
+  skills:
+    cmds: [{ task: run, vars: { MODULE: skills } }]
+  bin:
+    cmds: [{ task: run, vars: { MODULE: bin } }]
+  asdf:
+    cmds: [{ task: run, vars: { MODULE: asdf } }]
+  ergo:
+    cmds: [{ task: run, vars: { MODULE: ergo } }]
+  claude:
+    cmds: [{ task: run, vars: { MODULE: claude } }]
+  duti:
+    cmds: [{ task: run, vars: { MODULE: duti } }]
+  macos:
+    cmds: [{ task: run, vars: { MODULE: macos } }]
+  key-mappings:
+    cmds: [{ task: run, vars: { MODULE: key-mappings } }]
+  hammerspoon:
+    cmds: [{ task: run, vars: { MODULE: hammerspoon } }]
+  ghostty:
+    cmds: [{ task: run, vars: { MODULE: ghostty } }]
+  alacritty:
+    cmds: [{ task: run, vars: { MODULE: alacritty } }]
+  iterm2:
+    cmds: [{ task: run, vars: { MODULE: iterm2 } }]
+  vscode:
+    cmds: [{ task: run, vars: { MODULE: vscode } }]
+
+  run:
+    internal: true
+    cmds:
+      - ./modules/{{.MODULE}}/setup.sh

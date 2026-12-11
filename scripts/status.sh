@@ -18,7 +18,7 @@ fi
 
 # load_profile would ask for one, and a status check shouldn't change anything
 if [ ! -e "$PROFILE_LINK" ]; then
-    error "No profile linked at $PROFILE_LINK. Pick one with make profile NAME=<name>."
+    error "No profile linked at $PROFILE_LINK. Pick one with task profile NAME=<name>."
     exit 1
 fi
 load_profile
@@ -35,7 +35,7 @@ for module in "$@"; do
     CHANGES=$(grep -c '==== Would ' <<< "$OUTPUT")
     if [ "$STATUS" -ne 0 ]; then
         DRIFTED=1
-        substep_error "$module: dry run failed. See make status-$module."
+        substep_error "$module: dry run failed. See task status-$module."
     elif [ "$CHANGES" -eq 1 ]; then
         DRIFTED=1
         substep_error "$module: 1 change"
@@ -48,7 +48,7 @@ for module in "$@"; do
 done
 
 if [ -n "$DRIFTED" ]; then
-    error "make <module> applies a module's changes, and make status-<module> lists them."
+    error "task <module> applies a module's changes, and task status-<module> lists them."
     exit 1
 fi
 success "Everything is in sync."

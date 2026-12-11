@@ -47,7 +47,7 @@ set_zsh_shell() {
             would "install zsh with $PACKAGE_MANAGER (expected at $ZSH_PATH) and make it the login shell"
             return
         fi
-        substep_error "$ZSH_PATH is not installed. Run make packages first."
+        substep_error "$ZSH_PATH is not installed. Run task packages first."
         return 1
     fi
     # chsh only accepts shells listed in /etc/shells

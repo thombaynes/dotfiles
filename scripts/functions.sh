@@ -40,7 +40,7 @@ profile_guard() {
     fi
 }
 
-# Dry run (DOTFILES_DRY_RUN=1, set by scripts/status.sh for make status): each setup.sh reports what it would change
+# Dry run (DOTFILES_DRY_RUN=1, set by scripts/status.sh for task status): each setup.sh reports what it would change
 # and changes nothing. Everything a setup.sh changes must go through these helpers or be skipped in a dry run.
 dry_run() {
     [ -n "$DOTFILES_DRY_RUN" ]

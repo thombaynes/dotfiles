@@ -28,7 +28,25 @@ else
     error "Failed to install XCode command line tools."
 fi
 
-# Every module's setup.sh, in the install order kept in the Makefile
-make all
+# The modules run through Task (go-task). The packages module keeps it installed, but the first run needs it before task all.
+if ! command -v task > /dev/null 2>&1; then
+    info "Installing go-task..."
+    case "$PACKAGE_MANAGER" in
+        brew)
+            brew install go-task || { error "Failed to install go-task with Homebrew."; exit 1; }
+            ;;
+        macports)
+            PATH="$PATH:/opt/local/bin"
+            sudo port -N install go-task || { error "Failed to install go-task with MacPorts."; exit 1; }
+            ;;
+        *)
+            error "Unknown PACKAGE_MANAGER '$PACKAGE_MANAGER' in profile '$PROFILE'. Expected brew or macports."
+            exit 1
+            ;;
+    esac
+fi
+
+# Every module's setup.sh, in the install order kept in Taskfile.yml
+task all
 
 success "Finished installing Dotfiles"

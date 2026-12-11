@@ -19,12 +19,12 @@ if ! command -v asdf > /dev/null 2>&1; then
         success "Finished"
         exit 0
     fi
-    error "asdf is not installed. Run make packages first."
+    error "asdf is not installed. Run task packages first."
     exit 1
 fi
 
 if [ ! -f "$TOOLS_FILE" ]; then
-    error "$TOOLS_FILE not found. Run make zsh first to link the tool versions."
+    error "$TOOLS_FILE not found. Run task zsh first to link the tool versions."
     exit 1
 fi
 
