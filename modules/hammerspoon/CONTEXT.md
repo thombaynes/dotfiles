@@ -26,9 +26,9 @@ Each opens the profile's app, or brings it to the front if it is running. `profi
 * Hyper + w --> Next up step
 * Hyper + s --> Next down step
 * Hyper + m --> Minimize window
-* Hyper + alt + m --> Minimize all windows
+* Hyper + alt + m --> Unminimize one window
 
 ## Monitor management
-* Hyper + ⌘ + d --> Next Monitor
-* Hyper + ⌘ + a --> Previous Monitor
+* Hyper + ⌘ + a --> Next Monitor
+* Hyper + ⌘ + d --> Previous Monitor
 

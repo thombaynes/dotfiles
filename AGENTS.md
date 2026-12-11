@@ -1,12 +1,12 @@
 # Dotfiles
 
-Personal dotfiles for macOS. Everything the `Makefile` runs lives in `modules/`. Each module is a folder with a `setup.sh` that initialises its own domain (usually by symlinking its files into `~` or `~/.config`). The other root folders are not modules: `scripts/` and `profiles/` are read by the module scripts, `shortcuts/` is generated with `make shortcuts` (no `setup.sh`, not part of `make all`), and `TODO/` is notes. The root `Makefile` runs the modules and reports their status (see Makefile below).
+Personal dotfiles for macOS. Everything the `Taskfile.yml` runs lives in `modules/`. Each module is a folder with a `setup.sh` that initialises its own domain (usually by symlinking its files into `~` or `~/.config`). The other root folders are not modules: `scripts/` and `profiles/` are read by the module scripts, `shortcuts/` is generated with `task shortcuts` (no `setup.sh`, not part of `task all`), and `TODO/` is notes. The root `Taskfile.yml` runs the modules and reports their status (see Taskfile below).
 
 Make changes only if requested. Agents DO NOT commit - only humans do. When creating, editing, reviewing or linting `AGENTS.md` or `CONTEXT.md`, use the `context-update` skill.
 
 ## Folder Structure
 
-The `modules/<name>/` rows are the modules the `Makefile` runs; keep them and the other root-folder rows alphabetical by path. Install order is in `MODULES` in the `Makefile`.
+The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them and the other root-folder rows alphabetical by path. Install order is in `MODULES` in the `Taskfile.yml`.
 
 | Path | CONTEXT.md | Contents |
 | --- | --- | --- |
@@ -30,23 +30,23 @@ The `modules/<name>/` rows are the modules the `Makefile` runs; keep them and th
 | `modules/vscode/` | ❌ | VS Code `settings.json`, symlinked into the app's User folder. |
 | `modules/zsh/` | ✅ | The login shell. `.zprofile` and `.zshrc`, symlinked into `~`, set up to feel like fish: abbreviations (`abbreviations.list`), autosuggestions, syntax highlighting, substring history search. `setup.sh` also sets zsh as the login shell. |
 | `profiles/` | ✅ | One file of settings per kind of machine (`auros.sh`, `personal.sh`). `load_profile` links the active one. |
-| `scripts/` | ❌ | `functions.sh`, the shared helpers sourced by every `setup.sh`, including the dry run ones. `status.sh` runs each `setup.sh` in a dry run for `make status`. |
-| `shortcuts/` | ✅ | One-stop keyboard shortcut cheat sheets (`neovim.md`, `tmux.md`, `zsh.md`, `claude.md`) in a two-column markdown table that prints nicely. Also `workflows.md`, a hand-written file of how-tos that combine them. No `setup.sh`: `make shortcuts` regenerates the sheets (it runs `shortcuts/generate.sh`), and it is not part of `make all` or `bootstrap.sh`. |
+| `scripts/` | ❌ | `functions.sh`, the shared helpers sourced by every `setup.sh`, including the dry run ones. `status.sh` runs each `setup.sh` in a dry run for `task status`. |
+| `shortcuts/` | ✅ | One-stop keyboard shortcut cheat sheets (`neovim.md`, `tmux.md`, `zsh.md`, `claude.md`) in a two-column markdown table that prints nicely. Also `workflows.md`, a hand-written file of how-tos that combine them. No `setup.sh`: `task shortcuts` regenerates the sheets (it runs `shortcuts/generate.sh`), and it is not part of `task all` or `bootstrap.sh`. |
 | `TODO/` | ❌ | `TODO.txt`, loose ideas, and saved session transcripts. |
 
 ## Root files
 
-Root files: `bootstrap.sh` (entry point on a new Mac, ends with `make all`), `Makefile` (day-to-day running and status, see below), `LICENSE`, `README.md` (usage and customisation).
+Root files: `bootstrap.sh` (entry point on a new Mac: installs go-task if needed, then ends with `task all`), `Taskfile.yml` (day-to-day running and status, see below), `LICENSE`, `README.md` (usage and customisation).
 
-## Makefile
+## Taskfile
 
-`make help` lists the targets. `make <module>` runs that module's `setup.sh`, `make all` runs them all in the install order kept in `MODULES`, and `make profile` shows or switches the profile. bootstrap.sh stays the first step on a new Mac, because `make` needs the Command Line Tools that it installs.
+`task` lists the public tasks and modules. `task <module>` runs that module's `setup.sh`, `task all` runs them all in the install order kept in `MODULES`, and `task profile` shows or switches the profile. bootstrap.sh installs go-task before `task all` on a new Mac, since the packages module is what normally supplies it.
 
-`make status` is read-only. It runs each `setup.sh` in a dry run (`DOTFILES_DRY_RUN=1`) and prints one line per module: in sync, the number of changes it would make, or skipped by the profile. `make status-<module>` lists each change. It covers packages (`brew bundle check`, or missing ports), and every module except `macos`, which has no dry run yet.
+`task status` is read-only. It runs each `setup.sh` in a dry run (`DOTFILES_DRY_RUN=1`) and prints one line per module: in sync, the number of changes it would make, or skipped by the profile. `task status-<module>` lists each change. It covers packages (`brew bundle check`, or missing ports), and every module except `macos`, which has no dry run yet.
 
-When asked about the state of part of this laptop's config (is something set up, out of date, or would a setup change anything), run `make status` or `make status-<module>` rather than inspecting the files by hand.
+When asked about the state of part of this laptop's config (is something set up, out of date, or would a setup change anything), run `task status` or `task status-<module>` rather than inspecting the files by hand.
 
-A dry run depends on every change in a `setup.sh` going through the helpers in `scripts/functions.sh` (`symlink`, `make_dir`, `clear_broken_symlinks`), or being wrapped in `dry_run` with a `would "..."` report in its place. A plain command would run for real during `make status`.
+A dry run depends on every change in a `setup.sh` going through the helpers in `scripts/functions.sh` (`symlink`, `make_dir`, `clear_broken_symlinks`), or being wrapped in `dry_run` with a `would "..."` report in its place. A plain command would run for real during `task status`.
 
 ## Available tools - fzf, fzf-lua, ripgrep and nvim
 
@@ -56,5 +56,5 @@ Nvim is also equipped with plugins and key-mapping and LSP integrations to make 
 
 ## When making changes
 
-When adding new functionality not covered in other modules, make a new folder in `modules/` with a setup.sh and add it to the table above. The setup.sh sources `../../scripts/functions.sh`, calls `profile_guard` and supports dry run (see Makefile above), and the module goes in `MODULES` in the `Makefile` at its place in the install order.
+When adding new functionality not covered in other modules, make a new folder in `modules/` with a setup.sh and add it to the table above. The setup.sh sources `../../scripts/functions.sh`, calls `profile_guard` and supports dry run (see Taskfile above), and the module goes in `MODULES` in the `Taskfile.yml` at its place in the install order.
 

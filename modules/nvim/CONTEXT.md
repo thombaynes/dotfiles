@@ -42,11 +42,11 @@ nvim/
         ├── conform.lua    Formatting for JS/TS/JSON/CSS (prettier), XML (xmllint), JSON (jq) and Ruby (LSP).
         ├── dropbar.lua    Breadcrumbs in the winbar (symbols only, from LSP with a treesitter fallback).
         ├── fugitive.lua   Git stuff via vim-fugitive, loaded on its commands.
-        ├── fzf.lua        fzf-lua for file, text, buffer, recent-file and symbol lookups. See "fzf-lua" below.
+        ├── fzf.lua        fzf-lua for file, text, buffer, recent-file and symbol lookups. Shares the shell fzf's `FZF_DEFAULT_COMMAND` via the environment (set in `modules/zsh/.zprofile`).
         ├── gitsigns.lua   A bunch of useful git stuff in the window.
-        ├── lualine.lua    Statusline. Shows the relative path, with folders cut to one letter past 40 columns.
+        ├── lualine.lua    Statusline. Shows the relative path, shortening folders to fit the available width.
         ├── lsp.lua        nvim-lspconfig with mason and blink's capabilities. See the LSP + treesitter section below.
-        ├── neo-tree.lua   File tree with Files / Buffers / Git sources, each tinted differently. Follows the current file and watches the disk. Some customization for speed.
+        ├── neo-tree.lua   File tree with Files / Buffers / Git sources, the latter two tinted. Follows the current file and watches the disk. Some customization for speed.
         ├── neotest.lua    neotest with neotest-rspec and neotest-vitest.
         ├── markdown-preview.lua  markdown-preview.nvim: live browser preview that renders mermaid. Needs node for its build step.
         ├── render-markdown.lua   render-markdown.nvim: in-buffer rendering. On by default (`<leader>rm` toggles); mermaid stays as code.
@@ -79,11 +79,11 @@ Parsers are installed by `lua/plugins/treesitter.lua`. A FileType autocmd there 
 | Ruby | `ruby` parser. |
 | JavaScript / TypeScript | `javascript`, `typescript` and `tsx` parsers, for `.js`, `.ts`, `.jsx` and `.tsx`. |
 | JSON | `json` parser. |
-| YAML | `yaml` parser for every `.yaml` file. |
+| YAML | `yaml` parser for `.yaml` files (Helm templates use `helm`; see below). |
 | TOML | `toml` parser. |
 | Helm templates | `helm` parser (it needs `gotmpl` as well). nvim has no Helm detection, so `lua/config/helm.lua` sets the filetype `helm` for `.yaml`, `.yml`, `.tpl` and `.txt` files under `templates/` of a folder with a `Chart.yaml`, and `yaml.helm-values` (mapped to the `yaml` parser) for `values*.yaml` next to `Chart.yaml`. |
 | Go templates (`.tpl`) | `gotmpl` parser, for a `.tpl` outside a chart (nvim would call it smarty). |
-| Terraform / HCL | `terraform` and `hcl` parsers (needed by neotest). `terraform-vars` is mapped to `terraform`. |
+| Terraform / HCL | `terraform` and `hcl` parsers. `terraform-vars` is mapped to `terraform`. |
 | Markdown | `markdown` and `markdown_inline` parsers (needed by render-markdown). |
 
 ## Colourscheme customisations
@@ -96,16 +96,5 @@ Parsers are installed by `lua/plugins/treesitter.lua`. A FileType autocmd there 
 - The statusline bar under each split is set in `lua/plugins/lualine.lua`, not as highlight groups: it copies the cyberdream lualine theme, with a lighter bar (`#3c4048`) and a solid coloured mode block for the active window and a dim bar (`#1e2124`) for inactive ones. Contrast is noted in the file. A replacement theme needs a lualine theme of its own, or that file needs pointing at a different one.
 
 neo-tree's tints are derived from `Normal` on every `ColorScheme` event, so they follow any theme.
-
-## fzf-lua
-
-fzf-lua (`lua/plugins/fzf.lua`) is a Lua front end that drives the `fzf` binary (Brewfile) inside nvim. It is loaded lazily, on `:FzfLua` or its keys.
-
-- **File listing:** `files.cmd = vim.env.FZF_DEFAULT_COMMAND`. The shell's `fzf` runs with that, so the two stay in sync; change it in `modules/zsh/.zprofile` only.
-- **Why an env var:** nvim runs commands through `sh`, which can't see shell aliases or functions, so only an exported variable reaches it. nvim has to be started from a shell that has it (zsh does).
-- **Fallback:** if the variable is unset, `files.cmd` is nil and fzf-lua picks its own tool: `fd`, then `rg`, then `find`.
-- **Text search:** uses `rg`. The preview opens below the list rather than beside it, because side by side the results are squeezed and the matching text is cut off.
-- **Symbol search:** the workspace symbol lookup asks the LSP server (ruby-lsp for Ruby) for symbols matching what you type, so it uses neither `rg` nor `fd`. With no LSP client attached it reports "LSP: no client attached".
-- **`:checkhealth fzf-lua`** looks for `fd`, `fdfind` or `find`, never `rg`. Without `fd` it falls back to BSD `find` and reports `find: illegal option -- --` because `find --version` isn't valid there. That is cosmetic, and `fd` is in the Brewfile to silence it.
 
 Keyboard shortcuts are documented in `shortcuts/neovim.md` at the repo root.

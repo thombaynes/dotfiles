@@ -6,11 +6,11 @@
 2. Install (Homebrew or Macports) and git
 3. Clone this repository
 4. Run the `bootstrap.sh` script. It asks which profile this machine uses (`personal` or `auros`, see `profiles/`), or pass it: `./bootstrap.sh personal`
-    1. Alternatively, only run specific modules if you don't need everything, e.g. `make nvim` (see `make help` and [AGENTS.md](AGENTS.md))
-5. Afterwards, `make status` shows what any `setup.sh` would change, without changing anything
+    1. Alternatively, only run specific modules if you don't need everything, e.g. `task nvim` (see `task` and [AGENTS.md](AGENTS.md))
+5. Afterwards, `task status` shows what any `setup.sh` would change, without changing anything
 
 ## Contents
-See [AGENTS.md](AGENTS.md) for what each folder contains. The folders in `modules/` are what `make` runs.
+See [AGENTS.md](AGENTS.md) for what each folder contains. The folders in `modules/` are what `task all` runs.
 
 ### Notes from the original authour
 

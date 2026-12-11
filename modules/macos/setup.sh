@@ -68,8 +68,8 @@ defaults write NSGlobalDomain NSDisableAutomaticTermination -bool true
 # Disable the crash reporter
 defaults write com.apple.CrashReporter DialogType -string "none"
 
-# Restart automatically if the computer freezes
-sudo systemsetup -setrestartfreeze on
+# Restart automatically if the computer freezes. macOS 12 on Intel prints Error:-99 here even when the setting applies.
+sudo systemsetup -setrestartfreeze on 2>/dev/null
 
 # Disable smart quotes as they’re annoying when typing code
 defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
@@ -116,8 +116,8 @@ defaults write NSGlobalDomain AppleLocale -string "en_CA"
 defaults write NSGlobalDomain AppleMeasurementUnits -string "Centimeters"
 defaults write NSGlobalDomain AppleMetricUnits -bool true
 
-# Set the timezone; see `sudo systemsetup -listtimezones` for other values
-sudo systemsetup -settimezone "America/Vancouver" > /dev/null
+# Set the timezone; see `sudo systemsetup -listtimezones` for other values. Error:-99 on macOS 12 is harmless.
+sudo systemsetup -settimezone "America/Vancouver" >/dev/null 2>&1
 
 # Disable auto-correct
 defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false

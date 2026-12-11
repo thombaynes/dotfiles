@@ -4,7 +4,7 @@ Key remapping is done at the HID level with `hidutil`. `keyboards.json` is the o
 
 `keyboard-remap.swift` is a small daemon, run by the `com.local.KeyRemapping` LaunchAgent (`KeepAlive`). It applies every mapping at login, then listens for IOKit to announce a new keyboard and applies them again. `hidutil` mappings are lost when a keyboard disconnects or a Bluetooth keyboard wakes, so this puts them back as soon as it reconnects. It needs no Input Monitoring permission, because it watches the device registry and does not read key presses. `swift keyboard-remap.swift keyboards.json --once` applies the mappings once and exits. Its log is `/tmp/key-remap.log`.
 
-`setup.sh` symlinks the script and `keyboards.json` into `~/.config/key-mappings/` and the plist into `~/Library/LaunchAgents`. Edit `keyboards.json`, then run `make key-mappings` to restart the daemon with the changes. To add a keyboard, find its IDs with `hidutil list` and add an entry.
+`setup.sh` symlinks the script and `keyboards.json` into `~/.config/key-mappings/` and the plist into `~/Library/LaunchAgents`. Edit `keyboards.json`, then run `task key-mappings` to restart the daemon with the changes. To add a keyboard, find its IDs with `hidutil list` and add an entry.
 
 Things to know:
 
