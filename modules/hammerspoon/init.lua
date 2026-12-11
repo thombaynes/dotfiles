@@ -1,5 +1,6 @@
 require "hyper"
 require "apps"
+require "clipboard"
 require "lockscreen"
 require "minimising"
 require "spectacle"

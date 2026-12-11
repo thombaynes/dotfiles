@@ -17,6 +17,10 @@ Each opens the profile's app, or brings it to the front if it is running. `profi
 * Hyper + C --> Chat (`CHAT_APP`)
 * Hyper + B --> Browser (`DEFAULT_BROWSER`)
 
+## Clipboard history (`clipboard.lua`)
+ClipboardTool Spoon, vendored in `Spoons/` and linked into `~/.hammerspoon/Spoons/` by `setup.sh`. Keeps the last 100 copies, skips password-manager items.
+* Hyper + ⌘ + c --> Show/hide clipboard history (Enter copies; paste-on-select toggles inside the chooser)
+
 ## Window management
 * Hyper + F --> Next fullscreen step
 * Hyper + ⏎ --> Toggle Full Screen

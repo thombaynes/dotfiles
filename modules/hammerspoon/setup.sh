@@ -17,8 +17,15 @@ info "Setting up Hammerspoon..."
 substep_info "Creating Hammerspoon folder..."
 make_dir $DESTINATION
 
-find * -name "*.lua" -o -name "*.applescript" -o -name "*.js" | while read fn; do
+# Spoons are linked as whole folders below, so skip the files inside them here
+find * -path Spoons -prune -o \( -name "*.lua" -o -name "*.applescript" -o -name "*.js" \) -print | while read fn; do
     symlink "$SOURCE/$fn" "$DESTINATION/$fn"
+done
+
+substep_info "Linking Spoons..."
+make_dir "$DESTINATION/Spoons"
+for spoon in Spoons/*.spoon; do
+    symlink "$SOURCE/$spoon" "$DESTINATION/$spoon"
 done
 clear_broken_symlinks "$DESTINATION"
 
