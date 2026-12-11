@@ -44,6 +44,9 @@ gsh     git stash
 gshp    git stash pop
 gsw     git switch
 gswc    git switch -c
+gt      git tag -a
+gtd     git tag -d
+gtn     git tag -n
 k       kubectl
 ka      kubectl apply -f
 kc      kubectl create -f

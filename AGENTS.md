@@ -2,36 +2,37 @@
 
 Personal dotfiles for macOS. Everything the `Makefile` runs lives in `modules/`. Each module is a folder with a `setup.sh` that initialises its own domain (usually by symlinking its files into `~` or `~/.config`). The other root folders are not modules: `scripts/` and `profiles/` are read by the module scripts, `shortcuts/` is generated with `make shortcuts` (no `setup.sh`, not part of `make all`), and `TODO/` is notes. The root `Makefile` runs the modules and reports their status (see Makefile below).
 
-Make changes only if requested. Agents DO NOT commit - only humans do.
+Make changes only if requested. Agents DO NOT commit - only humans do. When creating, editing, reviewing or linting `AGENTS.md` or `CONTEXT.md`, use the `context-update` skill.
 
 ## Folder Structure
 
-The `modules/<name>/` rows are the modules the `Makefile` runs, in alphabetical order (the install order is in `MODULES` in the `Makefile`). The rows after them are the other folders at the root.
+The `modules/<name>/` rows are the modules the `Makefile` runs; keep them and the other root-folder rows alphabetical by path. Install order is in `MODULES` in the `Makefile`.
 
 | Path | CONTEXT.md | Contents |
 | --- | --- | --- |
-| `modules/bin/` | ✅ | Small custom scripts, symlinked into `~/.local/bin/` (on the zsh `PATH`). Shell-independent commands go here as bash scripts, not as shell functions. |
-| `modules/asdf/` | ✅ | Installs the runtime versions in `modules/zsh/runtime-versions/.tool-versions` with asdf plugins, including Go for the `ergo` CLI. The `asdf` binary comes from `modules/packages`. |
-| `modules/claude/` | ❌ | Claude Code status line, and `skills/`. Symlinks into `~/.claude/` |
-| `modules/ergo/` | ✅ | Builds the Go `ergo` CLI from `$HOME_REPO/ergo/cli` and links it as `~/.local/bin/ergo`. The login forms are evaled by the zsh `ergo` function. |
-| `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |
-| `modules/ghostty/` | ❌ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. |
 | `modules/alacritty/` | ❌ | Basic Alacritty config, symlinked. A terminal for older Macs where iTerm2 is slow (no Metal renderer). |
+| `modules/asdf/` | ✅ | Installs the runtime versions in `modules/zsh/runtime-versions/.tool-versions` with asdf plugins, including Go for the `ergo` CLI. The `asdf` binary comes from `modules/packages`. |
+| `modules/bin/` | ✅ | Small custom scripts, symlinked into `~/.local/bin/` (on the zsh `PATH`). Shell-independent commands go here as bash scripts, not as shell functions. |
+| `modules/claude/` | ❌ | Claude Code status line, and `skills/`. Symlinks into `~/.claude/` |
+| `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |
+| `modules/ergo/` | ✅ | Builds the Go `ergo` CLI from `$HOME_REPO/ergo/cli` and links it as `~/.local/bin/ergo`. The login forms are evaled by the zsh `ergo` function. |
+| `modules/ghostty/` | ❌ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. |
 | `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile. |
 | `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |
 | `modules/iterm2/` | ❌ | The terminal for older Macs. iTerm2 preferences plist (iTerm2 reads it from this folder) and a font copy step for the Nerd Font symbols. |
-| `modules/key-mappings/` | ✅ | Key remapping with `hidutil`. `keyboards.json` holds a global mapping and a profile per keyboard (left Ctrl as F18 for Hammerspoon and Caps Lock as Ctrl everywhere, K68: Escape as backtick, K2: Alt/Win swap). `keyboard-remap.swift` is a daemon, run by a LaunchAgent, that applies them and re-applies when a keyboard connects. See `modules/key-mappings/CONTEXT.md`. |
+| `modules/key-mappings/` | ✅ | Key remapping with `hidutil`. `keyboards.json` holds a global mapping and a profile per keyboard (left Ctrl as F18 for Hammerspoon and Caps Lock as Right Ctrl, K68: Escape as backtick, K2: Alt/Win swap). `keyboard-remap.swift` is a daemon, run by a LaunchAgent, that applies them and re-applies when a keyboard connects. See `modules/key-mappings/CONTEXT.md`. |
 | `modules/macos/` | ❌ | `setup.sh` only: a long list of `defaults write` macOS preferences. |
 | `modules/nvim/` | ✅ | Neovim config, with the whole folder symlinked to `~/.config/nvim`. lazy.nvim with `config/` files (options keymaps and autocmds) and `plugins/` specs. See `modules/nvim/CONTEXT.md` for file map. Its `setup.sh` does the symlink. |
 | `modules/opencode/` | ❌ | OpenCode TUI settings. `cli.json` is symlinked into `~/.config/opencode/`; provider config in `opencode.json` is managed separately. |
 | `modules/packages/` | ✅ | `Brewfile` of Homebrew formulae and casks, and `Portlist`, the MacPorts equivalent. `setup.sh` uses the profile's `PACKAGE_MANAGER` to choose between them. |
+| `modules/skills/` | ❌ | Clones the shared [skillz](https://github.com/thombaynes/skillz) skills into `~/skillz` for OpenCode and Claude Code. |
 | `modules/tmux/` | ❌ | `.tmux.conf`, symlinked into `~`.  `setup.sh` also clones tpm to `~/.tmux/plugins/tpm`. Plugins are declared in the conf and installed with `prefix + I`. |
 | `modules/vscode/` | ❌ | VS Code `settings.json`, symlinked into the app's User folder. |
 | `modules/zsh/` | ✅ | The login shell. `.zprofile` and `.zshrc`, symlinked into `~`, set up to feel like fish: abbreviations (`abbreviations.list`), autosuggestions, syntax highlighting, substring history search. `setup.sh` also sets zsh as the login shell. |
-| `TODO/` | ❌ | `TODO.txt`, loose ideas for this repo. |
 | `profiles/` | ✅ | One file of settings per kind of machine (`auros.sh`, `personal.sh`). `load_profile` links the active one. |
 | `scripts/` | ❌ | `functions.sh`, the shared helpers sourced by every `setup.sh`, including the dry run ones. `status.sh` runs each `setup.sh` in a dry run for `make status`. |
 | `shortcuts/` | ✅ | One-stop keyboard shortcut cheat sheets (`neovim.md`, `tmux.md`, `zsh.md`, `claude.md`) in a two-column markdown table that prints nicely. Also `workflows.md`, a hand-written file of how-tos that combine them. No `setup.sh`: `make shortcuts` regenerates the sheets (it runs `shortcuts/generate.sh`), and it is not part of `make all` or `bootstrap.sh`. |
+| `TODO/` | ❌ | `TODO.txt`, loose ideas, and saved session transcripts. |
 
 ## Root files
 

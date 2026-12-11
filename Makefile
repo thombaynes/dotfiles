@@ -11,6 +11,7 @@ MODULES += git          # Config and the SSH signing key setup
 MODULES += tmux         # Clones tpm
 MODULES += nvim         # nvim and plugins and custom scripts
 MODULES += opencode     # OpenCode TUI settings, symlinked into ~/.config/opencode
+MODULES += skills       # Clones the shared agent skills into ~/skillz
 MODULES += bin          # global scripts
 MODULES += asdf         # Runtime versions from zsh/runtime-versions/.tool-versions (after packages installs asdf)
 MODULES += ergo         # Ergo Go CLI, built from $HOME_REPO/ergo/cli (needs the asdf Go runtime)
