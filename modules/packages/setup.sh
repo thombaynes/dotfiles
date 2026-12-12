@@ -97,6 +97,22 @@ elif [ "$PACKAGE_MANAGER" = macports ]; then
             substep_error "Failed to upgrade $package."
         fi
     done <<< "$updates"
+
+    # mermaid-cli has no MacPorts port. Install it into ~/.local rather than using sudo,
+    # which would leave root-owned files in the home folder.
+    if [ -x "$HOME/.local/bin/mmdc" ]; then
+        substep_success "@mermaid-js/mermaid-cli is already installed."
+    elif dry_run; then
+        would "install @mermaid-js/mermaid-cli for mermaid rendering in nvim"
+    else
+        substep_info "Installing @mermaid-js/mermaid-cli..."
+        if npm install --global --prefix "$HOME/.local" @mermaid-js/mermaid-cli; then
+            substep_success "Installed @mermaid-js/mermaid-cli."
+        else
+            substep_error "Failed to install @mermaid-js/mermaid-cli."
+        fi
+    fi
+
     success "Finished installing and updating Portlist packages."
 else
     error "Unknown PACKAGE_MANAGER '$PACKAGE_MANAGER' in profile '$PROFILE'. Expected brew or macports."
