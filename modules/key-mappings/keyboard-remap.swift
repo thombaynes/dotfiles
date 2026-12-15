@@ -24,6 +24,7 @@ func log(_ message: String) {
 // Everything lives in static members: IOKit's callback is a C function pointer, which can't capture
 // the script's top-level variables.
 enum Remap {
+    static let workQueue = DispatchQueue(label: "com.local.KeyRemapping.work", qos: .utility)
     static var config: [String: Any] = [:]
     static var pending: DispatchWorkItem?
     static var iterator: io_iterator_t = 0
@@ -50,8 +51,13 @@ enum Remap {
         arguments += ["--set", json]
         process.arguments = arguments
         process.standardOutput = FileHandle.nullDevice
-        try? process.run()
-        process.waitUntilExit()
+        process.standardError = FileHandle.nullDevice
+        process.terminationHandler = { _ in }
+        do {
+            try process.run()
+        } catch {
+            log("Failed to run hidutil: \(error)")
+        }
     }
 
     // A keyboard's mapping replaces the global one on that device, so it gets the global rules plus its own
@@ -71,15 +77,16 @@ enum Remap {
         log("Applied key mappings")
     }
 
-    // A new device's HID service may not be ready the instant IOKit announces it, so apply again shortly after
+    // A new device's HID service may not be ready the instant IOKit announces it, so apply again shortly after.
+    // Runs on workQueue, not the main queue: IOKit and hidutil callbacks must never block each other.
     static func scheduleApply() {
         pending?.cancel()
         let work = DispatchWorkItem {
             applyAll()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { applyAll() }
+            workQueue.asyncAfter(deadline: .now() + 3) { applyAll() }
         }
         pending = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: work)
+        workQueue.asyncAfter(deadline: .now() + 1, execute: work)
     }
 
     static func keyboardsAppeared(_ refcon: UnsafeMutableRawPointer?, _ iter: io_iterator_t) {
@@ -114,8 +121,11 @@ enum Remap {
         matching["PrimaryUsagePage"] = 1  // Generic Desktop
         matching["PrimaryUsage"] = 6      // Keyboard
 
-        let port = IONotificationPortCreate(kIOMainPortDefault)
-        IONotificationPortSetDispatchQueue(port, DispatchQueue.main)
+        guard let port = IONotificationPortCreate(kIOMainPortDefault) else {
+            log("Failed to create IOKit notification port")
+            exit(1)
+        }
+        IONotificationPortSetDispatchQueue(port, workQueue)
         IOServiceAddMatchingNotification(port, kIOFirstMatchNotification, matching, { refcon, iter in Remap.keyboardsAppeared(refcon, iter) }, nil, &iterator)
         // Drain the existing devices so the callback fires only for new ones
         while case let service = IOIteratorNext(iterator), service != 0 { IOObjectRelease(service) }
