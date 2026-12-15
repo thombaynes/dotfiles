@@ -35,7 +35,7 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 | `Y`       | Yank to end of line                             | `<leader>ss` | Toggle spell check |
 | `*` / `#` | Visual mode: search for the selection (default) |              |                    |
 
-## Folding (treesitter file types; files open unfolded, except `it` blocks in specs)
+## Folding (treesitter file types; files open unfolded, specs open as an outline of `it` lines)
 
 | Key         | Action                                 | Key         | Action                          |
 | ----------- | -------------------------------------- | ----------- | ------------------------------- |
@@ -59,13 +59,13 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 
 ## Git (gitsigns)
 
-| Key          | Action                                  | Key          | Action             |
-| ------------ | --------------------------------------- | ------------ | ------------------ |
-| `]c` / `[c`  | Next / prev hunk                        | `<leader>hp` | Preview hunk       |
-| `<leader>hu` | Preview hunk inline                     | `<leader>hs` | Stage hunk         |
-| `<leader>hr` | Reset hunk                              | `<leader>hd` | Diff against index |
-| `<leader>hD` | Toggle deleted lines inline (all hunks) | `<leader>hb` | Toggle line blame  |
-| `<leader>hB` | Full blame for line                     |              |                    |
+| Key          | Action                                                                           | Key          | Action             |
+| ------------ | -------------------------------------------------------------------------------- | ------------ | ------------------ |
+| `]c` / `[c`  | Next / prev hunk                                                                 | `<leader>hp` | Preview hunk       |
+| `<leader>hu` | Preview hunk inline                                                              | `<leader>hs` | Stage hunk         |
+| `<leader>hr` | Reset hunk                                                                       | `<leader>hd` | Diff against index |
+| `<leader>hD` | Toggle inline diff for the whole file (deleted lines above changes, this window) | `<leader>hb` | Toggle line blame  |
+| `<leader>hB` | Full blame for line                                                              |              |                    |
 
 ## Code review (review.nvim) - comment, then paste into Claude
 

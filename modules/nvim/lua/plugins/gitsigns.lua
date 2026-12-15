@@ -21,7 +21,8 @@ return {
       map("<leader>hb", gs.toggle_current_line_blame, "Toggle line blame")
       map("<leader>hB", function() gs.blame_line({ full = true }) end, "Full blame for line")
       map("<leader>hd", gs.diffthis, "Diff against index")
-      map("<leader>hD", gs.toggle_deleted, "Toggle deleted lines inline (all hunks)")
+      -- Unified diff in this window: deleted lines shown inline above the changes, for the whole file. Repeat to close.
+      map("<leader>hD", function() gs.diffthis(nil, { unified = true }) end, "Toggle inline diff (whole file)")
       map("<leader>hs", gs.stage_hunk, "Stage hunk")
       map("<leader>hr", gs.reset_hunk, "Reset hunk")
       map("<leader>hu", gs.preview_hunk_inline, "Preview hunk inline")
