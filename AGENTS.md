@@ -11,11 +11,11 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | Path | CONTEXT.md | Contents |
 | --- | --- | --- |
 | `modules/alacritty/` | ❌ | Basic Alacritty config, symlinked. A terminal for older Macs where iTerm2 is slow (no Metal renderer). |
-| `modules/asdf/` | ✅ | Installs the runtime versions in `modules/zsh/runtime-versions/.tool-versions` with asdf plugins, including Go for the `ergo` CLI. The `asdf` binary comes from `modules/packages`. |
+| `modules/asdf/` | ✅ | Installs the runtime versions in `modules/zsh/runtime-versions/.tool-versions` with asdf plugins, including Go for the `ergo` CLI and OpenTofu for `infra/`. The `asdf` binary comes from `modules/packages`. |
 | `modules/bin/` | ✅ | Small custom scripts, symlinked into `~/.local/bin/` (on the zsh `PATH`). Shell-independent commands go here as bash scripts, not as shell functions. |
 | `modules/claude/` | ✅ | Claude Code setup: personal `CLAUDE.md`, status line, merged `settings.json`, and links to global skills from `~/skillz`. See `modules/claude/CONTEXT.md`. |
 | `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |
-| `modules/ergo/` | ✅ | Builds the Go `ergo` CLI from `$HOME_REPO/ergo/cli` and links it as `~/.local/bin/ergo`. The login forms are evaled by the zsh `ergo` function. |
+| `modules/ergo/` | ✅ | Builds the Go `ergo` CLI from `$HOME_REPO/bedrock/cli` and links it as `~/.local/bin/ergo`. The login forms are evaled by the zsh `ergo` function. |
 | `modules/ghostty/` | ❌ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. |
 | `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile. |
 | `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |

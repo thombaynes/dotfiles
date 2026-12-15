@@ -1,3 +1,4 @@
 terragrunt 0.69.3
 terraform 1.11.4
+opentofu 1.13.11
 golang 1.27.4

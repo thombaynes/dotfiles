@@ -27,7 +27,7 @@ repos() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}/repos" }
 # Set AWS_BEARER_TOKEN_BEDROCK in this shell
 bedrock-login() { eval "$(command bedrock-login "$@")" }
 
-# Ergo CLI: the login forms export AWS_BEARER_TOKEN_BEDROCK into this shell. claude/opencode run directly
+# Bedrock CLI: the login forms export AWS_BEARER_TOKEN_BEDROCK into this shell. claude/opencode run directly
 # so they keep the terminal; the binary prints the token line to stdout only for login.
 ergo() {
     case "$*" in

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Build the Ergo Go CLI from the home repo and link it into ~/.local/bin.
-# Source: $HOME_REPO/ergo/cli (profile HOME_REPO). The Go runtime comes from the asdf module.
+# Source: $HOME_REPO/bedrock/cli (profile HOME_REPO). The Go runtime comes from the asdf module.
 
 DIR=$(dirname "$0")
 cd "$DIR"
@@ -10,7 +10,7 @@ cd "$DIR"
 
 profile_guard
 
-CLI_DIR="$HOME_REPO/ergo/cli"
+CLI_DIR="$HOME_REPO/bedrock/cli"
 BINARY="$CLI_DIR/ergo"
 DESTINATION="$HOME/.local/bin"
 
