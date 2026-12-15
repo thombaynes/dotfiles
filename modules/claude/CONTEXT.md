@@ -6,11 +6,11 @@ Sets up `~/.claude/` for Claude Code. Run with `task claude`, after `task skills
 | --- | --- | --- |
 | `CLAUDE.md` | `~/.claude/CLAUDE.md` | Symlink. Personal instructions loaded in every session. Lasting preferences go here, not in memory. |
 | `statusline.sh` | `~/.claude/statusline.sh` | Symlink. Status line: model, directory and a context usage bar coloured by absolute tokens. |
-| `setup.sh` | `~/.claude/settings.json` | Merges a managed subset (status line, shell, retention, auto memory off, denied tools). See the comments in `setup.sh`. |
+| `settings.json` | `~/.claude/settings.json` | Merged by `setup.sh`, not linked. The managed subset (status line, shell, retention, auto memory off, denied tools). The reason for each is in the comments in `setup.sh`. |
 
 ## settings.json is merged, not linked
 
-Claude Code rewrites `settings.json` itself, so `setup.sh` merges its subset in with `jq`: objects key by key, arrays unioned. Change a managed setting in `setup.sh`, not in the file.
+Claude Code rewrites `settings.json` itself, so `setup.sh` merges its subset in with `jq`: objects key by key, arrays unioned. Change a managed setting in `modules/claude/settings.json`, not in `~/.claude/settings.json`.
 
 ## Skills
 

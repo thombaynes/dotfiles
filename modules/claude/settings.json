@@ -1,0 +1,14 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+  "cleanupPeriodDays": 9999,
+  "autoMemoryEnabled": false,
+  "env": {
+    "CLAUDE_CODE_SHELL": "/bin/zsh"
+  },
+  "permissions": {
+    "deny": ["Artifact"]
+  }
+}

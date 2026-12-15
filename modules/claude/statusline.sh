@@ -7,7 +7,6 @@
 # red after that.
 WARN_TOKENS=120000
 LIMIT_TOKENS=150000
-DEFAULT_WINDOW_SIZE=200000
 
 # The bar has one cell per TOKENS_PER_CELL up to LIMIT_TOKENS, plus one overflow
 # cell that lights up once usage goes beyond LIMIT_TOKENS.
@@ -22,20 +21,72 @@ COLOR_RED='38;2;255;64;64'      # #ff4040, alarming red
 
 input=$(cat)
 
-IFS=$'\t' read -r model pct size dir < <(echo "$input" | jq -r --argjson size "$DEFAULT_WINDOW_SIZE" '[
+# Tokens come only from the exact counts in current_usage. used_percentage can be measured against a different window
+# than context_window_size reports (a 400k window reported as 1M), so working tokens out from the two overstates usage.
+# used_percentage is read only to tell the start of a session (no usage at all yet) from the counts going missing.
+# read merges empty tab-separated fields, so a missing value shifts the rest. Only dir, last, may be empty.
+IFS=$'\t' read -r model used pct session project dir < <(echo "$input" | jq -r '[
     .model.display_name // "Claude",
+    (.context_window.current_usage // null
+        | if . then (.input_tokens // 0) + (.cache_creation_input_tokens // 0) + (.cache_read_input_tokens // 0)
+          else "-" end),
     .context_window.used_percentage // "-",
-    .context_window.context_window_size // $size,
+    .session_id // "-",
+    .workspace.project_dir // "-",
     .workspace.current_dir // .cwd // ""
 ] | @tsv')
 
-if [ "$pct" = "-" ]; then
-    printf '%s · %s · ctx --' "$model" "${dir##*/}"
-    exit 0
+# Paths with the home folder as ~
+tilde() {
+    case "$1" in
+        "$HOME") echo "~" ;;
+        "$HOME"/*) echo "~${1#"$HOME"}" ;;
+        *) echo "$1" ;;
+    esac
+}
+
+# Fish-style shortening: every folder but the last cut to its first letter (keeping a leading dot), ~/tdot/modules/claude -> ~/t/m/claude
+fish_path() {
+    local path parent short part
+    path=$(tilde "$1")
+    case "$path" in */*) ;; *) echo "$path"; return ;; esac
+    parent=${path%/*}
+    short=""
+    local IFS=/
+    for part in $parent; do
+        case "$part" in
+            "") ;;
+            .*) part=${part:0:2} ;;
+            *) part=${part:0:1} ;;
+        esac
+        short="$short$part/"
+    done
+    echo "$short${path##*/}"
+}
+
+# Where we are: the full path with ~, or once moved away from where the session started, the fish-style current path
+# followed by the start folder in full, ~/t/m/claude (from ~/tdot)
+if [ "$project" != "-" ] && [ -n "$dir" ] && [ "$dir" != "$project" ]; then
+    location="$(fish_path "$dir") (from $(tilde "$project"))"
+else
+    location=$(tilde "${dir:-$project}")
+    [ "$location" = "-" ] && location=""
 fi
 
-pct=$(printf '%.0f' "$pct")
-tokens=$((size * pct / 100))
+if [ "$used" = "-" ] && [ "$pct" = "-" ]; then
+    # Nothing sent yet, as at the start of a session
+    # A random emoji, picked from the session id so it stays the same each time the status line redraws
+    emojis=(🌱 ✨ 🚀 🌅 🍃 🫧 🌈 🐣 ☕ 🎈)
+    pick=$(printf '%s' "$([ "$session" = "-" ] && echo "$RANDOM" || echo "$session")" | cksum | cut -d' ' -f1)
+    printf '%s · %s · fresh context %s' "$model" "$location" "${emojis[pick % ${#emojis[@]}]}"
+    exit 0
+elif [ "$used" = "-" ]; then
+    # Usage is reported but the exact counts are gone: Claude Code's input has changed, so check statusline.sh
+    bar=$(printf "%${BAR_CELLS}s" "" | tr ' ' 'X')
+    printf '%s · %s · \033[%sm%s no counts\033[0m' "$model" "$location" "$COLOR_RED" "$bar"
+    exit 0
+fi
+tokens=$used
 
 if [ "$tokens" -ge "$LIMIT_TOKENS" ]; then
     color=$COLOR_RED
@@ -57,4 +108,4 @@ while [ "$i" -lt "$BAR_CELLS" ]; do
     i=$((i + 1))
 done
 
-printf '%s · %s · \033[%sm%s %sk/%sk\033[0m' "$model" "${dir##*/}" "$color" "$bar" "$((tokens / 1000))" "$((LIMIT_TOKENS / 1000))"
+printf '%s · %s · \033[%sm%s %sk/%sk\033[0m' "$model" "$location" "$color" "$bar" "$((tokens / 1000))" "$((LIMIT_TOKENS / 1000))"
