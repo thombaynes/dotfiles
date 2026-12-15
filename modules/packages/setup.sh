@@ -21,20 +21,43 @@ if [ "$PACKAGE_MANAGER" = brew ]; then
         exit 1
     fi
     if dry_run; then
-        # brew bundle installs and upgrades, and check reports both, one "→ ..." line each
+        # brew upgrade covers everything installed, not only the Brewfile (dependencies and
+        # hand-installed packages too), so upgrades come from brew outdated, with versions.
+        # Pinned packages are left out, as brew upgrade skips them.
+        outdated="$(brew outdated --verbose 2> /dev/null | grep -v '\[pinned')"
+        outdated_names="$(awk '{ name = $1; sub(/.*\//, "", name); print name }' <<< "$outdated")"
+        # brew bundle check reports missing and outdated Brewfile entries, one "→ ..." line each.
+        # The outdated ones are reported below, so only the missing ones are kept here.
         HOMEBREW_TERMINAL="$TERMINAL" HOMEBREW_LOCAL_CLUSTER="$LOCAL_CLUSTER" brew bundle check --verbose 2>&1 | while read -r line; do
             case "$line" in
                 "→ "*" needs to be installed or updated.")
                     line="${line#→ }"
-                    would "install or update ${line% needs to be installed or updated.}" ;;
+                    line="${line% needs to be installed or updated.}"
+                    name="${line##* }"
+                    grep -qxF "${name##*/}" <<< "$outdated_names" && continue
+                    would "install $line" ;;
                 "→ "*)
                     would "fix: ${line#→ }" ;;
             esac
         done
+        # Formulae print "name (installed) < latest" and casks "name (installed) != latest"
+        outdated_pattern='^([^ ]+) \((.*)\) (<|!=) ([^ ]+)'
+        while read -r line; do
+            [[ $line =~ $outdated_pattern ]] || continue
+            would "upgrade ${BASH_REMATCH[1]} (${BASH_REMATCH[2]} → ${BASH_REMATCH[4]})"
+        done <<< "$outdated"
     else
         info "Installing Brewfile packages..."
         HOMEBREW_TERMINAL="$TERMINAL" HOMEBREW_LOCAL_CLUSTER="$LOCAL_CLUSTER" brew bundle
         success "Finished installing Brewfile packages."
+        # brew bundle only upgrades Brewfile entries, so this catches their dependencies
+        # and anything installed by hand
+        info "Upgrading everything else Homebrew has installed..."
+        if brew upgrade; then
+            success "Finished upgrading Homebrew packages."
+        else
+            error "brew upgrade failed. See the output above."
+        fi
     fi
 elif [ "$PACKAGE_MANAGER" = macports ]; then
     if ! command -v port > /dev/null 2>&1; then

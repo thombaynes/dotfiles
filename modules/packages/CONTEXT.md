@@ -1,6 +1,6 @@
 # packages
 
-Older Macs use MacPorts (`Portlist`) and newer Macs use Homebrew (`Brewfile`). The profile's `PACKAGE_MANAGER` picks one, and `setup.sh` installs from it.
+Older Macs use MacPorts (`Portlist`) and newer Macs use Homebrew (`Brewfile`). The profile's `PACKAGE_MANAGER` picks one, and `setup.sh` installs from it. With Homebrew it then runs `brew upgrade`, so dependencies and hand-installed packages are upgraded too (the dry run reports them from `brew outdated`).
 
 ## Adding or removing a package
 

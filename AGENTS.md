@@ -42,7 +42,7 @@ Root files: `bootstrap.sh` (entry point on a new Mac: installs go-task if needed
 
 `task` lists the public tasks and modules. `task <module>` runs that module's `setup.sh`, `task all` runs them all in the install order kept in `MODULES`, and `task profile` shows or switches the profile. bootstrap.sh installs go-task before `task all` on a new Mac, since the packages module is what normally supplies it.
 
-`task status` is read-only. It runs each `setup.sh` in a dry run (`DOTFILES_DRY_RUN=1`) and prints one line per module: in sync, the number of changes it would make, or skipped by the profile. `task status-<module>` lists each change. It covers packages (`brew bundle check`, or missing ports), and every module except `macos`, which has no dry run yet.
+`task status` is read-only. It runs each `setup.sh` in a dry run (`DOTFILES_DRY_RUN=1`) and prints one line per module: in sync, the number of changes it would make, or skipped by the profile. `task status-<module>` lists each change. It covers every module except `macos`, which has no dry run yet.
 
 When asked about the state of part of this laptop's config (is something set up, out of date, or would a setup change anything), run `task status` or `task status-<module>` rather than inspecting the files by hand.
 
