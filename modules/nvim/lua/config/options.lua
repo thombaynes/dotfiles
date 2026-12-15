@@ -30,7 +30,8 @@ opt.showmode = false
 opt.swapfile = false
 opt.writebackup = false
 
--- Display: show tabs and trailing whitespace, hybrid line numbers, a fold column for margin, context around the cursor
+-- Display: show tabs and trailing whitespace, hybrid line numbers, a fold column (treesitter folds, see
+-- plugins/treesitter.lua), context around the cursor
 opt.list = true
 opt.listchars = { tab = "• ", trail = "•", extends = "»", precedes = "«" }
 opt.number = true

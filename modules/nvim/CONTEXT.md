@@ -53,7 +53,7 @@ nvim/
         ├── review.lua     review.nvim: PR-style line comments, copied to the clipboard for Claude Code.
         ├── tmux-navigator.lua  Moves between nvim splits and tmux panes. Pairs with the `is_vim` bindings in `modules/tmux/.tmux.conf`.
         ├── cyberdream.lua Colourscheme for nvim (cyberdream: neutral dark with neon accents).
-        ├── treesitter.lua Parsers and treesitter highlighting. See the LSP + treesitter section below. Needs `tree-sitter-cli` (Brewfile) to compile parsers.
+        ├── treesitter.lua Parsers, treesitter highlighting and folds. See the LSP + treesitter section below. Needs `tree-sitter-cli` (Brewfile) to compile parsers.
         └── which-key.lua  Popup of available keys after a prefix, plus a buffer-local keymap list.
 ```
 
@@ -72,7 +72,7 @@ Language servers come from `lua/plugins/lsp.lua`, installed by mason (`ensure_in
 
 ### Treesitter parsers
 
-Parsers are installed by `lua/plugins/treesitter.lua`. A FileType autocmd there starts treesitter highlighting and indent for the filetypes below (nvim starts it for markdown itself). If a file has no colour, run `:TSInstall! <lang>`.
+Parsers are installed by `lua/plugins/treesitter.lua`. A FileType autocmd there starts treesitter highlighting, indent and folds for the filetypes below (nvim starts it for markdown itself). Files open unfolded, except Ruby and JS/TS spec files, which open as an outline: everything folded, with each `describe`/`context` opened one level so its `it` lines show. If a file has no colour, run `:TSInstall! <lang>`.
 
 | Language / template | Specifics |
 | --- | --- |

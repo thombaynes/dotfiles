@@ -35,6 +35,15 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 | `Y`       | Yank to end of line                             | `<leader>ss` | Toggle spell check |
 | `*` / `#` | Visual mode: search for the selection (default) |              |                    |
 
+## Folding (treesitter file types; files open unfolded, except `it` blocks in specs)
+
+| Key         | Action                                 | Key         | Action                          |
+| ----------- | -------------------------------------- | ----------- | ------------------------------- |
+| `za`        | Toggle fold under cursor               | `zc` / `zo` | Close / open fold under cursor  |
+| `zC` / `zO` | Close / open fold and its nested folds | `zM` / `zR` | Close / open all folds          |
+| `zm` / `zr` | Close / open one more level            | `zj` / `zk` | Next fold start / prev fold end |
+| `[z` / `]z` | Start / end of current fold            |             |                                 |
+
 ## LSP
 
 | Key         | Action                                  | Key         | Action                                             |

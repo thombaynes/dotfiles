@@ -32,6 +32,15 @@ Y | Yank to end of line
 <leader>ss | Toggle spell check
 * / # | Visual mode: search for the selection (default)
 
+## Folding (treesitter file types; files open unfolded, specs open as an outline of `it` lines)
+za | Toggle fold under cursor
+zc / zo | Close / open fold under cursor
+zC / zO | Close / open fold and its nested folds
+zM / zR | Close / open all folds
+zm / zr | Close / open one more level
+zj / zk | Next fold start / prev fold end
+[z / ]z | Start / end of current fold
+
 ## LSP
 gd | Go to definition
 gD | Go to type definition
