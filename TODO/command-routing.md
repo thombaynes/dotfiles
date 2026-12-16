@@ -107,28 +107,5 @@ These are the rules to validate, not changes already made:
 ## 8. Questions to resolve
 
 - Is `t -> bin/utt` intentionally repo-relative while `tat` is a global `bin/` script? Should any abbreviation expand to a bare relative `bin/...` path? Deferred with the rest of the abbreviation review.
-- Should the `docker -> podman` alias have a fallback, or stay absent when podman is absent?
-- PATH precedence is accepted, including the runtimes at the top; no further action.
-- Should `~/.local/bin` get a generated inventory or a `task status` check that reports each symlink's producer and flags unexpected entries?
+- Done: `task status-bin` lists each `~/.local/bin` command and its producer; `task status` flags unknown entries as changes. See `modules/bin/CONTEXT.md`.
 - Would a single command-routing doc (for example `modules/zsh/commands.md`, linked from `CONTEXT.md`, `AGENTS.md`, and the `context-update` skill) be better than the current split between `AGENTS.md`, zsh `CONTEXT.md`, bin `CONTEXT.md`, and package docs?
-- Should there be a helper for humans and agents to diagnose a name (interactive login zsh, aliases, functions, abbreviations, PATH, and all `type -a` results), rather than relying on `which` or `command -v`?
-
-## Diagnosis recipe
-
-Use this to check the current machine, not to infer what a config file says:
-
-```zsh
-# Interactive login shell: closest to a normal tmux pane/tab
-zsh -lic '
-type -a -- NAME
-whence -v -- NAME
-whence -a -- NAME
-print -r -- "PATH:" $path
-(( $+aliases[NAME] )) && print -r -- "alias: $aliases[NAME]"
-(( $+functions[NAME] )) && print -r -- "function: defined"
-(( $+ABBRS[NAME] )) && print -r -- "abbreviation: $ABBRS[NAME]"
-(( $+ABBR_FUNCTIONS[NAME] )) && print -r -- "function abbreviation: $ABBR_FUNCTIONS[NAME]"
-'
-```
-
-Also check `ls -l ~/.local/bin` and `~/.rbenv/shims`, `~/.asdf/shims`, `~/.nodenv/shims`. For an agent context, repeat with the same non-interactive invocation the agent actually uses; a login shell alone does not prove `.zshrc` names will be available.
