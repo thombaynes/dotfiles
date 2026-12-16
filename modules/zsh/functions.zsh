@@ -1,5 +1,5 @@
-# Interactive functions, sourced by .zshrc after aliases.zsh. Functions that must change the current shell
-# (directory, environment) live here; standalone commands belong in modules/bin/.
+# Interactive functions that must change the current shell (directory, environment) live here
+# Standalone commands belong in modules/bin/.
 
 # Jump to the home repo, its repos/ folder and this dotfiles repo (paths come from the profile).
 home() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}" }
@@ -24,16 +24,7 @@ ergo() {
     esac
 }
 
-# Source a plugin installed by brew or MacPorts. Called and then removed by .zshrc.
-_plugin() {
-    local dir
-    for dir in ${HOMEBREW_PREFIX:-/opt/homebrew}/share /opt/local/share; do
-        test -r $dir/$1/$1.zsh && source $dir/$1/$1.zsh && return
-    done
-    return 1
-}
-
-# ZLE widgets. .zshrc binds them after loading plugins.
+# ZLE widgets. fish.zsh binds them when it enables the fish-style layer.
 _prepend_sudo() { [[ $BUFFER == sudo\ * ]] || BUFFER="sudo $BUFFER"; CURSOR=$#BUFFER }
 _ctrl_z() {
     if [[ -z $BUFFER ]]; then

@@ -12,7 +12,7 @@ The current routing guidance is split between `AGENTS.md` (`modules/bin`: shell-
 
 ## 1. Shell-level command forms
 
-Defined or loaded in `modules/zsh/.zshrc`, so they are for interactive zsh, not a plain `zsh -c` script invocation. Aliases and functions have moved into `modules/zsh/aliases.zsh` and `modules/zsh/functions.zsh`, sourced by `.zshrc` in that order. There is no general zsh problem with separate files; the ordering rule is explained below.
+Defined or loaded in `modules/zsh/.zshrc`, so they are for interactive zsh, not a plain `zsh -c` script invocation. Aliases and functions are in `aliases.zsh` and `functions.zsh`, sourced by `.zshrc` in that order. The fish-style layer is in `fish.zsh`, sourced last; removing that one line removes the fish behaviour while leaving aliases, functions and runtime setup intact.
 
 | Source | Names | Important behaviour |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Defined or loaded in `modules/zsh/.zshrc`, so they are for interactive zsh, not 
 | `aliases.zsh` aliases | `vi=nvim`; `docker=podman` only when `podman` is installed | Simple text substitution. `zsh` also supplies defaults such as `run-help=man` and `which-command=whence`. |
 | `functions.zsh` functions | `home`, `dot`, `repos` | Change the current shell's directory. `HOME_REPO`/`DOT_REPO` come from the profile via `.zprofile`. They cannot be independent scripts. |
 | `functions.zsh` wrapper functions | `bedrock-login`, `ergo` | Call the executable of the same name and, for login forms, `eval` the printed export line in the current shell. `command bedrock-login` or `command ergo` bypasses the wrapper. |
-| `.zshrc` ZLE/helper functions | `_prepend_sudo`, `_ctrl_z`, `_plugin`, abbreviation widgets | Shell plumbing, not user commands. `_plugin` is removed at the end of `.zshrc`. |
+| `fish.zsh` ZLE/helper functions | `_plugin`, abbreviation widgets | Shell plumbing, not user commands. `_plugin` is defined and removed inside `fish.zsh`; `_prepend_sudo` and `_ctrl_z` are general interactive widgets in `functions.zsh`. |
 | `eval "$(rbenv init - zsh)"` in `.zshrc` | `rbenv` | Produces a shell function in front of `/opt/local/bin/rbenv`. The equivalent `nodenv init` is conditional on `nodenv` existing; it is currently absent on this machine. |
 | zsh builtins and reserved words | `cd`, `eval`, `command`, `type`, `whence`, `builtin`, ... | Always available, independent of the repo and package manager. `command` and `builtin` also matter when diagnosing or bypassing a same-name function. |
 
@@ -68,8 +68,6 @@ Consequences worth reviewing:
 - **MacPorts / Homebrew** (`modules/packages/Portlist`, `modules/packages/Brewfile`): third-party commands such as `nvim`, `git`, `ripgrep`, `fzf`, `tmux`, `jq`, and the `rbenv`/`asdf` binaries. A package listed in those files is not necessarily installed: installation can be pending or can have failed (the recent `gh` install failed here because `sudo` needed a terminal).
 - **rbenv shims** (`~/.rbenv/shims`, first by precedence): currently expose commands including `ruby`, `gem`, `bundle`, `rake`, and others. `rbenv init` also makes `rbenv` itself a shell function.
 - **asdf shims** (`~/.asdf/shims`): currently expose `go`, `gofmt`, `terraform`, `terragrunt`, and `tofu`, driven by `modules/zsh/runtime-versions/.tool-versions` and `modules/asdf`.
-- **nodenv shims** (`~/.nodenv/shims`): configured first in `.zsh-path-runtimes`, but `nodenv` is not currently on PATH.
-- **opencode's curl installer**: currently `~/.opencode/bin/opencode`. Its dedicated PATH entry comes before MacPorts and Homebrew, so it wins over a package-manager `opencode` even if one is added.
 - **macOS applications and system paths**: for example `code` is a repo script that execs the VS Code app's own `bin/code`; `realpath` may come from coreutils; `/usr/bin`, `/bin`, `/usr/sbin`, and `/sbin` supply the base tools.
 
 ## 5. Verified collisions and surprises
@@ -94,6 +92,7 @@ These are the rules to validate, not changes already made:
 4. **Third-party CLI**: the profile's package manager (`Portlist` or `Brewfile`), or a runtime manager (rbenv/nodenv/asdf) when it is a language tool. Do not add a duplicate wrapper in `bin/` unless it changes the command's behaviour.
 5. **Installers that must write into `~/.local/bin`** (uv, npm global, curl installers): document the producer in the owning module's `CONTEXT.md`; treat `~/.local/bin` as shared, not repo-owned.
 6. **One canonical name per implementation**: where a wrapper and executable intentionally share a name (`ergo`, `bedrock-login`, `rbenv`), document which wins in interactive vs non-interactive shells. Avoid introducing new ambiguous collisions.
+7. **Fish-style interactive behaviour**: put it in `fish.zsh`, not `.zshrc`, so the layer stays opt-out by removing one source line. Keep general shell state, runtime init, the prompt and non-fish bindings (such as Ctrl-Z job control) in `.zshrc`. `fish.zsh` must not reset the base keymap: a `bindkey -e` after `.zshrc` would erase general bindings, so that belongs in `.zshrc` too. New fish-style bindings and options must load before the syntax-highlighting plugin, which wraps existing widgets.
 
 ## 7. Separate alias and function files
 
@@ -107,5 +106,4 @@ These are the rules to validate, not changes already made:
 ## 8. Questions to resolve
 
 - Is `t -> bin/utt` intentionally repo-relative while `tat` is a global `bin/` script? Should any abbreviation expand to a bare relative `bin/...` path? Deferred with the rest of the abbreviation review.
-- Done: `task status-bin` lists each `~/.local/bin` command and its producer; `task status` flags unknown entries as changes. See `modules/bin/CONTEXT.md`.
 - Would a single command-routing doc (for example `modules/zsh/commands.md`, linked from `CONTEXT.md`, `AGENTS.md`, and the `context-update` skill) be better than the current split between `AGENTS.md`, zsh `CONTEXT.md`, bin `CONTEXT.md`, and package docs?
