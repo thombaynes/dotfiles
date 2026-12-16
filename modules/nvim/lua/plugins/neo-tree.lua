@@ -7,6 +7,18 @@ return {
     "MunifTanjim/nui.nvim",
   },
   keys = { { "<leader>e", "<cmd>Neotree toggle reveal<cr>", desc = "Toggle file tree" } },
+  init = function()
+    -- A bare `nvim` (no files, nothing piped in) opens with the tree showing and focused.
+    vim.api.nvim_create_autocmd("VimEnter", {
+      callback = function()
+        if vim.fn.argc() == 0 and not vim.g.started_with_stdin then
+          -- require() makes lazy.nvim load the plugin, as it's otherwise only loaded by the key above.
+          require("neo-tree.command").execute({ action = "focus" })
+        end
+      end,
+    })
+    vim.api.nvim_create_autocmd("StdinReadPre", { callback = function() vim.g.started_with_stdin = true end })
+  end,
   config = function(_, opts)
     require("neo-tree").setup(opts)
 

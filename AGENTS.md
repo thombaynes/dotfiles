@@ -26,7 +26,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | `modules/opencode/` | ❌ | OpenCode TUI settings. `cli.json` is symlinked into `~/.config/opencode/`; provider config in `opencode.json` is managed separately. |
 | `modules/packages/` | ✅ | `Brewfile` of Homebrew formulae and casks, and `Portlist`, the MacPorts equivalent. `setup.sh` uses the profile's `PACKAGE_MANAGER` to choose between them. |
 | `modules/skills/` | ❌ | Clones the shared [skillz](https://github.com/thombaynes/skillz) skills into `~/skillz` for OpenCode and Claude Code. |
-| `modules/tmux/` | ❌ | `.tmux.conf`, symlinked into `~`.  `setup.sh` also clones tpm to `~/.tmux/plugins/tpm`. Plugins are declared in the conf and installed with `prefix + I`. |
+| `modules/tmux/` | ✅ | `.tmux.conf`, symlinked into `~`. `setup.sh` also clones tpm; plugins install with `prefix + I`. Sessions survive reboots (resurrect + continuum, Claude panes reopen). See `modules/tmux/CONTEXT.md`. |
 | `modules/vscode/` | ❌ | VS Code `settings.json`, symlinked into the app's User folder. |
 | `modules/zsh/` | ✅ | The login shell. `.zprofile` and `.zshrc`, symlinked into `~`, set up to feel like fish: aliases (`aliases.zsh`), functions (`functions.zsh`), abbreviations (`abbreviations.list`), autosuggestions, syntax highlighting, substring history search. `setup.sh` also sets zsh as the login shell. |
 | `profiles/` | ✅ | One file of settings per kind of machine (`auros.sh`, `personal.sh`). `load_profile` links the active one. |
