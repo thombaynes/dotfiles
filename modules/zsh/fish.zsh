@@ -5,12 +5,6 @@
 setopt AUTO_CD              # Type a directory name to cd into it, like fish
 setopt INTERACTIVE_COMMENTS # Allow `# comments` on the command line, like fish
 
-# Shared history with one copy of each command, so fish-style autosuggestions stay useful
-HISTFILE=~/.zsh_history
-HISTSIZE=100000
-SAVEHIST=100000
-setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS HIST_IGNORE_SPACE
-
 # Completion: an arrow-key menu, case-insensitive, grouped under descriptions, like fish's pager
 typeset -U fpath
 fpath=(${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share/zsh/site-functions} /opt/local/share/zsh/site-functions(N/) $fpath)
@@ -29,11 +23,6 @@ zle -N edit-command-line
 bindkey '^[e' edit-command-line
 zle -N _prepend_sudo
 bindkey '^[s' _prepend_sudo
-
-# Alt-Left / Alt-Right move by word (and Alt-Right accepts one word of an autosuggestion).
-# The second pair is what iTerm2's Option-arrow key mappings send (see modules/iterm2/)
-bindkey '^[[1;3D' backward-word '^[[1;3C' forward-word
-bindkey '^[^[[D' backward-word '^[^[[C' forward-word
 
 # Fish-style abbreviations: Space or Enter expands them in command position
 source $ZSH_CONFIG/abbreviations.zsh
