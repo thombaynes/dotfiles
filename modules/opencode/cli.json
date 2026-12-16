@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
-  "animations": false,
+  "animations": true,
   "debug": {
     "timing": true
   }
