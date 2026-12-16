@@ -1,6 +1,6 @@
 # TODO: Review command routing in zsh
 
-Review note, written 2026-12-15 on the `personal` (MacPorts) profile. No routing behaviour has been changed.
+Review note, written 2026-12-15 on the `personal` (MacPorts) profile. Decisions reviewed 2026-12-16: abbreviations are mostly out of scope for now, Claude Code intentionally does not get interactive shell state, and PATH order stays as it is. Aliases and functions are split into their own sourced files.
 
 Goal: make it predictable, for both humans and agents, where a new command should live and how to work out where an existing one comes from. The current sources are spread across zsh startup files, repo modules, package managers, runtime version managers, and installers that write into `~/.local/bin` outside this repo.
 
@@ -12,15 +12,15 @@ The current routing guidance is split between `AGENTS.md` (`modules/bin`: shell-
 
 ## 1. Shell-level command forms
 
-Defined or loaded in `modules/zsh/.zshrc`, so they are for interactive zsh, not a plain `zsh -c` script invocation.
+Defined or loaded in `modules/zsh/.zshrc`, so they are for interactive zsh, not a plain `zsh -c` script invocation. Aliases and functions have moved into `modules/zsh/aliases.zsh` and `modules/zsh/functions.zsh`, sourced by `.zshrc` in that order. There is no general zsh problem with separate files; the ordering rule is explained below.
 
 | Source | Names | Important behaviour |
 | --- | --- | --- |
 | `abbreviations.list`, read by `abbreviations.zsh` | `gs`, `gco`, `k`, `t`, `wtc`, ... | Space or Enter expands only in command position. `type gs` finds nothing because there is no `gs` command. History holds the expanded text. |
 | `abbreviations.list` entries of the form `@fn` | `grbm` -> `git rebase <default-branch>`, via `__abbr_grbm` in `abbreviations.zsh` | The expansion is the output of a zsh function. The function itself is defined in `abbreviations.zsh`, not `.zshrc`. |
-| `.zshrc` aliases | `vi=nvim`; `docker=podman` only when `podman` is installed | Simple text substitution. `zsh` also supplies defaults such as `run-help=man` and `which-command=whence`. |
-| `.zshrc` functions | `home`, `dot`, `repos` | Change the current shell's directory. `HOME_REPO`/`DOT_REPO` come from the profile via `.zprofile`. They cannot be independent scripts. |
-| `.zshrc` wrapper functions | `bedrock-login`, `ergo` | Call the executable of the same name and, for login forms, `eval` the printed export line in the current shell. `command bedrock-login` or `command ergo` bypasses the wrapper. |
+| `aliases.zsh` aliases | `vi=nvim`; `docker=podman` only when `podman` is installed | Simple text substitution. `zsh` also supplies defaults such as `run-help=man` and `which-command=whence`. |
+| `functions.zsh` functions | `home`, `dot`, `repos` | Change the current shell's directory. `HOME_REPO`/`DOT_REPO` come from the profile via `.zprofile`. They cannot be independent scripts. |
+| `functions.zsh` wrapper functions | `bedrock-login`, `ergo` | Call the executable of the same name and, for login forms, `eval` the printed export line in the current shell. `command bedrock-login` or `command ergo` bypasses the wrapper. |
 | `.zshrc` ZLE/helper functions | `_prepend_sudo`, `_ctrl_z`, `_plugin`, abbreviation widgets | Shell plumbing, not user commands. `_plugin` is removed at the end of `.zshrc`. |
 | `eval "$(rbenv init - zsh)"` in `.zshrc` | `rbenv` | Produces a shell function in front of `/opt/local/bin/rbenv`. The equivalent `nodenv init` is conditional on `nodenv` existing; it is currently absent on this machine. |
 | zsh builtins and reserved words | `cd`, `eval`, `command`, `type`, `whence`, `builtin`, ... | Always available, independent of the repo and package manager. `command` and `builtin` also matter when diagnosing or bypassing a same-name function. |
@@ -46,7 +46,8 @@ Consequences worth reviewing:
 
 - nodenv beats rbenv, which beats asdf, which beats the curl-installed opencode, which beats MacPorts, which beats `~/.local/bin`, which beats Homebrew.
 - A non-login interactive `zsh -i` does **not** source `.zprofile`; it inherits its parent's PATH. PATH and command resolution can therefore differ between an existing shell, a fresh tmux pane, and a tool spawned by an agent.
-- Claude Code is configured with `CLAUDE_CODE_SHELL=/bin/zsh` in `modules/claude/settings.json`. Do not assume an agent invocation gets `.zshrc` functions, aliases, or abbreviations. A plain `zsh -lc` gets PATH but still does not source `.zshrc`.
+- Claude Code is configured with `CLAUDE_CODE_SHELL=/bin/zsh` in `modules/claude/settings.json`. This is intentional: an agent invocation does not get `.zshrc` functions, aliases, or abbreviations, and `modules/claude` must not be changed to add them. A plain `zsh -lc` gets PATH but still does not source `.zshrc`.
+- PATH order is accepted as it is. Runtimes (nodenv, rbenv, asdf, in that order) are already at the top because `.zsh-path-runtimes` is sourced last by `.zprofile`, after everything else has built PATH.
 - Installing something in a long-running shell can leave zsh's command hash pointing at an old location. Use `rehash` before assuming a new command is not installed.
 
 ## 3. Everything that can put executables in `~/.local/bin`
@@ -87,20 +88,29 @@ Consequences worth reviewing:
 
 These are the rules to validate, not changes already made:
 
-1. **Changes shell state** (`cd`, `eval`, environment variables): a zsh function in `.zshrc`, with a short note in `modules/zsh/aliases.md`. Keep a same-name binary's output machine-safe and its human messages off stdout.
+1. **Changes shell state** (`cd`, `eval`, environment variables): a zsh function in `functions.zsh`. Keep a same-name binary's output machine-safe and its human messages off stdout.
 2. **Standalone, shell-independent command**: an executable in `modules/bin`, symlinked to `~/.local/bin`, and listed in `shortcuts/src/zsh.txt`. Do not put its only usable form in `.zshrc`.
-3. **Simple interactive shortcut for an existing command**: an alias in `.zshrc` if it must also work in scripts/completion-like contexts, or an abbreviation in `abbreviations.list` if it is only for interactive typing. Never rely on an abbreviation or alias for an agent-facing command.
+3. **Simple interactive shortcut for an existing command**: an alias in `aliases.zsh`. Never rely on an alias for an agent-facing command. Abbreviations are out of scope for this review for now; an agent only needs to know that interactive abbreviations live in `abbreviations.list` and are not commands.
 4. **Third-party CLI**: the profile's package manager (`Portlist` or `Brewfile`), or a runtime manager (rbenv/nodenv/asdf) when it is a language tool. Do not add a duplicate wrapper in `bin/` unless it changes the command's behaviour.
 5. **Installers that must write into `~/.local/bin`** (uv, npm global, curl installers): document the producer in the owning module's `CONTEXT.md`; treat `~/.local/bin` as shared, not repo-owned.
 6. **One canonical name per implementation**: where a wrapper and executable intentionally share a name (`ergo`, `bedrock-login`, `rbenv`), document which wins in interactive vs non-interactive shells. Avoid introducing new ambiguous collisions.
 
-## 7. Questions to resolve
+## 7. Separate alias and function files
 
-- Is `t -> bin/utt` intentionally repo-relative while `tat` is a global `bin/` script? Should any abbreviation expand to a bare relative `bin/...` path?
+`aliases.zsh` and `functions.zsh` are sourced by `.zshrc`, in that order. Separate files are fine; zsh has no general problem with them. The only caveat is when alias expansion happens:
+
+- Aliases are substituted while zsh parses a function definition, not when the function runs.
+- A function defined in `functions.zsh` must not rely on an alias defined later in `aliases.zsh`; it would see the literal unexpanded word. This is why aliases are sourced first.
+- The same caveat applies within a single file, so it is not an argument against separate files.
+- Keep function bodies explicit (`ls -lhA`, not `ll`) rather than making them depend on aliases, even with the safe source order.
+
+## 8. Questions to resolve
+
+- Is `t -> bin/utt` intentionally repo-relative while `tat` is a global `bin/` script? Should any abbreviation expand to a bare relative `bin/...` path? Deferred with the rest of the abbreviation review.
 - Should the `docker -> podman` alias have a fallback, or stay absent when podman is absent?
-- Is the current precedence deliberate everywhere it matters, especially `~/.opencode/bin` ahead of package managers and `~/.local/bin` ahead of Homebrew?
+- PATH precedence is accepted, including the runtimes at the top; no further action.
 - Should `~/.local/bin` get a generated inventory or a `task status` check that reports each symlink's producer and flags unexpected entries?
-- Would a single command-routing doc (for example `modules/zsh/commands.md`, linked from `CONTEXT.md`, `AGENTS.md`, and the `context-update` skill) be better than the current split between `AGENTS.md`, zsh `CONTEXT.md`, `aliases.md`, bin `CONTEXT.md`, and package docs?
+- Would a single command-routing doc (for example `modules/zsh/commands.md`, linked from `CONTEXT.md`, `AGENTS.md`, and the `context-update` skill) be better than the current split between `AGENTS.md`, zsh `CONTEXT.md`, bin `CONTEXT.md`, and package docs?
 - Should there be a helper for humans and agents to diagnose a name (interactive login zsh, aliases, functions, abbreviations, PATH, and all `type -a` results), rather than relying on `which` or `command -v`?
 
 ## Diagnosis recipe

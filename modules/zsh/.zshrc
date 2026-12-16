@@ -16,34 +16,9 @@ HISTSIZE=100000
 SAVEHIST=100000
 setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS HIST_IGNORE_SPACE
 
-# Use neovim wherever I type vi
-alias vi=nvim
-
-# Jump to the home repo, its repos/ folder and this dotfiles repo (paths come from the profile).
-home() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}" }
-dot() { cd "${DOT_REPO:?DOT_REPO is not set in the profile}" }
-repos() { cd "${HOME_REPO:?HOME_REPO is not set in the profile}/repos" }
-
-# Set AWS_BEARER_TOKEN_BEDROCK in this shell
-bedrock-login() { eval "$(command bedrock-login "$@")" }
-
-# Bedrock CLI: the login forms export AWS_BEARER_TOKEN_BEDROCK into this shell. claude/opencode run directly
-# so they keep the terminal; the binary prints the token line to stdout only for login.
-ergo() {
-    case "$*" in
-        ""|login)
-            local line
-            line="$(command ergo "$@")" || return
-            eval "$line"
-            ;;
-        *)
-            command ergo "$@"
-            ;;
-    esac
-}
-
-# docker runs podman, where it is installed
-command -v podman >/dev/null && alias docker=podman
+# Aliases come before functions because zsh expands aliases while parsing a function definition, not when it runs
+source $ZSH_CONFIG/aliases.zsh
+source $ZSH_CONFIG/functions.zsh
 
 command -v nodenv >/dev/null && eval "$(nodenv init - zsh)"
 command -v rbenv >/dev/null && eval "$(rbenv init - zsh)"
@@ -64,21 +39,11 @@ bindkey -M menuselect '^[[Z' reverse-menu-complete # Shift-Tab
 autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^[e' edit-command-line
-_prepend_sudo() { [[ $BUFFER == sudo\ * ]] || BUFFER="sudo $BUFFER"; CURSOR=$#BUFFER }
 zle -N _prepend_sudo
 bindkey '^[s' _prepend_sudo
 
 # Ctrl-Z on an empty line resumes the suspended job (runs fg), so Ctrl-Z in and out of nvim toggles it.
 # With text typed it stashes the line for the next prompt instead of suspending
-_ctrl_z() {
-    if [[ -z $BUFFER ]]; then
-        BUFFER=fg
-        zle accept-line
-    else
-        zle push-input
-        zle clear-screen
-    fi
-}
 zle -N _ctrl_z
 bindkey '^Z' _ctrl_z
 
@@ -88,15 +53,6 @@ bindkey '^[[1;3D' backward-word '^[[1;3C' forward-word
 bindkey '^[^[[D' backward-word '^[^[[C' forward-word
 
 source $ZSH_CONFIG/abbreviations.zsh
-
-# Load a plugin installed by brew or MacPorts, e.g. share/zsh-autosuggestions/zsh-autosuggestions.zsh
-_plugin() {
-    local dir
-    for dir in ${HOMEBREW_PREFIX:-/opt/homebrew}/share /opt/local/share; do
-        test -r $dir/$1/$1.zsh && source $dir/$1/$1.zsh && return
-    done
-    return 1
-}
 
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
