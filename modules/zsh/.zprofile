@@ -34,4 +34,4 @@ if [[ -r ~/.config/dotfiles/profile.sh ]]; then
 fi
 
 # nodenv and rbenv shims go first on PATH. This is last so nothing above can put brew's node back in front
-source $ZSH_CONFIG/.zsh-path-runtimes
+source $ZSH_CONFIG/path-runtimes.zsh

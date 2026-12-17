@@ -5,7 +5,7 @@ The version pins for the runtime managers. `.tool-versions` is asdf's global ver
 There are many different ways to manage the shims for runtimes. The most frequently used languages (Ruby and Node) use "first party" managers that are build just for those languages.
 
 Things that are less frequent in use (and in the number of shims available) use asdf. `modules/asdf`
-installs the versions in `.tool-versions`, so add a runtime there as well as to this list. The shim dirs go on the `PATH` in `../.zsh-path-runtimes`.
+installs the versions in `.tool-versions`, so add a runtime there as well as to this list. The shim dirs go on the `PATH` in `../path-runtimes.zsh`.
 
 ## When making changes
 

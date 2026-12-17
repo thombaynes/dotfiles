@@ -1,6 +1,21 @@
-# The fish-style interactive layer
-# Everything that deliberately makes zsh feel like fish lives here, so removing one source line removes it.
-# It adds to the base keymap rather than resetting it, so general bindings in .zshrc survive.
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+#  The fish-style interactive layer
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+#  Everything that deliberately makes zsh feel like fish lives here. .zshrc sources it last, so removing
+#  that one line leaves a plain zsh: aliases, functions, PATH and runtimes intact, default zsh prompt.
+#  It adds to the base keymap rather than resetting it, so general bindings in basics.zsh survive.
+#
+#  Options        AUTO_CD (type a directory to cd into it), # comments on the command line.
+#  Completion     Arrow-key menu, case-insensitive, grouped under descriptions.
+#  Abbreviations  Space/Enter expands `gs` to `git status` in command position; Ctrl-Space inserts a plain
+#                 space. List in abbreviations.list; `@f` there calls function `f` in abbreviations.zsh.
+#  Prompt         Starship, configured in starship.toml. Suspended jobs show a bold yellow ⏸ N.
+#  Plugins        Skipped if not installed:
+#                   zsh-autosuggestions             grey suggestion from history; Ctrl-F accepts
+#                   zsh-syntax-highlighting         typed abbreviations show green
+#                   zsh-history-substring-search    ↑/↓ match anywhere in the line (fallback: prefix)
+#  Keys           Alt-E edits the line in $EDITOR; Alt-S prepends sudo.
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 setopt AUTO_CD              # Type a directory name to cd into it, like fish
 setopt INTERACTIVE_COMMENTS # Allow `# comments` on the command line, like fish
@@ -26,6 +41,9 @@ bindkey '^[s' _prepend_sudo
 
 # Fish-style abbreviations: Space or Enter expands them in command position
 source $ZSH_CONFIG/abbreviations.zsh
+
+# Starship prompt, fish-style info on the prompt line. Before the plugins: syntax highlighting wraps its widgets
+command -v starship >/dev/null && eval "$(starship init zsh)"
 
 # Load a plugin installed by brew or MacPorts. Defined and removed here; not a user command.
 _plugin() {
