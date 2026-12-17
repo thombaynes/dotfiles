@@ -29,6 +29,7 @@ brew "helm"                 # Kubernetes package manager. Outside the local clus
 brew "jq"                   # JSON processor
 brew "yq"                   # YAML processor
 brew "mermaid-cli"          # Used in nvim, but can also be used in the CLI
+brew "redocly-cli"          # OpenAPI docs: `<leader>ro` in nvim renders a spec to HTML (also lints and bundles specs)
 brew "ncurses"              # Has the tmux-256color terminfo entry older macOS lacks; tmux/setup.sh compiles it into ~/.terminfo
 brew "ripgrep"              # MacOS grep is slooooow. This installs rg in the path. Used by fzf (see FZF_DEFAULT_COMMAND in zsh/.zprofile)
 brew "mas"                  # For installing App store apps (see bottom of this file)
