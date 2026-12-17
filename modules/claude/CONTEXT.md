@@ -6,11 +6,15 @@ Sets up `~/.claude/` for Claude Code. Run with `task claude`, after `task skills
 | --- | --- | --- |
 | `CLAUDE.md` | `~/.claude/CLAUDE.md` | Symlink. Personal instructions loaded in every session. Lasting preferences go here, not in memory. |
 | `statusline.sh` | `~/.claude/statusline.sh` | Symlink. Status line: model, directory and a context usage bar coloured by absolute tokens. |
-| `settings.json` | `~/.claude/settings.json` | Merged by `setup.sh`, not linked. The managed subset (status line, shell, retention, auto memory off, denied tools). The reason for each is in the comments in `setup.sh`. |
+| `settings.jsonc` | `~/.claude/settings.json` | Merged by `setup.sh`, not linked. The managed subset (status line, shell, retention, auto memory off, git instructions off, denied tools, skills turned off). Each setting's reason is a comment beside it. |
 
-## settings.json is merged, not linked
+## settings.jsonc is merged, not linked
 
-Claude Code rewrites `settings.json` itself, so `setup.sh` merges its subset in with `jq`: objects key by key, arrays unioned. Change a managed setting in `modules/claude/settings.json`, not in `~/.claude/settings.json`.
+Claude Code rewrites `settings.json` itself, so `setup.sh` strips the `//` comment lines and merges the subset in with `jq`: objects key by key, arrays unioned. Comments must be on their own line. Change a managed setting in `modules/claude/settings.jsonc`, not in `~/.claude/settings.json`.
+
+## Minimal tooling
+
+Unused tools (`permissions.deny`) and bundled skills (`skillOverrides`) are turned off to trim the system prompt. Not strongly held: re-enable anything once it's needed (e.g. the `docs` skill).
 
 ## Skills
 

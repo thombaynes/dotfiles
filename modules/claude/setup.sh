@@ -31,15 +31,11 @@ for skill in "${GLOBAL_SKILLS[@]}"; do
     fi
 done
 
-# settings.json is changed by Claude Code with every model change, so we merge the subset in ./settings.json into it
+# settings.json is changed by Claude Code with every model change, so we merge the subset in ./settings.jsonc into it
 # rather than symlinking over it. Objects merge key by key and arrays are unioned, so anything else in the file is kept.
-# JSON has no comments, so the reasons for each managed setting are here:
-# - statusLine: runs statusline.sh, linked above
-# - CLAUDE_CODE_SHELL: Claude's Bash tool and the ! prompt shell use zsh, the login shell (see modules/zsh/), so they get the same PATH and setup
-# - cleanupPeriodDays: days before old sessions are deleted (default 90). 9999 keeps them effectively forever. When this becomes a problem let's revisit.
-# - deny Artifact: no claude.ai hosted pages, so Claude answers in the terminal instead of publishing
-# - autoMemoryEnabled: off. Lasting preferences live in modules/claude/CLAUDE.md instead, where they are reviewed and versioned
-MANAGED_SETTINGS="$(cat "$SOURCE/settings.json")"
+# The reason for each managed setting is in a comment beside it in settings.jsonc. JSON has no comments, so whole-line
+# // comments are stripped before jq parses it.
+MANAGED_SETTINGS="$(grep -v '^[[:space:]]*//' "$SOURCE/settings.jsonc")"
 # Merge into a temp file and only write when that changes something. A missing settings.json merges as an empty one.
 CURRENT="$(cat "$SETTINGS" 2>/dev/null || echo '{}')"
 MERGED="$(mktemp)"

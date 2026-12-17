@@ -2,8 +2,6 @@ Revisit TypeScript linting config (eslint LSP in modules/nvim/lua/plugins/lsp.lu
 
 Revisit your worktree-cleanup script, and more broadly understand what your agentic workflow looks like.
 
-Abbreviation review: the `t` abbreviation expands to `bin/utt`, a path relative to the current directory, while `tat` is a global bin/ script. Is that intentional, and should any abbreviation expand to a bare relative bin/... path?
-
 Try out a way of browsing and doing GitHub reviews (PRs with my review requested). Two candidates: octo.nvim (pwntester/octo.nvim, in nvim, e.g. :Octo pr search review-requested:@me) and gh-dash (dlvhdr/gh-dash, a gh extension TUI with a "needs my review" section). octo.nvim is likely best for the code review itself, but it might be good to try both.
 
 Add cron capability for maintenance and for agentic flows
@@ -15,3 +13,5 @@ Add cron capability for maintenance and for agentic flows
 nvim 0.13 deprecates vim.hl.on_yank (the yank-highlight autocmd in modules/nvim/lua/config/autocmds.lua warns on the first yank of a session). Run :checkhealth vim.deprecated for the replacement and switch to it.
 
 Learn how nvim buffers work (buffers vs windows vs tabs, hidden buffers, :ls flags like %a # h, the alternate buffer and <C-^>, the jumplist, and "special" buffers that aren't files, like gitsigns:// or neo-tree) before changing any buffer-related config. Example to work through: on 2026-12-15 a window ended up showing gitsigns' staged copy of a file (gitsigns:///Users/tbaynes/tdot/.git//:0:modules/nvim/lua/plugins/gitsigns.lua) while the real file sat hidden as buffer 6. Neo-tree then tried to reveal that name as a path, filling :messages with ENOENT errors and asking "File not in cwd. Change cwd to gitsigns:/...?" (answer n). The likely cause is <leader>hd's split diff outliving the real file's window, but it's not confirmed. A possible fix, parked until this is understood: make <leader>e (Neotree toggle reveal) reveal only real files.
+
+Decide whether to hide unused claude.ai connectors (Gmail, Slack, Notion, the ~75 that only show authenticate/complete_authentication) in every project. /mcp only disables per project (saved in ~/.claude.json), and disableClaudeAiConnectors turns off all of them, including the Atlassian/GitHub/Datadog ones I use. Option: add wildcard deny rules per connector to permissions.deny in modules/claude/settings.json, e.g. "mcp__claude_ai_Gmail__*" and "mcp__claude_ai_Gmail_-_Runlayer__*". Per the docs, wildcard deny rules remove the tools from Claude's context. Take the exact prefixes from Claude's tool list rather than retyping them. Then check /context before and after to see if it's worth it.

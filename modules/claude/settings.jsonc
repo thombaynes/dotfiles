@@ -1,0 +1,52 @@
+// Managed subset merged into ~/.claude/settings.json by setup.sh. Comments must be on their own lines starting with //,
+// since setup.sh strips those lines before parsing (no trailing comments after a value).
+{
+  // Runs statusline.sh, linked by setup.sh
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+  // Days before old sessions are deleted (default 90). 9999 keeps them effectively forever. Revisit if it becomes a problem
+  "cleanupPeriodDays": 9999,
+  // Lasting preferences live in modules/claude/CLAUDE.md instead, where they are reviewed and versioned
+  "autoMemoryEnabled": false,
+  "env": {
+    // Claude's Bash tool and the ! prompt shell use zsh, the login shell (see modules/zsh/), so they get the same PATH and setup
+    "CLAUDE_CODE_SHELL": "/bin/zsh",
+    // Drops the commit/PR guidance and git status snapshot from the system prompt. Agents don't commit here
+    "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "1"
+  },
+  "permissions": {
+    // A bare tool name in deny removes the tool from Claude's context
+    "deny": [
+      // No claude.ai hosted pages, so Claude answers in the terminal instead of publishing
+      "Artifact",
+      // Unused tools, denied to trim the system prompt
+      "ShareOnboardingGuide",
+      "RemoteTrigger",
+      "PublishPlugin",
+      "DesignSync",
+      "PushNotification",
+      "NotebookEdit"
+    ]
+  },
+  // Bundled skills hidden from the skill listing to trim the system prompt. Set one back to "on" to use it
+  "skillOverrides": {
+    // Office files and PDFs
+    "docx": "off",
+    "pptx": "off",
+    "xlsx": "off",
+    "pdf": "off",
+    // claude.ai docs and Artifacts (Artifact is denied above)
+    "docs": "off",
+    "artifact-design": "off",
+    "artifact-diagramming": "off",
+    "artifact-capabilities": "off",
+    // Building Claude Code plugins
+    "plugin-authoring": "off",
+    // Claude GitHub App PR auto-approval policies
+    "claude-approvals": "off",
+    // Cloud scheduled agents
+    "schedule": "off"
+  }
+}
