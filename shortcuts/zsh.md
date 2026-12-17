@@ -102,11 +102,10 @@ Emacs-style bindings, set up to feel like fish (see `modules/zsh/CONTEXT.md`). C
 | `rmod`  | `rspec $(git ls-files --modified spec)`                | `rps`   | `rails parallel:spec`             |
 | `rs`    | `rails server`                                         | `rsp`   | `bundle exec rspec`               |
 | `sr`    | `bundle exec spring rails`                             | `srs`   | `bundle exec spring rails s`      |
-| `src`   | `bundle exec spring rails c`                           | `ta`    | `terraform apply`                 |
-| `ta0`   | `terraform apply --refresh=false`                      | `tp`    | `terraform plan`                  |
-| `tp0`   | `terraform plan --refresh=false`                       | `tr`    | `terraform refresh`               |
-| `ts`    | `terraform state`                                      | `tsl`   | `terraform state list`            |
-| `tsm`   | `terraform state move`                                 | `t`     | `bin/utt`                         |
-| `tpl`   | `bin/utt pull`                                         | `tps`   | `bin/utt push`                    |
-| `tpr`   | `bin/utt prune`                                        | `wtc`   | `worktree-cleanup`                |
+| `src`   | `bundle exec spring rails c`                           | `tfa`   | `tofu apply`                      |
+| `tfa0`  | `tofu apply --refresh=false`                           | `tfp`   | `tofu plan`                       |
+| `tfp0`  | `tofu plan --refresh=false`                            | `tfr`   | `tofu refresh`                    |
+| `tfs`   | `tofu state`                                           | `tfsl`  | `tofu state list`                 |
+| `tfsm`  | `tofu state mv`                                        | `t`     | `task`                            |
+| `ts`    | `task status`                                          | `wtc`   | `worktree-cleanup`                |
 
