@@ -21,7 +21,11 @@ symlink "$SOURCE/$PLIST" "$DESTINATION/$PLIST"
 
 if dry_run; then
     # The plist's Label is its file name
-    launchctl print "gui/$(id -u)/${PLIST%.plist}" >/dev/null 2>&1 || would "load $PLIST"
+    if ! JOB=$(launchctl print "gui/$(id -u)/${PLIST%.plist}" 2>/dev/null); then
+        would "load $PLIST"
+    elif ! grep -q 'state = running' <<<"$JOB"; then
+        would "reload $PLIST (loaded but the daemon is not running)"
+    fi
 else
     # Reload so the new mappings apply now rather than at next login. bootout fails harmlessly if it isn't loaded yet.
     launchctl bootout "gui/$(id -u)" "$DESTINATION/$PLIST" 2>/dev/null

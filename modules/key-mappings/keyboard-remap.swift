@@ -52,9 +52,10 @@ enum Remap {
         process.arguments = arguments
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
-        process.terminationHandler = { _ in }
+        // Wait for each call: the global one must land before the per-keyboard ones, or it overwrites them
         do {
             try process.run()
+            process.waitUntilExit()
         } catch {
             log("Failed to run hidutil: \(error)")
         }
