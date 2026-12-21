@@ -69,32 +69,30 @@ elif [ "$PACKAGE_MANAGER" = macports ]; then
         error "Homebrew has formulae installed, which clash with MacPorts. Uninstall them (casks are OK) and try again."
         exit 1
     fi
-    dry_run || info "Installing and updating Portlist packages..."
-    # One snapshot of the port state instead of a `port` call per Portlist entry:
-    # installed says what is missing, outdated says what has an update.
+    # port selfupdate refreshes the ports tree (and MacPorts itself), the way brew bundle runs
+    # brew update, so port outdated below sees the latest versions. It needs sudo and changes
+    # state, so a dry run skips it and reports from the tree as it was last synced.
+    if ! dry_run; then
+        info "Updating the MacPorts ports tree..."
+        if ! sudo port -N selfupdate; then
+            error "port selfupdate failed. Carrying on with the ports tree as it is."
+        fi
+        info "Installing Portlist packages..."
+    fi
+    # One snapshot of the installed ports instead of a `port` call per Portlist entry
     installed_ports="$(port -q installed < /dev/null 2>/dev/null | awk '{print $1}')"
-    outdated_ports="$(port -q outdated < /dev/null 2>/dev/null | awk '{print $1, $2, $4}')"
-    updates=""
     while read package; do
         if [[ $package == $COMMENT ]] || [ -z "$package" ]; then
             continue
         fi
-        if ! grep -qxF "$package" <<< "$installed_ports"; then
-            if dry_run; then
-                would "install $package"
-            else
-                substep_info "Installing $package..."
-                if ! sudo port -N install "$package"; then
-                    substep_error "Failed to install $package."
-                fi
+        grep -qxF "$package" <<< "$installed_ports" && continue
+        if dry_run; then
+            would "install $package"
+        else
+            substep_info "Installing $package..."
+            if ! sudo port -N install "$package"; then
+                substep_error "Failed to install $package."
             fi
-            continue
-        fi
-        # port install doesn't upgrade, so an installed port is only a change when outdated
-        outdated_line="$(awk -v p="$package" '$1 == p {print $2, $3}' <<< "$outdated_ports")"
-        if [ -n "$outdated_line" ]; then
-            updates="$updates$package $outdated_line
-"
         fi
     done < Portlist
     # Installed on this machine but not listed in Portlist. Only report it: removing a
@@ -108,18 +106,23 @@ elif [ "$PACKAGE_MANAGER" = macports ]; then
             fi
         done <<< "$(port -q installed requested < /dev/null 2>/dev/null | awk '{print $1}' | sort -u)"
     fi
-    # Updates come after installs, so a first run gets everything in one go
-    while read -r package from to; do
-        [ -n "$package" ] || continue
-        if dry_run; then
+    # Upgrades come after installs, so a first run gets everything in one go. Like brew upgrade,
+    # this covers every outdated port (dependencies and hand-installed ports too), not only the
+    # Portlist. Lines look like "name  1.2.3_0 < 1.2.4_0".
+    outdated_ports="$(port -q outdated < /dev/null 2>/dev/null | awk '{print $1, $2, $4}')"
+    if dry_run; then
+        while read -r package from to; do
+            [ -n "$package" ] || continue
             would "upgrade $package ($from → $to)"
-            continue
+        done <<< "$outdated_ports"
+    elif [ -n "$outdated_ports" ]; then
+        info "Upgrading everything MacPorts has installed..."
+        if sudo port -N upgrade outdated; then
+            success "Finished upgrading MacPorts packages."
+        else
+            error "port upgrade outdated failed. See the output above."
         fi
-        substep_info "Upgrading $package..."
-        if ! sudo port -N upgrade "$package"; then
-            substep_error "Failed to upgrade $package."
-        fi
-    done <<< "$updates"
+    fi
 
     # mermaid-cli has no MacPorts port. Install it into ~/.local rather than using sudo,
     # which would leave root-owned files in the home folder.
@@ -136,7 +139,7 @@ elif [ "$PACKAGE_MANAGER" = macports ]; then
         fi
     fi
 
-    success "Finished installing and updating Portlist packages."
+    success "Finished installing Portlist packages."
 else
     error "Unknown PACKAGE_MANAGER '$PACKAGE_MANAGER' in profile '$PROFILE'. Expected brew or macports."
     exit 1
