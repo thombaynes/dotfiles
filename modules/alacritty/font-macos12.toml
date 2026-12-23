@@ -1,0 +1,3 @@
+# macOS 12 and older. JetBrainsMono Nerd Font plus the symbols Claude Code uses, built by setup.sh
+[font.normal]
+family = "JetBrainsMono NFM Symbols"

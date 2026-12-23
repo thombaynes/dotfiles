@@ -1,0 +1,3 @@
+# macOS 13 and newer. A full Nerd Font, installed by setup.sh
+[font.normal]
+family = "JetBrainsMono Nerd Font Mono"
