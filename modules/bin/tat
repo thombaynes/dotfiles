@@ -1,22 +1,29 @@
 #!/usr/bin/env bash
 #
-# Attach or create tmux session named the same as current directory.
+# Attach to a tmux session, creating it if it doesn't exist.
+#
+# Usage: tat [directory] [session name]
+#
+# The directory defaults to the current one, and the name to the directory's name.
+# To name a session in the current directory: tat . my-session
 
-session_name="$(basename "$PWD" | tr . -)"
+if [ $# -gt 2 ] || [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
+  echo "Usage: tat [directory] [session name]" >&2
+  exit 1
+fi
 
-session_exists() {
-  tmux list-sessions | sed -E 's/:.*$//' | grep -q "^$session_name$"
-}
+# Made absolute, so that "." and ".." give a real name. cd reports a bad directory itself
+directory="$(CDPATH='' cd -- "${1:-$PWD}" && pwd)" || exit 1
 
-not_in_tmux() {
-  [ -z "$TMUX" ]
-}
+# tmux doesn't allow . or : in session names
+session_name="$(printf '%s' "${2:-$(basename "$directory")}" | tr .: -)"
 
-if not_in_tmux; then
-  tmux new-session -As "$session_name"
+if [ -z "$TMUX" ]; then
+  tmux new-session -A -s "$session_name" -c "$directory"
 else
-  if ! session_exists; then
-    (TMUX='' tmux new-session -Ad -s "$session_name")
+  # = matches the exact name. Without it, "dot" would match a session called "dotfiles"
+  if ! tmux has-session -t "=$session_name" 2>/dev/null; then
+    TMUX='' tmux new-session -d -s "$session_name" -c "$directory" || exit 1
   fi
-  tmux switch-client -t "$session_name"
+  tmux switch-client -t "=$session_name"
 fi
