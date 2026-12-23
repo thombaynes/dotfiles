@@ -40,6 +40,7 @@ nvim/
     └── plugins/         One lazy.nvim spec per file; a plugin's own keys live beside it.
         ├── beacon.lua     Flashes the cursor line after a jump.
         ├── blink.lua      blink.cmp completion. Off by default. Enable with <leader>c.
+        ├── claudecode.lua claudecode.nvim: lets Claude Code in another tmux pane connect with `/ide`, to see the current file and selection and show its edits as diffs. Never opens Claude inside nvim.
         ├── conform.lua    Formatting for JS/TS/JSON/CSS (prettier), XML (xmllint), JSON (jq) and Ruby (LSP).
         ├── dropbar.lua    Breadcrumbs in the winbar (symbols only, from LSP with a treesitter fallback).
         ├── fugitive.lua   Git stuff via vim-fugitive, loaded on its commands.
