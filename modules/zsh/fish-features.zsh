@@ -21,7 +21,6 @@ setopt AUTO_CD              # Type a directory name to cd into it, like fish
 setopt INTERACTIVE_COMMENTS # Allow `# comments` on the command line, like fish
 
 # Completion: an arrow-key menu, case-insensitive, grouped under descriptions, like fish's pager
-typeset -U fpath
 fpath=(${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share/zsh/site-functions} /opt/local/share/zsh/site-functions(N/) $fpath)
 zmodload zsh/complist
 autoload -Uz compinit && compinit
