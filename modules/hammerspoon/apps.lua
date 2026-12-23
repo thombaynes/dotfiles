@@ -13,7 +13,6 @@ local log = hs.logger.new("apps", "info")
 local bundleIDs = {
   ghostty = "com.mitchellh.ghostty",
   alacritty = "org.alacritty",
-  iterm2 = "com.googlecode.iterm2",
   chrome = "com.google.Chrome",
   safari = "com.apple.Safari",
   firefox = "org.mozilla.firefox",

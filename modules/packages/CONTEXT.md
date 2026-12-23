@@ -14,5 +14,5 @@ Older Macs use MacPorts (`Portlist`) and newer Macs use Homebrew (`Brewfile`). T
 
 `setup.sh` passes profile values to brew as `HOMEBREW_*`, because brew drops other variables. The Brewfile reads them:
 
-- `HOMEBREW_TERMINAL` (from `TERMINAL`): `alacritty`, `ghostty` or `iterm2` installs only that terminal.
+- `HOMEBREW_TERMINAL` (from `TERMINAL`): `alacritty` or `ghostty` installs only that terminal.
 - `HOMEBREW_LOCAL_CLUSTER` (from `LOCAL_CLUSTER`): `false` skips the Kubernetes tools. Unset installs everything, as in a hand-run `brew bundle`.

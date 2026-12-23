@@ -64,13 +64,12 @@ end
 
 cask "claude-code"                  # Anthropic's agentic coding tool for the terminal. Config lives in ./claude
 cask "firefox"                    # Gotta have the fox
-# The profile's TERMINAL (see profiles/) picks one of alacritty, ghostty and iterm2. brew drops variables without the HOMEBREW_ prefix,
+# The profile's TERMINAL (see profiles/) picks one of alacritty and ghostty. brew drops variables without the HOMEBREW_ prefix,
 # so setup.sh passes it as HOMEBREW_TERMINAL. Unset (a hand-run brew bundle) installs none of them
-cask "alacritty" if ENV["HOMEBREW_TERMINAL"] == "alacritty" # Terminal for older Macs where iTerm2 is slow. Config lives in ./alacritty
+cask "alacritty" if ENV["HOMEBREW_TERMINAL"] == "alacritty" # Terminal for older Macs. Config lives in ./alacritty
 cask "ghostty" if ENV["HOMEBREW_TERMINAL"] == "ghostty" # Terminal of choice. Config lives in ./ghostty
 # cask "google-chrome"                # Gotta have Chrome (Managed by Auros)
 cask "hammerspoon"                  # ./hammerspoon has config details (left control is hyper key)
-cask "iterm2" if ENV["HOMEBREW_TERMINAL"] == "iterm2" # Terminal for older Macs that Ghostty doesn't support
 cask "neovide-app"                  # GUI for Neovim, to try out
 cask "podman-desktop"                # GUI for managing containers and images with Podman
 # cask "slack"                        # Messaging app (managed by Auros)
