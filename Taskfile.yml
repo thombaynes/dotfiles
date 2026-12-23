@@ -25,6 +25,7 @@ vars:
     - hammerspoon   # Skips itself when Hammerspoon is not installed
     - ghostty       # Likewise
     - alacritty     # Likewise. The terminal for older Macs
+    - rex           # Likewise. Symlinks init.lua into ~/.config/rex
     - vscode        # Likewise
   # What task status covers. macos has no dry run yet (see TODO/TODO.txt)
   DRY_RUN_MODULES:
@@ -109,6 +110,8 @@ tasks:
     cmds: [{ task: run, vars: { MODULE: ghostty } }]
   alacritty:
     cmds: [{ task: run, vars: { MODULE: alacritty } }]
+  rex:
+    cmds: [{ task: run, vars: { MODULE: rex } }]
   vscode:
     cmds: [{ task: run, vars: { MODULE: vscode } }]
 

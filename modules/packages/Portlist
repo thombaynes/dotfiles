@@ -32,6 +32,7 @@ nmap
 redis
 ssh-copy-id
 starship
+tailscale
 terraform-1.17
 tmux
 ttf-nerd-fonts-symbols

@@ -24,6 +24,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | `modules/nvim/` | ✅ | Neovim config, with the whole folder symlinked to `~/.config/nvim`. lazy.nvim with `config/` files (options keymaps and autocmds) and `plugins/` specs. See `modules/nvim/CONTEXT.md` for file map. Its `setup.sh` does the symlink. |
 | `modules/opencode/` | ❌ | OpenCode TUI settings. `cli.json` is symlinked into `~/.config/opencode/`; provider config in `opencode.json` is managed separately. |
 | `modules/packages/` | ✅ | `Brewfile` of Homebrew formulae and casks, and `Portlist`, the MacPorts equivalent. `setup.sh` uses the profile's `PACKAGE_MANAGER` to choose between them. |
+| `modules/rex/` | ❌ | Rex terminal multiplexer keybindings (`init.lua`, migrated from tmux), symlinked into `~/.config/rex/`. Rex reloads it through the link. |
 | `modules/skills/` | ❌ | Clones the shared [skillz](https://github.com/thombaynes/skillz) skills into `~/skillz` for OpenCode and Claude Code. |
 | `modules/tmux/` | ✅ | `.tmux.conf`, symlinked into `~`. `setup.sh` also clones tpm; plugins install with `prefix + I`. Sessions survive reboots (resurrect + continuum, Claude panes reopen). See `modules/tmux/CONTEXT.md`. |
 | `modules/vscode/` | ❌ | VS Code `settings.json`, symlinked into the app's User folder. |
