@@ -75,7 +75,9 @@ cask "podman-desktop"                # GUI for managing containers and images wi
 # cask "slack"                        # Messaging app (managed by Auros)
 cask "sourcetree"                   # Git GUI app
 cask "spotify"                      # For listening to music
-cask "tailscale-app"                # Mesh VPN based on WireGuard (menu bar app, updates itself)
+# Tailscale goes with the rex module: a profile that skips rex (SKIP_MODULES, see profiles/) skips it too. brew drops variables
+# without the HOMEBREW_ prefix, so setup.sh passes it as HOMEBREW_SKIP_MODULES. Unset (a hand-run brew bundle) installs it
+cask "tailscale-app" unless ENV["HOMEBREW_SKIP_MODULES"].to_s.split.include?("rex") # Mesh VPN based on WireGuard (menu bar app, updates itself)
 cask "visual-studio-code"          # Decent Editor
 cask "vlc"                          # For viewing video content (QuickTime is no good)
 # cask "zoom"                       # Video conferencing (Managed by Auros)
