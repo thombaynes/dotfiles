@@ -24,8 +24,7 @@ vars:
     - key-mappings
     - hammerspoon   # Skips itself when Hammerspoon is not installed
     - ghostty       # Likewise
-    - alacritty     # Likewise. The terminal for older Macs where iTerm2 is slow
-    - iterm2        # Likewise. Also copies the Nerd Font symbols that packages installed
+    - alacritty     # Likewise. The terminal for older Macs
     - vscode        # Likewise
   # What task status covers. macos has no dry run yet (see TODO/TODO.txt)
   DRY_RUN_MODULES:
@@ -110,8 +109,6 @@ tasks:
     cmds: [{ task: run, vars: { MODULE: ghostty } }]
   alacritty:
     cmds: [{ task: run, vars: { MODULE: alacritty } }]
-  iterm2:
-    cmds: [{ task: run, vars: { MODULE: iterm2 } }]
   vscode:
     cmds: [{ task: run, vars: { MODULE: vscode } }]
 

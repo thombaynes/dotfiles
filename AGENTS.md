@@ -10,7 +10,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 
 | Path | CONTEXT.md | Contents |
 | --- | --- | --- |
-| `modules/alacritty/` | ❌ | Basic Alacritty config, symlinked. A terminal for older Macs where iTerm2 is slow (no Metal renderer). |
+| `modules/alacritty/` | ❌ | Basic Alacritty config, symlinked. A terminal for older Macs, where it stays fast (no Metal renderer). |
 | `modules/asdf/` | ✅ | Installs the runtime versions in `modules/zsh/runtime-versions/.tool-versions` with asdf plugins, including Go for the `ergo` CLI and OpenTofu for `infra/`. The `asdf` binary comes from `modules/packages`. |
 | `modules/bin/` | ✅ | Small custom scripts, symlinked into `~/.local/bin/` (on the zsh `PATH`). Shell-independent commands go here as bash scripts, not as shell functions. |
 | `modules/claude/` | ✅ | Claude Code setup: personal `CLAUDE.md`, status line, merged `settings.json`, and links to global skills from `~/skillz`. See `modules/claude/CONTEXT.md`. |
@@ -19,7 +19,6 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | `modules/ghostty/` | ❌ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. |
 | `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile. |
 | `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |
-| `modules/iterm2/` | ❌ | The terminal for older Macs. iTerm2 preferences plist (iTerm2 reads it from this folder) and a font copy step for the Nerd Font symbols. |
 | `modules/key-mappings/` | ✅ | Key remapping with `hidutil`. `keyboards.json` holds a global mapping and a profile per keyboard (left Ctrl as F18 for Hammerspoon and Caps Lock as Right Ctrl, K68: Escape as backtick, K2: Alt/Win swap). `keyboard-remap.swift` is a daemon, run by a LaunchAgent, that applies them and re-applies when a keyboard connects. See `modules/key-mappings/CONTEXT.md`. |
 | `modules/macos/` | ❌ | `setup.sh` only: a long list of `defaults write` macOS preferences. |
 | `modules/nvim/` | ✅ | Neovim config, with the whole folder symlinked to `~/.config/nvim`. lazy.nvim with `config/` files (options keymaps and autocmds) and `plugins/` specs. See `modules/nvim/CONTEXT.md` for file map. Its `setup.sh` does the symlink. |

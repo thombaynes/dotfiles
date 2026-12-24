@@ -1,11 +1,11 @@
-# Alacritty has no Metal renderer, so it stays fast on older Macs where iTerm2 pegs the CPU.
+# Alacritty has no Metal renderer, so it stays fast on older Macs where other terminals peg the CPU.
 
 [general]
 # The font family. setup.sh links font-macos12.toml or font.toml there, depending on the macOS version
 import = ["~/.config/alacritty/font.toml"]
 
 [env]
-# Same as iTerm2/Ghostty: tmux and nvim expect a truecolor-capable TERM
+# Same as Ghostty: tmux and nvim expect a truecolor-capable TERM
 TERM = "xterm-256color"
 
 [font]
