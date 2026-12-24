@@ -33,7 +33,6 @@ brew "redocly-cli"          # OpenAPI docs: `<leader>ro` in nvim renders a spec 
 brew "ncurses"              # Has the tmux-256color terminfo entry older macOS lacks; tmux/setup.sh compiles it into ~/.terminfo
 brew "ripgrep"              # MacOS grep is slooooow. This installs rg in the path. Used by fzf (see FZF_DEFAULT_COMMAND in zsh/.zprofile)
 brew "mas"                  # For installing App store apps (see bottom of this file)
-brew "hashicorp/tap/terraform" # Infrastructure as code. One version, no version manager
 brew "tree-sitter-cli"      # Compiles treesitter parsers for nvim (neotest needs the Ruby one)
 brew "uv"                   # Python: installs tools (uv tool install), project dependencies and Python versions. Needs no shims, see zsh/runtime-versions/CONTEXT.md.
 brew "neovim"               # Editor. Config lives in nvim; `vi` is aliased to nvim in zsh/.zshrc

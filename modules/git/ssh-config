@@ -1,0 +1,10 @@
+# Symlinked to ~/.ssh/config by modules/git/setup.sh. Add hosts here, not in ~/.ssh/config.
+
+# Load keys from the macOS Keychain on first use, so a passphrase-protected key needs no
+# ssh-add after a restart. The passphrase gets into the Keychain once, with:
+#   ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+# UseKeychain only exists in Apple's ssh; IgnoreUnknown keeps a Homebrew or MacPorts ssh from failing on it.
+Host *
+    IgnoreUnknown UseKeychain
+    UseKeychain yes
+    AddKeysToAgent yes

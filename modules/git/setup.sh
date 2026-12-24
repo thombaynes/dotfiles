@@ -19,6 +19,10 @@ find . -name ".git*" | while read fn; do
     symlink "$SOURCE/$fn" "$DESTINATION/$fn"
 done
 
+# ssh config: loads the passphrase-protected key from the Keychain, so pushes and signing work after a restart
+make_dir "$HOME/.ssh"
+symlink "$SOURCE/ssh-config" "$HOME/.ssh/config"
+
 IDENTITY="$SOURCE/.$GIT_IDENTITY-gitconfig"
 if [ ! -f "$IDENTITY" ]; then
     error "No $IDENTITY for profile '$PROFILE'."

@@ -32,7 +32,6 @@ nmap
 redis
 ssh-copy-id
 starship
-terraform-1.17
 tmux
 ttf-nerd-fonts-symbols
 tree-sitter-cli
