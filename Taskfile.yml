@@ -10,14 +10,14 @@ vars:
   MODULES:
     - packages      # Brewfile or Portlist, from the profile's PACKAGE_MANAGER
     - zsh           # Login shell and zsh config, including the abbreviations list
+    - runtimes      # Ruby, Node (rbenv, nodenv) and the asdf runtimes, with managers from packages. Before nvim (builds with Node) and ergo (Go)
     - git           # Config and the SSH signing key setup
     - tmux          # Clones tpm
     - nvim          # nvim and plugins and custom scripts
     - opencode      # OpenCode TUI settings, symlinked into ~/.config/opencode
     - skills        # Clones the shared agent skills into ~/skillz
     - bin           # global scripts
-    - asdf          # Runtime versions from zsh/runtime-versions/.tool-versions (after packages installs asdf)
-    - ergo          # Bedrock Go CLI, built from $HOME_REPO/bedrock/cli (needs the asdf Go runtime)
+    - ergo          # Bedrock Go CLI, built from $HOME_REPO/bedrock/cli (needs the asdf Go from runtimes)
     - claude
     - duti          # Default apps, needs the apps installed by packages
     - macos
@@ -79,6 +79,8 @@ tasks:
     cmds: [{ task: run, vars: { MODULE: packages } }]
   zsh:
     cmds: [{ task: run, vars: { MODULE: zsh } }]
+  runtimes:
+    cmds: [{ task: run, vars: { MODULE: runtimes } }]
   git:
     cmds: [{ task: run, vars: { MODULE: git } }]
   tmux:
@@ -91,8 +93,6 @@ tasks:
     cmds: [{ task: run, vars: { MODULE: skills } }]
   bin:
     cmds: [{ task: run, vars: { MODULE: bin } }]
-  asdf:
-    cmds: [{ task: run, vars: { MODULE: asdf } }]
   ergo:
     cmds: [{ task: run, vars: { MODULE: ergo } }]
   claude:

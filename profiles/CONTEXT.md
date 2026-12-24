@@ -18,4 +18,5 @@ The profiles live in this folder as `<name>.sh`, which are plain shell assignmen
 - `modules/hammerspoon/profile.lua` parses it for `TERMINAL`, `CHAT_APP` and `DEFAULT_BROWSER`, the apps on Hyper + Z, C and B. `NONE` means no app on that laptop.
 - `modules/duti/setup.sh` makes `DEFAULT_BROWSER` the macOS default browser, so the OS and the profile agree.
 - `modules/git/setup.sh` uses `GIT_IDENTITY` to pick the name and email file. Both personal profiles share one.
-- A new value goes in every profile.
+- `modules/runtimes/` has a folder of version files per profile, named after it (`modules/runtimes/<name>/`).
+- A new value goes in every profile. A new profile also needs its own `modules/runtimes/<name>/` folder.

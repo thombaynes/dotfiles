@@ -33,13 +33,6 @@ done
 make_dir "$HOME/.config"
 symlink "$SOURCE/starship.toml" "$HOME/.config/starship.toml"
 
-# Runtime versions (see runtime-versions/CONTEXT.md). asdf reads its global tool versions from ~/.tool-versions. rbenv global and
-# nodenv global write their version files with a plain redirect, which follows the link, so changes show up in the repo
-symlink "$SOURCE/runtime-versions/.tool-versions" "$HOME/.tool-versions"
-make_dir "$HOME/.rbenv" "$HOME/.nodenv"
-symlink "$SOURCE/runtime-versions/rbenv_version" "$HOME/.rbenv/version"
-symlink "$SOURCE/runtime-versions/nodenv_version" "$HOME/.nodenv/version"
-
 set_zsh_shell() {
     if [ ! -x "$ZSH_PATH" ]; then
         # The packages module installs it, so on a dry run before that this is a change to report

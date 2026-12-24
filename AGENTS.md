@@ -11,7 +11,6 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | Path | CONTEXT.md | Contents |
 | --- | --- | --- |
 | `modules/alacritty/` | ❌ | Basic Alacritty config, symlinked. A terminal for older Macs, where it stays fast (no Metal renderer). |
-| `modules/asdf/` | ✅ | Installs the runtime versions in `modules/zsh/runtime-versions/.tool-versions` with asdf plugins, including Go for the `ergo` CLI and OpenTofu for `infra/`. The `asdf` binary comes from `modules/packages`. |
 | `modules/bin/` | ✅ | Small custom scripts, symlinked into `~/.local/bin/` (on the zsh `PATH`). Shell-independent commands go here as bash scripts, not as shell functions. |
 | `modules/claude/` | ✅ | Claude Code setup: personal `CLAUDE.md`, status line, merged `settings.json`, and links to global skills from `~/skillz`. See `modules/claude/CONTEXT.md`. |
 | `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |
@@ -24,6 +23,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | `modules/nvim/` | ✅ | Neovim config, with the whole folder symlinked to `~/.config/nvim`. lazy.nvim with `config/` files (options keymaps and autocmds) and `plugins/` specs. See `modules/nvim/CONTEXT.md` for file map. Its `setup.sh` does the symlink. |
 | `modules/opencode/` | ❌ | OpenCode TUI settings. `cli.json` is symlinked into `~/.config/opencode/`; provider config in `opencode.json` is managed separately. |
 | `modules/packages/` | ✅ | `Brewfile` of Homebrew formulae and casks, and `Portlist`, the MacPorts equivalent. `setup.sh` uses the profile's `PACKAGE_MANAGER` to choose between them. |
+| `modules/runtimes/` | ✅ | Language runtimes and their version pins: Ruby and Node with rbenv and nodenv, the less used ones with asdf (see a profile's `.tool-versions` for which). One folder of version files per profile; links this profile's into `~`, installs the versions and removes asdf plugins the profile doesn't pin. The managers come from `modules/packages`. Read its `CONTEXT.md` before adding a runtime. |
 | `modules/skills/` | ❌ | Clones the shared [skillz](https://github.com/thombaynes/skillz) skills into `~/skillz` for OpenCode and Claude Code. |
 | `modules/tmux/` | ✅ | `.tmux.conf`, symlinked into `~`. `setup.sh` also clones tpm; plugins install with `prefix + I`. Sessions survive reboots (resurrect + continuum, Claude panes reopen). See `modules/tmux/CONTEXT.md`. |
 | `modules/vscode/` | ❌ | VS Code `settings.json`, symlinked into the app's User folder. |

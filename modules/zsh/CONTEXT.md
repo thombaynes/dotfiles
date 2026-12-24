@@ -33,14 +33,9 @@ zsh/
 ├── command-runtimes.zsh nodenv and rbenv `init` (shell functions and completion). Sourced by `.zshrc` after `functions.zsh`.
 ├── abbreviations.list   Every abbreviation, one `name expansion` per line.
 ├── abbreviations.zsh    Reads the list and binds Space/Enter to expand it. Sourced by `fish-features.zsh`.
-├── path-runtimes.zsh    Puts the nodenv, rbenv and asdf shim dirs first on `PATH` (in that order). Sourced last by `.zprofile`.
-├── runtime-versions/    The runtime managers' version pins (rbenv, nodenv, asdf). Has its own `CONTEXT.md`: read it before adding a runtime.
-│   ├── .tool-versions   asdf's global tool versions. Symlinked to `~/.tool-versions`. The `asdf` module installs them.
-│   ├── rbenv_version    The global Ruby. Symlinked to `~/.rbenv/version`; `rbenv global` writes through the link.
-│   ├── nodenv_version   The global Node. Symlinked to `~/.nodenv/version`; `nodenv global` writes through the link.
-│   └── CONTEXT.md       How the runtime managers are split, and how to add one.
+├── path-runtimes.zsh    Puts the nodenv, rbenv and asdf shim dirs first on `PATH` (in that order; the runtimes themselves are in `modules/runtimes`). Sourced last by `.zprofile`.
 ├── CONTEXT.md           This file.
 ├── starship.toml        Prompt config (full path in the directory module). Symlinked to `~/.config/starship.toml`.
-└── setup.sh             Symlinks `.zprofile` and `.zshrc` into `~`, `starship.toml` into `~/.config`, and the `runtime-versions/` version files into `~`, `~/.rbenv` and `~/.nodenv`, and makes the package manager's zsh (brew or MacPorts, not `/bin/zsh`) the login shell, adding it to `/etc/shells` first.
+└── setup.sh             Symlinks `.zprofile` and `.zshrc` into `~`, `starship.toml` into `~/.config`, and makes the package manager's zsh (brew or MacPorts, not `/bin/zsh`) the login shell, adding it to `/etc/shells` first.
 ```
 
