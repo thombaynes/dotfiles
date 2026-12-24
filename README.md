@@ -5,7 +5,7 @@
     1. Alternatively, generate new ssh keys, and add these to your GitHub account
 2. Install (Homebrew or Macports) and git
 3. Clone this repository
-4. Run the `bootstrap.sh` script. It asks which profile this machine uses (`personal` or `auros`, see `profiles/`), or pass it: `./bootstrap.sh personal`
+4. Run the `bootstrap.sh` script. It asks which profile this machine uses (`personal`, `legacy-personal` or `auros`, see `profiles/`), or pass it: `./bootstrap.sh personal`
     1. Alternatively, only run specific modules if you don't need everything, e.g. `task nvim` (see `task` and [AGENTS.md](AGENTS.md))
 5. Afterwards, `task status` shows what any `setup.sh` would change, without changing anything
 

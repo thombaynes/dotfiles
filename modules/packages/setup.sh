@@ -7,7 +7,7 @@ cd "$DIR"
 
 COMMENT=\#*
 
-# PACKAGE_MANAGER picks brew or MacPorts, and the Brewfile reads TERMINAL and LOCAL_CLUSTER from it
+# PACKAGE_MANAGER picks brew or MacPorts, and the Brewfile reads PROFILE, TERMINAL and LOCAL_CLUSTER from it
 profile_guard
 
 # MacPorts installs to /opt/local, which is often not on PATH in a non-login shell
@@ -28,7 +28,7 @@ if [ "$PACKAGE_MANAGER" = brew ]; then
         outdated_names="$(awk '{ name = $1; sub(/.*\//, "", name); print name }' <<< "$outdated")"
         # brew bundle check reports missing and outdated Brewfile entries, one "→ ..." line each.
         # The outdated ones are reported below, so only the missing ones are kept here.
-        HOMEBREW_TERMINAL="$TERMINAL" HOMEBREW_LOCAL_CLUSTER="$LOCAL_CLUSTER" brew bundle check --verbose 2>&1 | while read -r line; do
+        HOMEBREW_PROFILE="$PROFILE" HOMEBREW_TERMINAL="$TERMINAL" HOMEBREW_LOCAL_CLUSTER="$LOCAL_CLUSTER" brew bundle check --verbose 2>&1 | while read -r line; do
             case "$line" in
                 "→ "*" needs to be installed or updated.")
                     line="${line#→ }"
@@ -48,7 +48,7 @@ if [ "$PACKAGE_MANAGER" = brew ]; then
         done <<< "$outdated"
     else
         info "Installing Brewfile packages..."
-        HOMEBREW_TERMINAL="$TERMINAL" HOMEBREW_LOCAL_CLUSTER="$LOCAL_CLUSTER" brew bundle
+        HOMEBREW_PROFILE="$PROFILE" HOMEBREW_TERMINAL="$TERMINAL" HOMEBREW_LOCAL_CLUSTER="$LOCAL_CLUSTER" brew bundle
         success "Finished installing Brewfile packages."
         # brew bundle only upgrades Brewfile entries, so this catches their dependencies
         # and anything installed by hand

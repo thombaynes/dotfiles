@@ -10,4 +10,5 @@ CHAT_APP=slack                         # Messaging app, opened by Hyper + C (NON
 LOCAL_CLUSTER=true                     # Indicates if the local cluster is active
 PACKAGE_MANAGER=brew                   # Package manager of choice
 SSH_KEY="$HOME/.ssh/id_ed25519"        # Location of public SSH key
-SKIP_MODULES="alacritty ergo"        # List of space-separated modules to skip
+GIT_IDENTITY=auros                     # Git name and email: modules/git/.<value>-gitconfig
+SKIP_MODULES="alacritty ergo"          # List of space-separated modules to skip

@@ -5,7 +5,7 @@ cd "$DIR"
 
 . scripts/functions.sh
 
-# Ask for this machine's profile (personal/auros, see profiles/) up front, before the long installs. Every setup.sh reads it
+# Ask for this machine's profile (personal/legacy-personal/auros, see profiles/) up front, before the long installs. Every setup.sh reads it
 load_profile "$1"
 
 info "Prompting for sudo password..."

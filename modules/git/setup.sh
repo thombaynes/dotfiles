@@ -19,7 +19,7 @@ find . -name ".git*" | while read fn; do
     symlink "$SOURCE/$fn" "$DESTINATION/$fn"
 done
 
-IDENTITY="$SOURCE/.$PROFILE-gitconfig"
+IDENTITY="$SOURCE/.$GIT_IDENTITY-gitconfig"
 if [ ! -f "$IDENTITY" ]; then
     error "No $IDENTITY for profile '$PROFILE'."
     exit 1

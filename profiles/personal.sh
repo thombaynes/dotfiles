@@ -1,13 +1,14 @@
-# Personal laptop (the 2015 MacBook Pro) profile.
+# Personal laptop profile, for newer Macs. The 2015 MacBook Pro uses legacy-personal.sh.
 # Plain assignments only: sourced by bash (scripts/functions.sh, bin/) and zsh (zsh/.zprofile).
 
 PROFILE=personal                       # Name of profiles
-HOME_REPO="$HOME/home_repo"             # Location of home_repo
+HOME_REPO="$HOME/home_repo"            # Location of home_repo
 DOT_REPO="$HOME/dotfiles"              # Location of this dotfiles repo
-TERMINAL=alacritty                      # Fast on older laptops
-DEFAULT_BROWSER=chrome                  # macOS default browser (set by modules/duti), opened by Hyper + B
-CHAT_APP=NONE                           # No Slack at home. Hyper + C only logs to the Hammerspoon console
-LOCAL_CLUSTER=false                    # No cluster on old laptop. Not enough memory
-PACKAGE_MANAGER=macports               # Package manager of choice
+TERMINAL=ghostty                       # Terminal of choice
+DEFAULT_BROWSER=safari                 # macOS default browser (set by modules/duti), opened by Hyper + B
+CHAT_APP=NONE                          # No Slack at home. Hyper + C only logs to the Hammerspoon console
+LOCAL_CLUSTER=false                    # No local Kubernetes cluster (true also installs its tools)
+PACKAGE_MANAGER=brew                   # Package manager of choice
 SSH_KEY="$HOME/.ssh/id_ed25519"        # Location of public SSH key
-SKIP_MODULES="ghostty"           # List of space-separated modules to skip
+GIT_IDENTITY=personal                  # Git name and email: modules/git/.<value>-gitconfig
+SKIP_MODULES="iterm2 alacritty"        # List of space-separated modules to skip

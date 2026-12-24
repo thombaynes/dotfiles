@@ -4,7 +4,9 @@
   // Runs statusline.sh, linked by setup.sh
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline.sh"
+    "command": "~/.claude/statusline.sh",
+    // Also redraw every 10 seconds, so connecting or disconnecting an editor (/ide) shows up while idle
+    "refreshInterval": 10
   },
   // Days before old sessions are deleted (default 90). 9999 keeps them effectively forever. Revisit if it becomes a problem
   "cleanupPeriodDays": 9999,

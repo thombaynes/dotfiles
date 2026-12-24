@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude Code status line: model, directory and context window usage.
+# Claude Code status line: model, directory, connected editor and context window usage.
 # Claude Code pipes session JSON on stdin; whatever we print becomes the status line.
 
 # Quality degrades with absolute tokens, not window percentage, so a 1M window
@@ -72,6 +72,31 @@ else
     location=$(tilde "${dir:-$project}")
     [ "$location" = "-" ] && location=""
 fi
+
+# The editor this session is connected to with /ide, or nothing. Claude Code doesn't include it in its input. Each open
+# editor has a lock file named after the port it listens on, but that only means it's available, so look for a connection
+# to that port from one of our parent processes (Claude Code is one of them).
+connected_ide() {
+    local lock pids ports port
+    set -- "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/ide/*.lock
+    [ -e "$1" ] || return
+    pids=$(ps -axo pid=,ppid= | awk -v pid="$PPID" '
+        { parent[$1] = $2 }
+        END { while (pid > 1) { printf "%s%s", sep, pid; sep = ","; pid = parent[pid] } }')
+    [ -n "$pids" ] || return
+    # Only the far end of each connection, so an editor that Claude Code runs inside doesn't count as connected to itself
+    ports=$(/usr/sbin/lsof -nP -a -p "$pids" -iTCP -sTCP:ESTABLISHED -Fn 2>/dev/null |
+        sed -nE 's/^n.*->(127\.0\.0\.1|\[::1\]):([0-9]+)$/\2/p')
+    for lock in "$@"; do
+        port=$(basename "$lock" .lock)
+        if grep -qxF "$port" <<<"$ports"; then
+            jq -r '.ideName // "IDE"' "$lock" 2>/dev/null
+            return
+        fi
+    done
+}
+ide=$(connected_ide)
+[ -n "$ide" ] && location="$location · $ide"
 
 if [ "$used" = "-" ] && [ "$pct" = "-" ]; then
     # Nothing sent yet, as at the start of a session
