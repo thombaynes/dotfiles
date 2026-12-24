@@ -17,7 +17,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |
 | `modules/ergo/` | ✅ | Builds the Go `ergo` CLI from `$HOME_REPO/bedrock/cli` and links it as `~/.local/bin/ergo`. The login forms are evaled by the zsh `ergo` function. |
 | `modules/ghostty/` | ❌ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. |
-| `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile. |
+| `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile and links `ssh-config` to `~/.ssh/config`. |
 | `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |
 | `modules/key-mappings/` | ✅ | Key remapping with `hidutil`. `keyboards.json` holds a global mapping and a profile per keyboard (left Ctrl as F18 for Hammerspoon and Caps Lock as Right Ctrl, K68: Escape as backtick, K2: Alt/Win swap). `keyboard-remap.swift` is a daemon, run by a LaunchAgent, that applies them and re-applies when a keyboard connects. See `modules/key-mappings/CONTEXT.md`. |
 | `modules/macos/` | ❌ | `setup.sh` only: a long list of `defaults write` macOS preferences. |
@@ -35,7 +35,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 
 ## Root files
 
-Root files: `bootstrap.sh` (entry point on a new Mac: installs Homebrew (brew profiles only) and go-task if needed, then ends with `task all`), `Taskfile.yml` (day-to-day running and status, see below), `LICENSE`, `README.md` (usage and customisation).
+Root files: `bootstrap.sh` (entry point on a new Mac: installs Homebrew (brew profiles only) and go-task if needed, then ends with `task all`), `Taskfile.yml` (day-to-day running and status, see below), `LICENSE`, `README.md` (usage and customisation), `MANUAL_STEPS.md` (the manual steps no module does: logins, macOS permissions, first runs; add to it when a change needs one).
 
 ## Taskfile
 
