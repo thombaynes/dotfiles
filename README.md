@@ -3,7 +3,7 @@
 ## Initial Usage - when running for the first time
 1. Restore your safely backed up ssh keys to `~/.ssh/`
     1. Alternatively, generate new ssh keys, and add these to your GitHub account
-2. Install (Homebrew or Macports) and git
+2. Install git (`xcode-select --install`). For a MacPorts profile (`legacy-personal`), also install [MacPorts](https://www.macports.org/install.php). `bootstrap.sh` installs Homebrew for the others
 3. Clone this repository
 4. Run the `bootstrap.sh` script. It asks which profile this machine uses (`personal`, `legacy-personal` or `auros`, see `profiles/`), or pass it: `./bootstrap.sh personal`
     1. Alternatively, only run specific modules if you don't need everything, e.g. `task nvim` (see `task` and [AGENTS.md](AGENTS.md))

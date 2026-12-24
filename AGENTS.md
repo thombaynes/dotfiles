@@ -35,7 +35,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 
 ## Root files
 
-Root files: `bootstrap.sh` (entry point on a new Mac: installs go-task if needed, then ends with `task all`), `Taskfile.yml` (day-to-day running and status, see below), `LICENSE`, `README.md` (usage and customisation).
+Root files: `bootstrap.sh` (entry point on a new Mac: installs Homebrew (brew profiles only) and go-task if needed, then ends with `task all`), `Taskfile.yml` (day-to-day running and status, see below), `LICENSE`, `README.md` (usage and customisation).
 
 ## Taskfile
 
