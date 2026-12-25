@@ -30,8 +30,17 @@ hs.window.animationDuration = 0.0
 -- Functionality
 -----------------------------------------------
 
+local profile = require "profile"
+
 local sizes = {2, 3, 3/2}
 local fullScreenSizes = {1, 4/3, 2}
+
+-- Points on the right of the built-in screen that Hyper + F leaves empty (a broken strip of pixels on one laptop).
+-- From the profile's SCREEN_GAP_RIGHT; 0 uses the whole width.
+local SCREEN_GAP_RIGHT = tonumber(profile.SCREEN_GAP_RIGHT) or 0
+
+-- Terminals snap their size to whole character cells, so a window set to a step can land a few points off it
+local STEP_TOLERANCE = 20
 
 local GRID = {w = 24, h = 24}
 hs.grid.setGrid(GRID.w .. 'x' .. GRID.h)
@@ -76,32 +85,43 @@ function nextStep(dim, offs, cb)
   end
 end
 
-function nextFullScreenStep()
-  if hs.window.focusedWindow() then
-    local win = hs.window.frontmostWindow()
-    local id = win:id()
-    local screen = win:screen()
+local function isBuiltIn(screen)
+  local name = screen:name() or ""
+  return name:find("Built%-in") ~= nil or name == "Color LCD"
+end
 
-    cell = hs.grid.get(win, screen)
-
-    local nextSize = fullScreenSizes[1]
-    for i=1,#fullScreenSizes do
-      if cell.w == GRID.w / fullScreenSizes[i] and
-         cell.h == GRID.h / fullScreenSizes[i] and
-         cell.x == (GRID.w - GRID.w / fullScreenSizes[i]) / 2 and
-         cell.y == (GRID.h - GRID.h / fullScreenSizes[i]) / 2 then
-        nextSize = fullScreenSizes[(i % #fullScreenSizes) + 1]
-        break
-      end
-    end
-
-    cell.w = GRID.w / nextSize
-    cell.h = GRID.h / nextSize
-    cell.x = (GRID.w - GRID.w / nextSize) / 2
-    cell.y = (GRID.h - GRID.h / nextSize) / 2
-
-    hs.grid.set(win, cell, screen)
+-- The screen's frame below the menu bar and beside the Dock, less the profile's gap on the built-in screen
+local function usableFrame(screen)
+  local area = screen:frame()
+  if SCREEN_GAP_RIGHT > 0 and isBuiltIn(screen) then
+    area.w = area.w - SCREEN_GAP_RIGHT
   end
+  return area
+end
+
+-- Hyper + F: full (the usable frame), then 3/4, then 1/2, each centred in the usable frame
+function nextFullScreenStep()
+  local win = hs.window.focusedWindow()
+  if not win then return end
+  local area = usableFrame(win:screen())
+
+  local function stepFrame(size)
+    local w, h = area.w / size, area.h / size
+    return hs.geometry.rect(area.x + (area.w - w) / 2, area.y + (area.h - h) / 2, w, h)
+  end
+
+  local current = win:frame()
+  local nextSize = fullScreenSizes[1]
+  for i, size in ipairs(fullScreenSizes) do
+    local step = stepFrame(size)
+    if math.abs(current.x - step.x) <= STEP_TOLERANCE and math.abs(current.y - step.y) <= STEP_TOLERANCE and
+       math.abs(current.w - step.w) <= STEP_TOLERANCE and math.abs(current.h - step.h) <= STEP_TOLERANCE then
+      nextSize = fullScreenSizes[(i % #fullScreenSizes) + 1]
+      break
+    end
+  end
+
+  win:setFrame(stepFrame(nextSize))
 end
 
 function fullDimension(dim)
@@ -201,6 +221,31 @@ end)
 hyper:bind({}, "f", function()
   nextFullScreenStep()
   hyper.triggered = true
+end)
+
+-- Hyper + P: screenshot the right half of the built-in screen (where the broken strip is) and open it in
+-- Preview, to read what the strip hides. Needs Screen Recording permission for Hammerspoon: without it the
+-- shot shows only the wallpaper: no windows and no menu bar icons.
+hyper:bind({}, "p", function()
+  hyper.triggered = true
+  -- true asks macOS to show its permission prompt (or add Hammerspoon to the list) when it is missing
+  if not hs.screenRecordingState(true) then
+    hs.alert.show("Hyper + P needs Screen Recording for Hammerspoon. Turn it on, then quit and reopen Hammerspoon")
+    return
+  end
+  local screen = hs.fnutils.find(hs.screen.allScreens(), isBuiltIn) or hs.screen.mainScreen()
+  local full = screen:fullFrame()
+  local half = full.w / 2
+  local region = string.format("%d,%d,%d,%d", full.x + half, full.y, half, full.h)
+  -- A new name each time, so Preview never shows an older shot it already has open
+  local path = hs.fs.temporaryDirectory() .. "right-side-" .. os.date("%Y%m%d-%H%M%S") .. ".png"
+  hs.task.new("/usr/sbin/screencapture", function(exitCode)
+    if exitCode == 0 then
+      hs.task.new("/usr/bin/open", nil, {"-a", "Preview", path}):start()
+    else
+      hs.alert.show("Screenshot failed")
+    end
+  end, {"-x", "-R", region, path}):start()
 end)
 
 hyper:bind({"cmd"}, "a", function()

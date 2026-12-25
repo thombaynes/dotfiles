@@ -13,7 +13,7 @@ The things the modules can't do: logins, macOS permissions and first runs. `task
 
 ## Apps that need permissions
 
-- **Hammerspoon.** Open it once and allow it in System Settings → Privacy & Security → Accessibility, then turn on "Launch Hammerspoon at login" in its preferences. Without the permission the hyper key (tap Left Ctrl for Escape, hold it for Hyper) and the window shortcuts do nothing. Changing the permission sometimes needs a Hammerspoon restart (or Hyper + R) before it applies. To check: hold Left Ctrl and press L, which locks the screen.
+- **Hammerspoon.** Open it once and allow it in System Settings → Privacy & Security → Accessibility, then turn on "Launch Hammerspoon at login" in its preferences. Without the permission the hyper key (tap Left Ctrl for Escape, hold it for Hyper) and the window shortcuts do nothing. Changing the permission sometimes needs a Hammerspoon restart (or Hyper + R) before it applies. To check: hold Left Ctrl and press L, which locks the screen. Hyper + P (screenshot) also needs Screen & System Audio Recording, in the same settings pane, and a quit and reopen of Hammerspoon (Hyper + R is not enough); without it the shortcut shows an alert.
 
 ## First runs
 

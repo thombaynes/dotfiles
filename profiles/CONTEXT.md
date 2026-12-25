@@ -16,6 +16,7 @@ The profiles live in this folder as `<name>.sh`, which are plain shell assignmen
 - Setup scripts call `load_profile` when they need a value before the guard (`modules/git/setup.sh`, to switch profile first).
 - `modules/zsh/.zprofile` sources it too and exports `HOME_REPO`, `DOT_REPO` and `SSH_KEY`.
 - `modules/hammerspoon/profile.lua` parses it for `TERMINAL`, `CHAT_APP` and `DEFAULT_BROWSER`, the apps on Hyper + Z, C and B. `NONE` means no app on that laptop.
+- `modules/hammerspoon/spectacle.lua` reads `SCREEN_GAP_RIGHT`, the points on the right of the built-in screen that Hyper + F leaves empty.
 - `modules/duti/setup.sh` makes `DEFAULT_BROWSER` the macOS default browser, so the OS and the profile agree.
 - `modules/git/setup.sh` uses `GIT_IDENTITY` to pick the name and email file. Both personal profiles share one.
 - `modules/runtimes/` has a folder of version files per profile, named after it (`modules/runtimes/<name>/`).
