@@ -5,7 +5,7 @@ cd "$DIR"
 
 . scripts/functions.sh
 
-# Ask for this machine's profile (personal/auros, see profiles/) up front, before the long installs. Every setup.sh reads it
+# Ask for this machine's profile (personal/legacy-personal/auros, see profiles/) up front, before the long installs. Every setup.sh reads it
 load_profile "$1"
 
 info "Prompting for sudo password..."
@@ -26,6 +26,27 @@ elif xcode-select --install &>/dev/null; then
     exit 0
 else
     error "Failed to install XCode command line tools."
+fi
+
+# Homebrew's official installer, for profiles that use it. MacPorts has a different installer per macOS version, so that stays a manual step
+if [ "$PACKAGE_MANAGER" = brew ]; then
+    # A fresh install isn't on the PATH until a new login shell reads .zprofile. Apple silicon uses /opt/homebrew, Intel /usr/local
+    load_brew() {
+        local brew_bin
+        for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+            [ -x "$brew_bin" ] && eval "$("$brew_bin" shellenv)" && return
+        done
+        return 1
+    }
+    if command -v brew > /dev/null 2>&1 || load_brew; then
+        success "Homebrew already installed."
+    else
+        info "Installing Homebrew..."
+        # NONINTERACTIVE skips its "press RETURN" prompt and uses the sudo credentials from above
+        NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        load_brew || { error "Failed to install Homebrew. See https://brew.sh"; exit 1; }
+        success "Installed Homebrew."
+    fi
 fi
 
 # The modules run through Task (go-task). The packages module keeps it installed, but the first run needs it before task all.

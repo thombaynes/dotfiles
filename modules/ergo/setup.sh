@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Build the Ergo Go CLI from the home repo and link it into ~/.local/bin.
-# Source: $HOME_REPO/bedrock/cli (profile HOME_REPO). The Go runtime comes from the asdf module.
+# Source: $HOME_REPO/bedrock/cli (profile HOME_REPO). The Go runtime comes from asdf, set up by the runtimes module.
 
 DIR=$(dirname "$0")
 cd "$DIR"
@@ -25,9 +25,9 @@ make_dir "$DESTINATION"
 
 if ! command -v go > /dev/null 2>&1; then
     if dry_run; then
-        would "install Go with asdf (modules/asdf)"
+        would "install Go with asdf (modules/runtimes)"
     else
-        error "go is not on the PATH. Run task asdf first."
+        error "go is not on the PATH. Run task runtimes first."
         exit 1
     fi
 fi

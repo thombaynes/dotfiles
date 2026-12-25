@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+#
+# Rex configuration. Rex (a terminal multiplexer with persistent sessions) is installed by the packages module,
+# from the rex-app cask in the Brewfile, for the personal profile only. init.lua is symlinked into ~/.config/rex.
 
 DIR=$(dirname "$0")
 cd "$DIR"

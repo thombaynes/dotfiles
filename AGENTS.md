@@ -11,32 +11,32 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | Path | CONTEXT.md | Contents |
 | --- | --- | --- |
 | `modules/alacritty/` | ❌ | Basic Alacritty config, symlinked. A terminal for older Macs, where it stays fast (no Metal renderer). |
-| `modules/asdf/` | ✅ | Installs the runtime versions in `modules/zsh/runtime-versions/.tool-versions` with asdf plugins, including Go for the `ergo` CLI and OpenTofu for `infra/`. The `asdf` binary comes from `modules/packages`. |
 | `modules/bin/` | ✅ | Small custom scripts, symlinked into `~/.local/bin/` (on the zsh `PATH`). Shell-independent commands go here as bash scripts, not as shell functions. |
 | `modules/claude/` | ✅ | Claude Code setup: personal `CLAUDE.md`, status line, merged `settings.json`, and links to global skills from `~/skillz`. See `modules/claude/CONTEXT.md`. |
 | `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |
 | `modules/ergo/` | ✅ | Builds the Go `ergo` CLI from `$HOME_REPO/bedrock/cli` and links it as `~/.local/bin/ergo`. The login forms are evaled by the zsh `ergo` function. |
 | `modules/ghostty/` | ❌ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. |
-| `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile. |
+| `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile and links `ssh-config` to `~/.ssh/config`. |
 | `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |
 | `modules/key-mappings/` | ✅ | Key remapping with `hidutil`. `keyboards.json` holds a global mapping and a profile per keyboard (left Ctrl as F18 for Hammerspoon and Caps Lock as Right Ctrl, K68: Escape as backtick, K2: Alt/Win swap). `keyboard-remap.swift` is a daemon, run by a LaunchAgent, that applies them and re-applies when a keyboard connects. See `modules/key-mappings/CONTEXT.md`. |
 | `modules/macos/` | ❌ | `setup.sh` only: a long list of `defaults write` macOS preferences. |
 | `modules/nvim/` | ✅ | Neovim config, with the whole folder symlinked to `~/.config/nvim`. lazy.nvim with `config/` files (options keymaps and autocmds) and `plugins/` specs. See `modules/nvim/CONTEXT.md` for file map. Its `setup.sh` does the symlink. |
 | `modules/opencode/` | ❌ | OpenCode TUI settings. `cli.json` is symlinked into `~/.config/opencode/`; provider config in `opencode.json` is managed separately. |
 | `modules/packages/` | ✅ | `Brewfile` of Homebrew formulae and casks, and `Portlist`, the MacPorts equivalent. `setup.sh` uses the profile's `PACKAGE_MANAGER` to choose between them. |
-| `modules/rex/` | ❌ | Rex terminal multiplexer keybindings (`init.lua`, migrated from tmux), symlinked into `~/.config/rex/`. Rex reloads it through the link. |
+| `modules/rex/` | ❌ | Rex config (a terminal multiplexer with persistent sessions). `init.lua` (key bindings, migrated from tmux) is symlinked to `~/.config/rex/init.lua`, and `setup.sh` skips itself when Rex is not installed. Rex itself comes from the `rex-app` cask in the `Brewfile`, for the `personal` profile only (macOS 15+), and every other profile skips this module. |
+| `modules/runtimes/` | ✅ | Language runtimes and their version pins: Ruby and Node with rbenv and nodenv, the less used ones with asdf (see a profile's `.tool-versions` for which). One folder of version files per profile; links this profile's into `~`, installs the versions and removes asdf plugins the profile doesn't pin. The managers come from `modules/packages`. Read its `CONTEXT.md` before adding a runtime. |
 | `modules/skills/` | ❌ | Clones the shared [skillz](https://github.com/thombaynes/skillz) skills into `~/skillz` for OpenCode and Claude Code. |
 | `modules/tmux/` | ✅ | `.tmux.conf`, symlinked into `~`. `setup.sh` also clones tpm; plugins install with `prefix + I`. Sessions survive reboots (resurrect + continuum, Claude panes reopen). See `modules/tmux/CONTEXT.md`. |
 | `modules/vscode/` | ❌ | VS Code `settings.json`, symlinked into the app's User folder. |
 | `modules/zsh/` | ✅ | The login shell. `.zprofile` and `.zshrc`, symlinked into `~`, set up to feel like fish: aliases (`aliases.zsh`), functions (`functions.zsh`), abbreviations (`abbreviations.list`), autosuggestions, syntax highlighting, substring history search. `setup.sh` also sets zsh as the login shell. |
-| `profiles/` | ✅ | One file of settings per kind of machine (`auros.sh`, `personal.sh`). `load_profile` links the active one. |
+| `profiles/` | ✅ | One file of settings per kind of machine (`auros.sh`, `legacy-personal.sh`, `personal.sh`). `load_profile` links the active one. |
 | `scripts/` | ❌ | `functions.sh`, the shared helpers sourced by every `setup.sh`, including the dry run ones. `status.sh` runs each `setup.sh` in a dry run for `task status`. |
 | `shortcuts/` | ✅ | One-stop keyboard shortcut cheat sheets (`neovim.md`, `tmux.md`, `zsh.md`, `claude.md`) in a two-column markdown table that prints nicely. Also `workflows.md`, a hand-written file of how-tos that combine them. No `setup.sh`: `task shortcuts` regenerates the sheets (it runs `shortcuts/generate.sh`), and it is not part of `task all` or `bootstrap.sh`. |
 | `TODO/` | ❌ | `TODO.txt`, loose ideas, and saved session transcripts. |
 
 ## Root files
 
-Root files: `bootstrap.sh` (entry point on a new Mac: installs go-task if needed, then ends with `task all`), `Taskfile.yml` (day-to-day running and status, see below), `LICENSE`, `README.md` (usage and customisation).
+Root files: `bootstrap.sh` (entry point on a new Mac: installs Homebrew (brew profiles only) and go-task if needed, then ends with `task all`), `Taskfile.yml` (day-to-day running and status, see below), `LICENSE`, `README.md` (usage and customisation), `MANUAL_STEPS.md` (the manual steps no module does: logins, macOS permissions, first runs; add to it when a change needs one).
 
 ## Taskfile
 

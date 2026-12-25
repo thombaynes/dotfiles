@@ -22,7 +22,8 @@ ClipboardTool Spoon, vendored in `Spoons/` and linked into `~/.hammerspoon/Spoon
 * Hyper + ⌘ + c --> Show/hide clipboard history (Enter copies; paste-on-select toggles inside the chooser)
 
 ## Window management
-* Hyper + F --> Next fullscreen step
+* Hyper + F --> Next fullscreen step: full, 3/4, 1/2, centred. On the built-in screen it leaves the profile's `SCREEN_GAP_RIGHT` points on the right empty
+* Hyper + P --> Screenshot the right half of the built-in screen (the broken strip) and open it in Preview. Needs Screen Recording permission
 * Hyper + ⏎ --> Toggle Full Screen
 * Hyper + I --> Show
 * Hyper + d --> Next right step

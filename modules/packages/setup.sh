@@ -7,13 +7,11 @@ cd "$DIR"
 
 COMMENT=\#*
 
-# PACKAGE_MANAGER picks brew or MacPorts, and the Brewfile reads TERMINAL, LOCAL_CLUSTER and SKIP_MODULES from it
+# PACKAGE_MANAGER picks brew or MacPorts, and the Brewfile reads PROFILE, TERMINAL and LOCAL_CLUSTER from it
 profile_guard
 
 # MacPorts installs to /opt/local, which is often not on PATH in a non-login shell
 PATH="$PATH:/opt/local/bin"
-
-dry_run || sudo -v
 
 if [ "$PACKAGE_MANAGER" = brew ]; then
     if ! command -v brew > /dev/null 2>&1; then
@@ -69,6 +67,8 @@ elif [ "$PACKAGE_MANAGER" = macports ]; then
         error "Homebrew has formulae installed, which clash with MacPorts. Uninstall them (casks are OK) and try again."
         exit 1
     fi
+    # Nearly every port command below needs root, so ask for the password once up front.
+    dry_run || sudo -v
     # port selfupdate refreshes the ports tree (and MacPorts itself), the way brew bundle runs
     # brew update, so port outdated below sees the latest versions. It needs sudo and changes
     # state, so a dry run skips it and reports from the tree as it was last synced.

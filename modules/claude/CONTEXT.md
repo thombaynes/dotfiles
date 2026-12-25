@@ -5,7 +5,7 @@ Sets up `~/.claude/` for Claude Code. Run with `task claude`, after `task skills
 | File | Lands at | How |
 | --- | --- | --- |
 | `CLAUDE.md` | `~/.claude/CLAUDE.md` | Symlink. Personal instructions loaded in every session. Lasting preferences go here, not in memory. |
-| `statusline.sh` | `~/.claude/statusline.sh` | Symlink. Status line: model, directory and a context usage bar coloured by absolute tokens. |
+| `statusline.sh` | `~/.claude/statusline.sh` | Symlink. Status line: model, directory, the editor connected with `/ide` (found with `lsof`, as Claude Code does not pass it in) and a context usage bar coloured by absolute tokens. |
 | `settings.jsonc` | `~/.claude/settings.json` | Merged by `setup.sh`, not linked. The managed subset (status line, shell, retention, auto memory off, git instructions off, denied tools, skills turned off). Each setting's reason is a comment beside it. |
 
 ## settings.jsonc is merged, not linked
