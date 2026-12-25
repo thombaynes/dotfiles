@@ -41,8 +41,7 @@ q | Leave copy mode
 / / ? | Search forward / backward
 
 ## Misc
-Prefix R | Reload tmux config
-Prefix r | Restart Rails (`touch tmp/restart.txt`)
+Prefix r | Reload tmux config
 Prefix e | Toggle agent sidebar in this window
 Prefix E | Toggle agent sidebar everywhere
 Prefix I | TPM: install plugins

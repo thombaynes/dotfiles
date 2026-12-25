@@ -40,10 +40,10 @@ Prefix is `Ctrl-Space`. Pressing `Prefix Space` sends a literal `Ctrl-Space` to 
 
 ## Misc
 
-| Key        | Action                              | Key        | Action                                  |
-| ---------- | ----------------------------------- | ---------- | --------------------------------------- |
-| `Prefix R` | Reload tmux config                  | `Prefix r` | Restart Rails (`touch tmp/restart.txt`) |
-| `Prefix e` | Toggle agent sidebar in this window | `Prefix E` | Toggle agent sidebar everywhere         |
-| `Prefix I` | TPM: install plugins                | `Prefix U` | TPM: update plugins                     |
-| `Prefix :` | Command prompt                      | `Prefix ?` | List all key bindings                   |
+| Key        | Action                          | Key        | Action                              |
+| ---------- | ------------------------------- | ---------- | ----------------------------------- |
+| `Prefix r` | Reload tmux config              | `Prefix e` | Toggle agent sidebar in this window |
+| `Prefix E` | Toggle agent sidebar everywhere | `Prefix I` | TPM: install plugins                |
+| `Prefix U` | TPM: update plugins             | `Prefix :` | Command prompt                      |
+| `Prefix ?` | List all key bindings           |            |                                     |
 

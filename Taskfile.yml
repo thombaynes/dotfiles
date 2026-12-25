@@ -86,6 +86,8 @@ tasks:
     cmds: [{ task: run, vars: { MODULE: git } }]
   tmux:
     cmds: [{ task: run, vars: { MODULE: tmux } }]
+  rex:
+    cmds: [{ task: run, vars: { MODULE: rex } }]
   nvim:
     cmds: [{ task: run, vars: { MODULE: nvim } }]
   opencode:
