@@ -13,6 +13,7 @@ vars:
     - runtimes      # Ruby, Node (rbenv, nodenv) and the asdf runtimes, with managers from packages. Before nvim (builds with Node) and ergo (Go)
     - git           # Config and the SSH signing key setup
     - tmux          # Clones tpm
+    - rex           # Rex config. Skips itself when Rex (rex-app cask, from packages) is not installed
     - nvim          # nvim and plugins and custom scripts
     - opencode      # OpenCode TUI settings, symlinked into ~/.config/opencode
     - skills        # Clones the shared agent skills into ~/skillz

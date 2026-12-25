@@ -12,4 +12,4 @@ LOCAL_CLUSTER=true                     # Indicates if the local cluster is activ
 PACKAGE_MANAGER=brew                   # Package manager of choice
 SSH_KEY="$HOME/.ssh/id_ed25519"        # Location of public SSH key
 GIT_IDENTITY=auros                     # Git name and email: modules/git/.<value>-gitconfig
-SKIP_MODULES="alacritty ergo"          # List of space-separated modules to skip
+SKIP_MODULES="alacritty ergo rex"         # List of space-separated modules to skip

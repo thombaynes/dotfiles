@@ -14,6 +14,6 @@ Older Macs use MacPorts (`Portlist`) and newer Macs use Homebrew (`Brewfile`). T
 
 `setup.sh` passes profile values to brew as `HOMEBREW_*`, because brew drops other variables. The Brewfile reads them:
 
-- `HOMEBREW_PROFILE` (from `PROFILE`): `auros` adds the work-only packages. Unset skips them.
+- `HOMEBREW_PROFILE` (from `PROFILE`): `auros` adds the work-only packages and `personal` adds Rex (`rex-app`). Unset skips them.
 - `HOMEBREW_TERMINAL` (from `TERMINAL`): `alacritty` or `ghostty` installs only that terminal.
 - `HOMEBREW_LOCAL_CLUSTER` (from `LOCAL_CLUSTER`): `false` skips the Kubernetes tools. Unset installs everything, as in a hand-run `brew bundle`.

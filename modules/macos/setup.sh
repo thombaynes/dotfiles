@@ -252,6 +252,14 @@ defaults write com.apple.dock show-process-indicators -bool true
 # Show only open applications in the Dock
 #defaults write com.apple.dock static-only -bool true
 
+# Remove every pinned app (left side) and every folder and stack, like Downloads (right side). Finder and the
+# Bin can't be removed, and open apps still show while they run. This clears the Dock on every run
+defaults write com.apple.dock persistent-apps -array
+defaults write com.apple.dock persistent-others -array
+
+# Don't show recently used apps in the Dock, so the empty Dock stays empty
+defaults write com.apple.dock show-recents -bool false
+
 # Animate opening applications from the Dock
 defaults write com.apple.dock launchanim -bool true
 
@@ -281,6 +289,9 @@ defaults write com.apple.dock showhidden -bool true
 
 # Reset Launchpad, but keep the desktop wallpaper intact
 # find "${HOME}/Library/Application Support/Dock" -name "*-*.db" -maxdepth 1 -delete
+
+# Restart the Dock so the settings above take effect now (it reopens by itself)
+killall Dock
 
 ###############################################################################
 # Terminal                                                                    #

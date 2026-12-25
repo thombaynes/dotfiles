@@ -71,6 +71,7 @@ cask "ghostty" if ENV["HOMEBREW_TERMINAL"] == "ghostty" # Terminal of choice. Co
 cask "hammerspoon"                  # ./hammerspoon has config details (left control is hyper key)
 cask "neovide-app"                  # GUI for Neovim, to try out
 cask "podman-desktop"                # GUI for managing containers and images with Podman
+cask "rex-app" if ENV["HOMEBREW_PROFILE"] == "personal" # Terminal multiplexer with persistent sessions, macOS 15+. Config lives in ./rex
 # cask "slack"                        # Messaging app (managed by Auros)
 cask "sourcetree"                   # Git GUI app
 cask "spotify"                      # For listening to music

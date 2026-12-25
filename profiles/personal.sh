@@ -12,4 +12,4 @@ LOCAL_CLUSTER=false                    # No local Kubernetes cluster (true also 
 PACKAGE_MANAGER=brew                   # Package manager of choice
 SSH_KEY="$HOME/.ssh/id_ed25519"        # Location of public SSH key
 GIT_IDENTITY=personal                  # Git name and email: modules/git/.<value>-gitconfig
-SKIP_MODULES="iterm2 alacritty"        # List of space-separated modules to skip
+SKIP_MODULES="alacritty"              # List of space-separated modules to skip
