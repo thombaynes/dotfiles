@@ -14,7 +14,7 @@ When making change use a headless version of nvim to test functionality. if maki
 
 ## Principle - Keep it VERY FAST
 
-Speed is a priority. Key repeat is set very fast (15ms), and holding a key must never leave nvim behind: if keystrokes queue up and keep landing after release, that is a bug. Treat anything that runs per keystroke or per cursor move as suspect: autocommands on `CursorMoved`, `TextChanged` or `InsertCharPre`, per-edit plugin work, and anything that spawns a process or waits on one.
+Honours the principle of speed (see the root `AGENTS.md`). Key repeat is set very fast (15ms), and holding a key must never leave nvim behind: if keystrokes queue up and keep landing after release, that is a bug. Treat anything that runs per keystroke or per cursor move as suspect: autocommands on `CursorMoved`, `TextChanged` or `InsertCharPre`, per-edit plugin work, and anything that spawns a process or waits on one.
 
 - **Measuring:** drive a real nvim in a pty with `x` sent every 15ms and compare when the last key is processed (use `vim.on_key` to timestamp) with when the last one was sent. Bare `nvim -u NONE` has 0ms of lag, and so should this config. Bisect by removing plugin files from a copy of the config, or by setting options with `-c`.
 - **Past culprit, the 20ms/15ms problem:** with `clipboard=unnamedplus`, nvim spawns `pbcopy` for every register write, and each spawn takes about 20ms. Holding `x` repeats every 15ms, so keys queued faster than they ran and kept landing for over a second after release. `lua/config/clipboard.lua` fixed that.
@@ -38,7 +38,7 @@ nvim/
     │   ├── images.lua     Opens image files (png, jpg, gif, webp, pdf...) in Preview instead of loading them as text.
     │   └── lazy.lua       Bootstraps lazy.nvim and imports every spec in lua/plugins/.
     └── plugins/         One lazy.nvim spec per file; a plugin's own keys live beside it.
-        ├── beacon.lua     Flashes the cursor line after a jump.
+        ├── beacon.lua     Flashes the cursor line after a jump. Honours the principle of viewer clarity.
         ├── blink.lua      blink.cmp completion. Off by default. Enable with <leader>c.
         ├── claudecode.lua claudecode.nvim: lets Claude Code in another tmux pane connect with `/ide`, to see the current file and selection and show its edits as diffs. Never opens Claude inside nvim.
         ├── conform.lua    Formatting for JS/TS/JSON/CSS (prettier), XML (xmllint), JSON (jq) and Ruby (LSP).
@@ -95,7 +95,7 @@ Parsers are installed by `lua/plugins/treesitter.lua`. A FileType autocmd there 
 - `Comment`: lighter grey `#aab4c8`, italic, for contrast on the cursor line and selections.
 - `DiagnosticFloat` and `DiagnosticFloatBorder`: the lighter background and blue border of the `<leader>d` float, applied by `lsp.lua`. Without them that float has no border colour and blends into the buffer.
 - `TabLineFill`, `TabLine` and `TabLineSel`: a darker bar, grey inactive tabs and a blue active tab.
-- The statusline bar under each split is set in `lua/plugins/lualine.lua`, not as highlight groups: it copies the cyberdream lualine theme, with a lighter bar (`#3c4048`) and a solid coloured mode block for the active window and a dim bar (`#1e2124`) for inactive ones. Contrast is noted in the file. A replacement theme needs a lualine theme of its own, or that file needs pointing at a different one.
+- The statusline bar under each split is set in `lua/plugins/lualine.lua`, not as highlight groups: it copies the cyberdream lualine theme, with a lighter bar (`#3c4048`) and a solid coloured mode block for the active window and a dim bar (`#1e2124`) for inactive ones. This honours the principle of viewer clarity (see the root `AGENTS.md`): the selected window stands out. Contrast is noted in the file. A replacement theme needs a lualine theme of its own, or that file needs pointing at a different one.
 
 neo-tree's tints are derived from `Normal` on every `ColorScheme` event, so they follow any theme.
 

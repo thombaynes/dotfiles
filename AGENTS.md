@@ -4,6 +4,13 @@ Personal dotfiles for macOS. Everything the `Taskfile.yml` runs lives in `module
 
 Make changes only if requested. Agents DO NOT commit - only humans do. When creating, editing, reviewing or linting `AGENTS.md` or `CONTEXT.md`, use the `context-update` skill.
 
+## Principles
+
+- **Principle of speed.** Nothing may make the user wait or drop keystrokes. See "Keep it VERY FAST" in `modules/nvim/CONTEXT.md`.
+- **Principle of viewer clarity.** Someone watching should be able to follow what is happening, even at full speed. When an action changes what is on screen (switching, zooming, opening), show what it changed to, and let that cue linger after the action is done.
+
+Speed wins when they conflict: cues appear alongside the action and never delay it or capture input.
+
 ## Folder Structure
 
 The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them and the other root-folder rows alphabetical by path. Install order is in `MODULES` in the `Taskfile.yml`.
@@ -15,7 +22,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | `modules/claude/` | ✅ | Claude Code setup: personal `CLAUDE.md`, status line, merged `settings.json`, and links to global skills from `~/skillz`. See `modules/claude/CONTEXT.md`. |
 | `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |
 | `modules/ergo/` | ✅ | Builds the Go `ergo` CLI from `$HOME_REPO/bedrock/cli` and links it as `~/.local/bin/ergo`. The login forms are evaled by the zsh `ergo` function. |
-| `modules/ghostty/` | ❌ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. |
+| `modules/ghostty/` | ✅ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. See `modules/ghostty/CONTEXT.md`. |
 | `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile and links `ssh-config` to `~/.ssh/config`. |
 | `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |
 | `modules/key-mappings/` | ✅ | Key remapping with `hidutil`. `keyboards.json` holds a global mapping and a profile per keyboard (left Ctrl as F18 for Hammerspoon and Caps Lock as Right Ctrl, K68: Escape as backtick, K2: Alt/Win swap). `keyboard-remap.swift` is a daemon, run by a LaunchAgent, that applies them and re-applies when a keyboard connects. See `modules/key-mappings/CONTEXT.md`. |
