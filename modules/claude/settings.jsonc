@@ -13,8 +13,10 @@
   // Lasting preferences live in modules/claude/CLAUDE.md instead, where they are reviewed and versioned
   "autoMemoryEnabled": false,
   "env": {
-    // Claude's Bash tool and the ! prompt shell use zsh, the login shell (see modules/zsh/), so they get the same PATH and setup
-    "CLAUDE_CODE_SHELL": "/bin/zsh",
+    // Claude's Bash tool and the ! prompt shell use bash, since Claude writes bash and zsh differs (no word splitting of
+    // unquoted variables, unmatched globs are errors). PATH is inherited from the zsh that starts Claude. This repo's
+    // .claude/settings.json sets it back to zsh
+    "CLAUDE_CODE_SHELL": "/bin/bash",
     // Drops the commit/PR guidance and git status snapshot from the system prompt. Agents don't commit here
     "CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS": "1"
   },
