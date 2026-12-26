@@ -10,6 +10,7 @@ The things the modules can't do: logins, macOS permissions and first runs. `task
 
 - **GitHub CLI.** `gh auth login`. To check: `gh auth status`.
 - **Claude Code.** Run `claude` once and log in.
+- **Tailscale** (personal profile, needed by Rex). Open Tailscale, allow its VPN configuration and system extension when macOS asks, and log in. To check: `/Applications/Tailscale.app/Contents/MacOS/Tailscale status` shows this Mac as connected.
 
 ## Apps that need permissions
 
@@ -17,7 +18,7 @@ The things the modules can't do: logins, macOS permissions and first runs. `task
 
 ## First runs
 
-- **tmux plugins.** `modules/tmux/setup.sh` only clones tpm. Start tmux and press `prefix + I` to install the plugins (resurrect, continuum and the agent sidebar), then reload the config with `prefix + R` (capital R; lowercase `r` restarts Rails). Until you do, sessions are not saved or restored. To check: `ls ~/.tmux/plugins/` lists them, and `~/.local/share/tmux/resurrect/` gets a save within 15 minutes (or straight away with `prefix + Ctrl-s`).
+- **tmux plugins.** `modules/tmux/setup.sh` only clones tpm. Start tmux and press `prefix + I` to install the plugins (resurrect, continuum and the agent sidebar), then reload the config with `prefix + r`. Until you do, sessions are not saved or restored. To check: `ls ~/.tmux/plugins/` lists them, and `~/.local/share/tmux/resurrect/` gets a save within 15 minutes (or straight away with `prefix + Ctrl-s`).
 - **Neovim.** Open `nvim` and wait: lazy.nvim installs the plugins, Mason installs the language servers (`ts_ls`, `ruby_lsp`, `eslint`, `lua_ls`, `helm_ls`), and treesitter compiles its parsers. markdown-preview builds with npm, using the Node from `modules/runtimes`. If Node was missing, run `:Lazy build markdown-preview.nvim` once it is installed. Restart nvim when it's done, then run `:checkhealth` to check.
 - **Mermaid rendering in nvim** (`<leader>rp`). mermaid-cli doesn't ship the headless Chrome it renders with. Install it after installing mermaid-cli, and again after each upgrade:
   ```

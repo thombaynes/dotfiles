@@ -12,6 +12,16 @@ profile_guard
 
 [ -d "/Applications/Rex.app" ] || { info "Rex is not installed, skipping."; exit 0; }
 
+# Rex needs Tailscale, the tailscale-app cask in the Brewfile
+if [ ! -d "/Applications/Tailscale.app" ]; then
+    if dry_run; then
+        would "install Tailscale, which Rex needs (task packages)"
+    else
+        error "Tailscale is not installed, and Rex needs it. Run task packages first."
+        exit 1
+    fi
+fi
+
 SOURCE="$(pwd -P)"
 DESTINATION="$HOME/.config/rex"
 

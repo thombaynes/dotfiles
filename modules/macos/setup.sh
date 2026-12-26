@@ -253,11 +253,31 @@ defaults write com.apple.dock show-process-indicators -bool true
 #defaults write com.apple.dock static-only -bool true
 
 # Remove every pinned app (left side) and every folder and stack, like Downloads (right side). Finder and the
-# Bin can't be removed, and open apps still show while they run. This clears the Dock on every run
+# Bin can't be removed, and open apps still show while they run. This resets the Dock on every run, keeping only Applications (below)
 defaults write com.apple.dock persistent-apps -array
 defaults write com.apple.dock persistent-others -array
 
-# Don't show recently used apps in the Dock, so the empty Dock stays empty
+# Then add the Applications folder back to the right side, sorted by name (arrangement 1), shown as a stack
+# (displayas 0) that opens in the automatic view (showas 0)
+defaults write com.apple.dock persistent-others -array-add \
+    '<dict>
+        <key>tile-data</key>
+        <dict>
+            <key>file-data</key>
+            <dict>
+                <key>_CFURLString</key><string>file:///Applications/</string>
+                <key>_CFURLStringType</key><integer>15</integer>
+            </dict>
+            <key>file-label</key><string>Applications</string>
+            <key>file-type</key><integer>2</integer>
+            <key>arrangement</key><integer>1</integer>
+            <key>displayas</key><integer>0</integer>
+            <key>showas</key><integer>0</integer>
+        </dict>
+        <key>tile-type</key><string>directory-tile</string>
+    </dict>'
+
+# Don't show recently used apps in the Dock, so it stays as set here
 defaults write com.apple.dock show-recents -bool false
 
 # Animate opening applications from the Dock
