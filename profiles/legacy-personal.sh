@@ -12,4 +12,4 @@ LOCAL_CLUSTER=false                    # No cluster on old laptop. Not enough me
 PACKAGE_MANAGER=macports               # Package manager of choice
 SSH_KEY="$HOME/.ssh/id_ed25519"        # Location of public SSH key
 GIT_IDENTITY=personal                  # Git name and email: modules/git/.<value>-gitconfig
-SKIP_MODULES="ghostty rex"       # List of space-separated modules to skip
+SKIP_MODULES="ghostty rex oh-my-pi" # List of space-separated modules to skip

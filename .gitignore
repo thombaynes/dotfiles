@@ -3,3 +3,5 @@
 .ruby-lsp
 # Stops Spotlight indexing this repo. Created by modules/macos/setup.sh
 /.metadata_never_index
+# Skill links to ~/skillz. Created by modules/skills/setup.sh
+/.opencode/skills/

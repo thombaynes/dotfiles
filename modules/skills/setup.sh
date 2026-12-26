@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Clone the shared agent skills into ~/skillz. Both OpenCode and Claude Code use them.
+# Clone the shared agent skills into ~/skillz, and link the ones this repo uses into .opencode/skills. Both OpenCode and
+# Claude Code use them (.claude/skills links to .opencode/skills).
 
 DIR=$(dirname "$0")
 cd "$DIR"
@@ -30,5 +31,13 @@ else
         exit 1
     fi
 fi
+
+# Skills for working in this repo. The links are git-ignored, since they hold this machine's home folder
+REPO_SKILLS=(context-update)
+SKILLS_DIR="$(cd ../.. && pwd -P)/.opencode/skills"
+make_dir "$SKILLS_DIR"
+for skill in "${REPO_SKILLS[@]}"; do
+    symlink "$DESTINATION/skills/$skill" "$SKILLS_DIR/$skill"
+done
 
 success "Finished setting up shared agent skills."

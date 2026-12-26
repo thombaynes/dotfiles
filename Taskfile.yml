@@ -16,6 +16,7 @@ vars:
     - rex           # Rex config. Skips itself when Rex (rex-app cask, from packages) is not installed
     - nvim          # nvim and plugins and custom scripts
     - opencode      # OpenCode TUI settings, symlinked into ~/.config/opencode
+    - oh-my-pi      # Oh My Pi config in ~/.omp/agent. Personal profile only; skips itself when omp (from packages) is not installed
     - skills        # Clones the shared agent skills into ~/skillz
     - bin           # global scripts
     - ergo          # Bedrock Go CLI, built from $HOME_REPO/bedrock/cli (needs the asdf Go from runtimes)
@@ -92,6 +93,8 @@ tasks:
     cmds: [{ task: run, vars: { MODULE: nvim } }]
   opencode:
     cmds: [{ task: run, vars: { MODULE: opencode } }]
+  oh-my-pi:
+    cmds: [{ task: run, vars: { MODULE: oh-my-pi } }]
   skills:
     cmds: [{ task: run, vars: { MODULE: skills } }]
   bin:
