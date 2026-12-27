@@ -40,7 +40,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | `profiles/` | ✅ | One file of settings per kind of machine (`auros.sh`, `legacy-personal.sh`, `personal.sh`). `load_profile` links the active one. |
 | `scripts/` | ❌ | `functions.sh`, the shared helpers sourced by every `setup.sh`, including the dry run ones. `status.sh` runs each `setup.sh` in a dry run for `task status`. |
 | `shortcuts/` | ✅ | One-stop keyboard shortcut cheat sheets (`neovim.md`, `rex.md`, `tmux.md`, `zsh.md`, `claude.md`) in a two-column markdown table that prints nicely. Also `workflows.md`, a hand-written file of how-tos that combine them. No `setup.sh`: `task shortcuts` regenerates the sheets (it runs `shortcuts/generate.sh`), and it is not part of `task all` or `bootstrap.sh`. |
-| `TODO/` | ❌ | `TODO.txt`, loose ideas, and saved session transcripts. |
+| `TODO/` | ❌ | A variety of different TODOs in different mark down files |
 
 ## Root files
 

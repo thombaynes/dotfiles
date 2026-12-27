@@ -1,0 +1,1 @@
+Try out a way of browsing and doing GitHub reviews (PRs with my review requested). Two candidates: octo.nvim (pwntester/octo.nvim, in nvim, e.g. :Octo pr search review-requested:@me) and gh-dash (dlvhdr/gh-dash, a gh extension TUI with a "needs my review" section). octo.nvim is likely best for the code review itself, but it might be good to try both.

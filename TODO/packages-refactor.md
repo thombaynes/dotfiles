@@ -1,0 +1,11 @@
+
+Split modules/packages/Brewfile (and Portlist) into the modules that use the packages, so dependencies are clear. Discussed 2026-12-25, not decided. The main win: SKIP_MODULES in the profiles already decides which modules a laptop gets, and the Brewfile repeats that with `if ENV[...]` for Rex, Tailscale, omp, Ghostty and Alacritty.
+- RULE - A package used by exactly one module moves to that module. Used by several, or by none, it stays in the shared list in modules/packages.
+- DESIGN - A module can have its own Brewfile and Portlist. modules/packages stays the only installer, in one pass: it combines its shared list with those of every module in_profile allows (brew bundle can read the result with --file=-). Don't run brew from each setup.sh: many slow runs, and the upgrade and dry run logic gets spread around. The dry run and the "installed but not in Portlist" check must use the combined list too.
+- MOVES - nvim: neovim, neovide-app, tree-sitter-cli, mermaid-cli (plus its npm install for MacPorts in modules/packages/setup.sh), redocly-cli, fd. zsh: zsh, zsh-autosuggestions, zsh-history-substring-search, zsh-syntax-highlighting, starship. runtimes: rbenv, ruby-build, nodenv, node-build, asdf. rex: rex-app, tailscale-app. tmux: tmux, ncurses. oh-my-pi: the can1357/tap tap and omp. One each: opencode, claude, duti, hammerspoon, ghostty, alacritty, vscode.
+- STAYS SHARED - git, fzf, ripgrep, jq, uv, awscli, go-task, and everything without a module (ffmpeg, spotify, the Kubernetes tools, which keep LOCAL_CLUSTER, and libsodium, which keeps its auros condition).
+- CONDITIONS - HOMEBREW_TERMINAL and the personal checks go away. First check SKIP_MODULES covers the same cases in every profile.
+- DOWNSIDES - No single list of everything installed (add a `task packages-list` that prints the combined one). Up to two small files in about 13 modules. `task nvim` alone still won't install neovim. Shared dependencies (nvim needs ripgrep) stay as comments.
+- CHECK - Compare the combined list before and after for all three profiles: nothing added or dropped.
+- DOCS - modules/packages/CONTEXT.md, AGENTS.md, profiles/CONTEXT.md, and comments that point at the Brewfile or Portlist.
+- SMALLER VERSION - Only move the conditional ones (Rex, Tailscale, omp, Ghostty, Alacritty). Fewer files, but the split is less predictable.
