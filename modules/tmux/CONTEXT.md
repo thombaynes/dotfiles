@@ -4,7 +4,7 @@
 Plugins are declared at the bottom of `.tmux.conf` and installed by tpm (`prefix + I`), not by `setup.sh`, so `task status` doesn't track them.
 
 ## Switch cues
-Honours the principle of viewer clarity (see the root `AGENTS.md`). `.tmux-switch-label.sh`, run in the background by hooks, shows a brief label for the pane, window or session switched to and a longer-lasting trail in the status bar. Timings are at the top of the script.
+Honours the principle of viewer clarity (see the root `AGENTS.md`). `.tmux-switch-label.sh`, run in the background by hooks, shows a brief label for the window or session switched to (or the pane, while zoomed) and, for panes, a longer-lasting arrow between the pane names in the status bar. Timings are at the top of the script.
 
 ## Session restore
 tmux-resurrect saves sessions, windows, panes, their directories and running programs (`prefix + Ctrl-s` save, `prefix + Ctrl-r` restore). Snapshots live in `~/.local/share/tmux/resurrect/`.
