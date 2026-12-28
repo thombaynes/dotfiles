@@ -56,6 +56,19 @@ make_dir() {
     dry_run || mkdir -p "$@"
 }
 
+# Prints a secret from 1Password, for a setup.sh that needs one: TOKEN="$(read_secret "op://Vault/Item/field")" || exit 1
+# 1Password may ask for approval, so never call it in a dry run. Don't print the value or write it into this repo.
+read_secret() {
+    if ! command -v op > /dev/null 2>&1; then
+        error "op (the 1Password CLI) is not installed, so $1 can't be read." >&2
+        return 1
+    fi
+    if ! op read "$1"; then
+        error "Couldn't read $1 from 1Password (reason above). For 'No accounts configured', see 1Password in MANUAL_STEPS.md." >&2
+        return 1
+    fi
+}
+
 symlink() {
     # Already linked to the source: nothing to do
     if [ -h "$2" ] && [ "$(readlink "$2")" = "$1" ]; then
@@ -85,6 +98,25 @@ symlink() {
         substep_success "Symlinked $2 to $1. $OVERWRITTEN"
     else
         substep_error "Symlinking $2 to $1 failed."
+    fi
+}
+
+# Writes generated content to a file, when it differs: write_file "$HOME/.example" "$CONTENT"
+write_file() {
+    if [ ! -h "$1" ] && [ "$(cat "$1" 2>/dev/null)" = "$2" ]; then
+        return
+    fi
+    if dry_run; then
+        would "write $1"
+        return
+    fi
+    # Replace a link rather than write through it into the repo
+    [ -h "$1" ] && rm "$1"
+    if printf '%s\n' "$2" > "$1"; then
+        substep_success "Wrote $1."
+    else
+        substep_error "Failed to write $1."
+        return 1
     fi
 }
 

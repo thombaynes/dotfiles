@@ -23,7 +23,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |
 | `modules/ergo/` | ✅ | Builds the Go `ergo` CLI from `$HOME_REPO/bedrock/cli` and links it as `~/.local/bin/ergo`. The login forms are evaled by the zsh `ergo` function. |
 | `modules/ghostty/` | ✅ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. See `modules/ghostty/CONTEXT.md`. |
-| `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile and links `ssh-config` to `~/.ssh/config`. |
+| `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile and links the ssh config for its `SSH_AGENT` to `~/.ssh/config`. |
 | `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |
 | `modules/key-mappings/` | ✅ | Key remapping with `hidutil`. `keyboards.json` holds a global mapping and a profile per keyboard (left Ctrl as F18 for Hammerspoon and Caps Lock as Right Ctrl, K68: Escape as backtick, K2: Alt/Win swap). `keyboard-remap.swift` is a daemon, run by a LaunchAgent, that applies them and re-applies when a keyboard connects. See `modules/key-mappings/CONTEXT.md`. |
 | `modules/macos/` | ❌ | `setup.sh` only: a long list of `defaults write` macOS preferences. |
@@ -54,7 +54,11 @@ Root files: `bootstrap.sh` (entry point on a new Mac: installs Homebrew (brew pr
 
 When asked about the state of part of this laptop's config (is something set up, out of date, or would a setup change anything), run `task status` or `task status-<module>` rather than inspecting the files by hand.
 
-A dry run depends on every change in a `setup.sh` going through the helpers in `scripts/functions.sh` (`symlink`, `make_dir`, `clear_broken_symlinks`), or being wrapped in `dry_run` with a `would "..."` report in its place. A plain command would run for real during `task status`.
+A dry run depends on every change in a `setup.sh` going through the helpers in `scripts/functions.sh` (`symlink`, `make_dir`, `write_file`, `clear_broken_symlinks`), or being wrapped in `dry_run` with a `would "..."` report in its place. A plain command would run for real during `task status`.
+
+## Secrets
+
+Never in this repo. They live in 1Password (`personal` profile only): a `setup.sh` that needs one calls `read_secret "op://Vault/Item/field"` from `scripts/functions.sh`, never in a dry run, as 1Password may ask for approval.
 
 ## Available tools - fzf, fzf-lua, ripgrep and nvim
 

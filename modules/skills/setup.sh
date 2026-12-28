@@ -10,7 +10,9 @@ cd "$DIR"
 
 profile_guard
 
-REPO="git@github.com:thombaynes/skillz.git"
+# HTTPS, as a new Mac may not have its SSH key yet. Pushes go over SSH
+REPO="https://github.com/thombaynes/skillz.git"
+PUSH_REPO="git@github.com:thombaynes/skillz.git"
 DESTINATION="$HOME/skillz"
 
 info "Setting up shared agent skills"
@@ -24,7 +26,7 @@ elif dry_run; then
     would "clone $REPO to $DESTINATION"
 else
     substep_info "Cloning skillz to $DESTINATION"
-    if git clone "$REPO" "$DESTINATION"; then
+    if git clone "$REPO" "$DESTINATION" && git -C "$DESTINATION" remote set-url --push origin "$PUSH_REPO"; then
         substep_success "Cloned skillz to $DESTINATION"
     else
         substep_error "Cloning skillz failed."

@@ -11,5 +11,6 @@ SCREEN_GAP_RIGHT=0                     # Points on the right of the built-in scr
 LOCAL_CLUSTER=true                     # Indicates if the local cluster is active
 PACKAGE_MANAGER=brew                   # Package manager of choice
 SSH_KEY="$HOME/.ssh/id_ed25519"        # Location of public SSH key
+SSH_AGENT=keychain                     # Where the SSH private key lives: 1password (its SSH agent) or keychain (the key file at SSH_KEY)
 GIT_IDENTITY=auros                     # Git name and email: modules/git/.<value>-gitconfig
 SKIP_MODULES="alacritty ergo rex oh-my-pi" # List of space-separated modules to skip

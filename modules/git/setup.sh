@@ -19,9 +19,14 @@ find . -name ".git*" | while read fn; do
     symlink "$SOURCE/$fn" "$DESTINATION/$fn"
 done
 
-# ssh config: loads the passphrase-protected key from the Keychain, so pushes and signing work after a restart
+# ssh config: one per SSH_AGENT value, for keys in 1Password or in a key file with its passphrase in the Keychain
+SSH_CONFIG="$SOURCE/ssh-config-$SSH_AGENT"
+if [ ! -f "$SSH_CONFIG" ]; then
+    error "No $SSH_CONFIG for SSH_AGENT '$SSH_AGENT' in profile '$PROFILE'. Expected 1password or keychain."
+    exit 1
+fi
 make_dir "$HOME/.ssh"
-symlink "$SOURCE/ssh-config" "$HOME/.ssh/config"
+symlink "$SSH_CONFIG" "$HOME/.ssh/config"
 
 IDENTITY="$SOURCE/.$GIT_IDENTITY-gitconfig"
 if [ ! -f "$IDENTITY" ]; then
@@ -29,46 +34,41 @@ if [ ! -f "$IDENTITY" ]; then
     exit 1
 fi
 
-# ~/.gitconfig-local is generated rather than linked, as it combines the profile's identity file with its signing key.
-# The whole file is rewritten from the template below, so don't add anything to it by hand: put it in the profile's identity file instead.
-# Remove the link older setups made, so writing it doesn't go through into the repo.
-LOCAL="$DESTINATION/.gitconfig-local"
 PUBKEY="$SSH_KEY.pub"
-LOCAL_CONFIG=$(cat <<EOF
-[include]
-	path = $IDENTITY
-[user]
-	signingkey = $PUBKEY
-EOF
-)
-if [ ! -h "$LOCAL" ] && [ "$(cat "$LOCAL" 2>/dev/null)" = "$LOCAL_CONFIG" ]; then
-    :
-elif dry_run; then
-    would "write $LOCAL (identity: $IDENTITY, signing key: $PUBKEY)"
-else
-    [ -h "$LOCAL" ] && rm "$LOCAL"
-    if echo "$LOCAL_CONFIG" > "$LOCAL"; then
-        substep_success "Wrote $LOCAL (identity: $IDENTITY, signing key: $PUBKEY)."
+if [ ! -f "$PUBKEY" ]; then
+    if [ "$SSH_AGENT" != 1password ]; then
+        substep_error "No $PUBKEY, so commits cannot be signed. Create a key with ssh-keygen -t ed25519 -f $SSH_KEY, then run ssh-add --apple-use-keychain $SSH_KEY."
+    elif dry_run; then
+        would "write $PUBKEY from 1Password"
     else
-        substep_error "Failed to write $LOCAL."
+        # A new Mac has no key files, so take the public key from the agent, if there is no doubt which one
+        AGENT_KEYS="$(SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" ssh-add -L 2>/dev/null | grep '^ssh-')"
+        if [ "$(grep -c . <<< "$AGENT_KEYS")" -eq 1 ]; then
+            write_file "$PUBKEY" "$AGENT_KEYS"
+        else
+            substep_error "No $PUBKEY, and 1Password's SSH agent doesn't offer exactly one key, so commits cannot be signed. Do the 1Password step in MANUAL_STEPS.md, then run task git."
+        fi
     fi
 fi
 
+# ~/.gitconfig-local is generated rather than linked, as it combines the profile's identity file with its signing key.
+# The whole file is rewritten from here, so don't add anything to it by hand: put it in the profile's identity file instead.
+LOCAL_CONFIG="[include]
+	path = $IDENTITY
+[user]
+	signingkey = $PUBKEY"
+# git signing ignores ~/.ssh/config, so 1Password needs setting here as well as in ssh-config-1password
+if [ "$SSH_AGENT" = 1password ]; then
+    LOCAL_CONFIG+="
+[gpg \"ssh\"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+fi
+write_file "$HOME/.gitconfig-local" "$LOCAL_CONFIG"
+
 # Local verification of SSH signatures (git log --show-signature): trust our own key for our own email.
 # The email is read from the identity file, as ~/.gitconfig-local may not include it yet in a dry run.
-ALLOWED_SIGNERS="$HOME/.ssh/allowed_signers"
 if [ -f "$PUBKEY" ]; then
-    SIGNER="$(git config --file "$IDENTITY" user.email) $(cat "$PUBKEY")"
-    if [ "$(cat "$ALLOWED_SIGNERS" 2>/dev/null)" = "$SIGNER" ]; then
-        :
-    elif dry_run; then
-        would "write $ALLOWED_SIGNERS"
-    else
-        echo "$SIGNER" > "$ALLOWED_SIGNERS"
-        substep_success "Wrote $ALLOWED_SIGNERS. Load the key into the agent once with: ssh-add --apple-use-keychain $SSH_KEY"
-    fi
-else
-    substep_error "No $PUBKEY, so commits cannot be signed. Create one with ssh-keygen -t ed25519 -f $SSH_KEY."
+    write_file "$HOME/.ssh/allowed_signers" "$(git config --file "$IDENTITY" user.email) $(cat "$PUBKEY")"
 fi
 
 success "Finished configuring git."

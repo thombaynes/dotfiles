@@ -1,6 +1,6 @@
 # Manual steps
 
-The things the modules can't do: logins, macOS permissions and first runs. `task status` doesn't see any of them, so it can say everything is in sync while one of these is still to do. They come after `bootstrap.sh` has run `task all`. The steps before it, SSH keys and the App Store sign-in, are in the [README](README.md).
+The things the modules can't do: logins, macOS permissions and first runs. `task status` doesn't see any of them, so it can say everything is in sync while one of these is still to do. They come after `bootstrap.sh` has run `task all`. The steps before it, such as the App Store sign-in, are in the [README](README.md).
 
 ## Run once, then restart
 
@@ -8,6 +8,15 @@ The things the modules can't do: logins, macOS permissions and first runs. `task
 
 ## Straight after `task all`
 
+- **1Password** (personal profile). Holds the SSH key and script secrets, so do this one first.
+  1. Open 1Password and sign in.
+  2. In Settings → Developer, turn on "Use the SSH Agent" and "Integrate with 1Password CLI". In Settings → General, keep 1Password in the menu bar and start it at login: the agent only runs while 1Password does.
+  3. If the SSH key isn't in the Private vault yet, import it: New Item → SSH Key → Add Private Key → Import a Key File.
+  4. Run `task git`, which gets the public key from 1Password on a new Mac.
+
+  To check: `ssh -T git@github.com` greets you by username, and `op vault list` shows your vaults. Choose Allow if macOS asks about accessing data from other apps.
+
+  If `op` says "No accounts configured": in System Settings → Privacy & Security → Files & Folders, turn on "Data shared by 1Password" for the terminal (Rex may be listed as Rex Server), then reopen it.
 - **GitHub CLI.** `gh auth login`. To check: `gh auth status`.
 - **Claude Code.** Run `claude` once and log in.
 - **AWS for Bedrock** (`ergo`, and `omp` through its proxy). Add the `ergo` profile to `~/.aws/config` (block in `$HOME_REPO/bedrock/README.md`), then `aws login`. To check: `aws sts get-caller-identity --profile ergo`.

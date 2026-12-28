@@ -64,6 +64,8 @@ unless ENV["HOMEBREW_LOCAL_CLUSTER"] == "false"
   brew "k3d"                # Runs k3s clusters in containers (on Podman)
 end
 
+cask "1password" if ENV["HOMEBREW_PROFILE"] == "personal" # Password manager. Its CLI (below) signs in through this app
+cask "1password-cli" if ENV["HOMEBREW_PROFILE"] == "personal" # `op`, reads secrets from 1Password. Needs a switch turned on in the app, see MANUAL_STEPS.md
 cask "claude-code"                  # Anthropic's agentic coding tool for the terminal. Config lives in ./claude
 cask "firefox"                    # Gotta have the fox
 # The profile's TERMINAL (see profiles/) picks one of alacritty and ghostty. brew drops variables without the HOMEBREW_ prefix,

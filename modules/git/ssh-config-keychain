@@ -1,4 +1,5 @@
-# Symlinked to ~/.ssh/config by modules/git/setup.sh. Add hosts here, not in ~/.ssh/config.
+# Symlinked to ~/.ssh/config by modules/git/setup.sh when the profile has SSH_AGENT=keychain. Add hosts here, not in
+# ~/.ssh/config, and in ssh-config-1password too if the other laptops need them.
 
 # Load keys from the macOS Keychain on first use, so a passphrase-protected key needs no
 # ssh-add after a restart. The passphrase gets into the Keychain once, with:
