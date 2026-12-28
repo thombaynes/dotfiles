@@ -21,4 +21,5 @@ The profiles live in this folder as `<name>.sh`, which are plain shell assignmen
 - `modules/git/setup.sh` uses `GIT_IDENTITY` to pick the name and email file. Both personal profiles share one.
 - `modules/git/setup.sh` uses `SSH_AGENT` to pick the ssh config and what signs commits: `1password` or `keychain`.
 - `modules/runtimes/` has a folder of version files per profile, named after it (`modules/runtimes/<name>/`).
+- `apps.json` maps the app names a profile can use to bundle IDs, for `modules/hammerspoon` and `modules/duti`. A new app needs an entry.
 - A new value goes in every profile. A new profile also needs its own `modules/runtimes/<name>/` folder.

@@ -4,7 +4,7 @@ The things the modules can't do: logins, macOS permissions and first runs. `task
 
 ## Run once, then restart
 
-- **macOS settings.** `task all` runs `task macos`, which writes the `modules/macos` settings. Some only take effect after you log out or restart, so restart after the first `task all`. `macos` has no dry run, so every later `task all` or `task macos` writes them all again: restart after those too. The restart also starts new terminals in the zsh the zsh module made the login shell.
+- **macOS settings.** `task all` runs `task macos`, which writes the `modules/macos` settings that differ. Some only take effect after you log out or restart, so restart after the first `task all`, and after any later run that changes one (`task status-macos` lists them beforehand). The restart also starts new terminals in the zsh the zsh module made the login shell.
 
 ## Straight after `task all`
 

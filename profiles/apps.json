@@ -1,0 +1,8 @@
+{
+  "alacritty": "org.alacritty",
+  "chrome": "com.google.Chrome",
+  "firefox": "org.mozilla.firefox",
+  "ghostty": "com.mitchellh.ghostty",
+  "safari": "com.apple.Safari",
+  "slack": "com.tinyspeck.slackmacgap"
+}

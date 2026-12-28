@@ -8,16 +8,12 @@
 local profile = require "profile"
 local log = hs.logger.new("apps", "info")
 
--- Profile values to bundle IDs. A new app in a profile needs an entry here
--- (and a browser also needs one in modules/duti/setup.sh)
-local bundleIDs = {
-  ghostty = "com.mitchellh.ghostty",
-  alacritty = "org.alacritty",
-  chrome = "com.google.Chrome",
-  safari = "com.apple.Safari",
-  firefox = "org.mozilla.firefox",
-  slack = "com.tinyspeck.slackmacgap",
-}
+-- Profile values to bundle IDs, linked from profiles/apps.json by setup.sh. A new app in a profile needs an entry there
+local bundleIDs = hs.json.read(hs.configdir .. "/apps.json")
+if not bundleIDs then
+  hs.alert.show("No apps.json found. Run task hammerspoon in the dotfiles repo")
+  bundleIDs = {}
+end
 
 local function bindApp(key, setting)
   local value = profile[setting]
@@ -29,7 +25,7 @@ local function bindApp(key, setting)
   elseif value == nil or value == "" then
     logProblem = function() log.w("Hyper + " .. key .. ": " .. setting .. " is not set in the profile") end
   elseif not bundleID then
-    logProblem = function() log.w("Hyper + " .. key .. ": no bundle ID in apps.lua for " .. setting .. "=" .. value) end
+    logProblem = function() log.w("Hyper + " .. key .. ": no bundle ID in profiles/apps.json for " .. setting .. "=" .. value) end
   end
 
   if logProblem then

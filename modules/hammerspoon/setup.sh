@@ -22,6 +22,9 @@ find * -path Spoons -prune -o \( -name "*.lua" -o -name "*.applescript" -o -name
     symlink "$SOURCE/$fn" "$DESTINATION/$fn"
 done
 
+# Bundle IDs of the apps a profile can name, shared with modules/duti
+symlink "$PROFILES_DIR/apps.json" "$DESTINATION/apps.json"
+
 substep_info "Linking Spoons..."
 make_dir "$DESTINATION/Spoons"
 for spoon in Spoons/*.spoon; do

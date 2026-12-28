@@ -1,0 +1,111 @@
+# macOS preferences, applied by setup.sh with `defaults write`. Layout: scope, then domain, then key: value.
+# The YAML type picks the flag: true/false -bool, 1 -int, 1.0 -float, "text" -string. So a float needs its decimal point.
+# A nested map sets those entries inside a dictionary preference and leaves its other entries alone.
+
+user:
+  NSGlobalDomain:
+    # Windows and dialogs
+    NSTableViewDefaultSizeMode: 2                 # Medium sidebar icons
+    NSWindowResizeTime: 0.001                     # Near-instant window resizing
+    NSNavPanelExpandedStateForSaveMode: true      # Expanded save panel
+    NSNavPanelExpandedStateForSaveMode2: true
+    PMPrintingExpandedStateForPrint: true         # Expanded print panel
+    PMPrintingExpandedStateForPrint2: true
+    NSDocumentSaveNewDocumentsToCloud: false      # Save to disk, not iCloud
+    NSDisableAutomaticTermination: true           # Don't quit inactive apps
+    # Typing
+    NSAutomaticQuoteSubstitutionEnabled: false    # Smart quotes and dashes break code
+    NSAutomaticDashSubstitutionEnabled: false
+    NSAutomaticSpellingCorrectionEnabled: false
+    AppleKeyboardUIMode: 3                        # Tab reaches every control, e.g. in dialogs
+    InitialKeyRepeat: 20                          # Blazingly fast key repeat
+    KeyRepeat: 1
+    # Trackpad (tap to click is also turned off in current_host and the trackpad domain below)
+    com.apple.mouse.tapBehavior: 0
+    com.apple.swipescrolldirection: true          # Natural scrolling
+    # Language and units
+    AppleLocale: "en_CA"
+    AppleMeasurementUnits: "Centimeters"
+    AppleMetricUnits: true
+    # Finder
+    AppleShowAllExtensions: true
+    com.apple.springing.enabled: true             # Folders spring open when dragging onto them, with no delay
+    com.apple.springing.delay: 0.0
+
+  com.apple.driver.AppleBluetoothMultitouch.trackpad:
+    Clicking: false
+
+  com.apple.print.PrintingPrefs:
+    Quit When Finished: true                      # Quit the printer app when its jobs are done
+
+  com.apple.CrashReporter:
+    DialogType: "none"
+
+  com.apple.finder:
+    DisableAllAnimations: false
+    ShowExternalHardDrivesOnDesktop: true
+    ShowHardDrivesOnDesktop: true
+    ShowMountedServersOnDesktop: true
+    ShowRemovableMediaOnDesktop: true
+    ShowStatusBar: true
+    ShowPathbar: true
+    _FXShowPosixPathInTitle: true                 # Full path as the window title
+    FXDefaultSearchScope: "SCcf"                  # Search the current folder
+    FXEnableExtensionChangeWarning: false
+    FXPreferredViewStyle: "clmv"                  # Column view. Others: icnv, Flwv
+    AppleShowAllFiles: true                       # Hidden files
+    OpenWindowForNewRemovableDisk: true
+    FXInfoPanesExpanded:                          # File Info panes
+      General: true
+      OpenWith: true
+      Privileges: true
+
+  com.apple.desktopservices:
+    DSDontWriteNetworkStores: true                # No .DS_Store files on network volumes
+
+  com.apple.frameworks.diskimages:
+    skip-verify: true                             # Don't verify disk images
+    skip-verify-locked: true
+    skip-verify-remote: true
+    auto-open-ro-root: true                       # Open a Finder window when a volume is mounted
+    auto-open-rw-root: true
+
+  com.apple.dock:
+    mouse-over-hilite-stack: true                 # Highlight on hover in a stack's grid view
+    tilesize: 64
+    mineffect: "genie"                            # genie, suck or scale
+    minimize-to-application: false
+    enable-spring-load-actions-on-all-items: true
+    show-process-indicators: true
+    show-recents: false
+    launchanim: true
+    expose-animation-duration: 0.2                # Faster Mission Control
+    expose-group-by-app: true
+    mru-spaces: false                             # Keep Spaces in order
+    autohide: true
+    autohide-delay: 0.0
+    autohide-time-modifier: 0.15
+    showhidden: true                              # Hidden apps get translucent icons
+
+  com.apple.TimeMachine:
+    DoNotOfferNewDisksForBackup: true
+
+  com.apple.ActivityMonitor:
+    OpenMainWindow: true
+    IconType: 5                                   # CPU usage in the Dock icon
+    ShowCategory: 0                               # All processes
+    SortColumn: "CPUUsage"
+    SortDirection: 0
+
+  com.apple.messageshelper.MessageController:
+    SOInputLineSettings:
+      automaticEmojiSubstitutionEnablediMessage: false
+      automaticQuoteSubstitutionEnabled: false
+      continuousSpellCheckingEnabled: false
+
+# This Mac only (`defaults -currentHost`)
+current_host:
+  NSGlobalDomain:
+    com.apple.mouse.tapBehavior: 0
+  com.apple.ImageCapture:
+    disableHotPlug: true                          # Don't open Photos when a device is plugged in

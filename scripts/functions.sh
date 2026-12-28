@@ -51,6 +51,23 @@ would() {
     coloredEcho "Would $1" yellow "===="
 }
 
+# Makes one change, or only reports it in a dry run: apply "install Ruby 3.4.1" rbenv install 3.4.1
+apply() {
+    local what="$1"
+    shift
+    if dry_run; then
+        would "$what"
+        return 0
+    fi
+    substep_info "Starting: $what"
+    if ! "$@"; then
+        substep_error "Failed: $what"
+        return 1
+    fi
+    substep_success "Done: $what"
+    return 0
+}
+
 # mkdir -p, except in a dry run, where the symlinks into the folder report the change
 make_dir() {
     dry_run || mkdir -p "$@"

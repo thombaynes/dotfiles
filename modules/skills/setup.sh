@@ -17,21 +17,16 @@ DESTINATION="$HOME/skillz"
 
 info "Setting up shared agent skills"
 
+clone_skillz() {
+    git clone "$REPO" "$DESTINATION" && git -C "$DESTINATION" remote set-url --push origin "$PUSH_REPO"
+}
 if [ -d "$DESTINATION/.git" ]; then
     :
 elif [ -e "$DESTINATION" ]; then
     error "$DESTINATION exists but is not a git checkout. Move it aside and rerun."
     exit 1
-elif dry_run; then
-    would "clone $REPO to $DESTINATION"
 else
-    substep_info "Cloning skillz to $DESTINATION"
-    if git clone "$REPO" "$DESTINATION" && git -C "$DESTINATION" remote set-url --push origin "$PUSH_REPO"; then
-        substep_success "Cloned skillz to $DESTINATION"
-    else
-        substep_error "Cloning skillz failed."
-        exit 1
-    fi
+    apply "clone $REPO to $DESTINATION" clone_skillz || exit 1
 fi
 
 # Skills for working in this repo. The links are git-ignored, since they hold this machine's home folder

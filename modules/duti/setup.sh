@@ -40,12 +40,7 @@ while read fn; do
 done < <(find * -not -name "$(basename ${0})" -type f)
 
 # Default browser: the profile's DEFAULT_BROWSER handles web links. Hammerspoon's Hyper + B opens the same app
-case "$DEFAULT_BROWSER" in
-    chrome) BROWSER_ID=com.google.Chrome ;;
-    safari) BROWSER_ID=com.apple.Safari ;;
-    firefox) BROWSER_ID=org.mozilla.firefox ;;
-    *) BROWSER_ID="" ;;
-esac
+BROWSER_ID="$(jq -r --arg app "$DEFAULT_BROWSER" '.[$app] // empty' "$PROFILES_DIR/apps.json")"
 if [ -z "$BROWSER_ID" ]; then
     substep_error "Unknown DEFAULT_BROWSER '$DEFAULT_BROWSER' in the $PROFILE profile, so the default browser was not set."
     PROBLEMS=$((PROBLEMS + 1))

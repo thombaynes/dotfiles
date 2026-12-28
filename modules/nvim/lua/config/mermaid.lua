@@ -6,6 +6,7 @@
 -- mermaid-cli does not ship the headless Chrome that renders the diagram. Install it after installing or upgrading:
 --   MacPorts: ~/.local/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/.bin/puppeteer browsers install chrome-headless-shell
 --   Homebrew: $(brew --prefix mermaid-cli)/libexec/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/.bin/puppeteer browsers install chrome-headless-shell
+local renderer = require("config.render")
 local group = vim.api.nvim_create_augroup("config_mermaid", { clear = true })
 
 -- Returns the lines of every ```mermaid block as { start = fence line, stop = closing fence line, lines = {...} }
@@ -24,23 +25,13 @@ local function find_mermaid_blocks(buf)
 end
 
 local function render_source(lines)
-  if vim.fn.executable("mmdc") == 0 then
-    vim.notify("mmdc is not installed (see modules/packages)", vim.log.levels.ERROR)
-    return
-  end
+  if not renderer.has("mmdc") then return end
   local dir = vim.fn.tempname()
   vim.fn.mkdir(dir, "p")
   local src, out = dir .. "/diagram.mmd", dir .. "/diagram.png"
   vim.fn.writefile(lines, src)
   vim.notify("Rendering mermaid diagram...")
-  vim.system({ "mmdc", "-i", src, "-o", out, "-b", "white", "-s", "2" }, { text = true }, vim.schedule_wrap(function(result)
-    if result.code ~= 0 then
-      local err = result.stderr ~= "" and result.stderr or result.stdout
-      vim.notify("mmdc failed:\n" .. err, vim.log.levels.ERROR)
-      return
-    end
-    vim.system({ "open", out })
-  end))
+  renderer.open({ "mmdc", "-i", src, "-o", out, "-b", "white", "-s", "2" }, out)
 end
 
 local function render_markdown()

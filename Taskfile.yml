@@ -28,9 +28,6 @@ vars:
     - ghostty       # Likewise
     - alacritty     # Likewise. The terminal for older Macs
     - vscode        # Likewise
-  # What task status covers. macos has no dry run yet (see TODO/TODO.txt)
-  DRY_RUN_MODULES:
-    ref: 'without .MODULES "macos"'
 
 tasks:
   default:
@@ -57,7 +54,7 @@ tasks:
   status:
     desc: What each setup.sh would change (read-only)
     cmds:
-      - scripts/status.sh {{.DRY_RUN_MODULES | join " "}} || true
+      - scripts/status.sh {{.MODULES | join " "}} || true
 
   profile:
     desc: Show this laptop's profile, or switch it with NAME=<name>

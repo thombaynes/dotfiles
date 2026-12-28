@@ -48,16 +48,8 @@ setup_env_runtime() {
 
     if "$manager" versions --bare 2>/dev/null | grep -qxF "$version"; then
         substep_success "$language $version is already installed."
-    elif dry_run; then
-        would "install $language $version with $manager"
     else
-        substep_info "Installing $language $version with $manager..."
-        if "$manager" install "$version"; then
-            substep_success "Installed $language $version."
-        else
-            substep_error "Failed to install $language $version."
-            return 1
-        fi
+        apply "install $language $version with $manager" "$manager" install "$version"
     fi
 }
 
@@ -79,32 +71,15 @@ setup_asdf() {
         esac
 
         if ! grep -qx "$tool" <<< "$installed_plugins"; then
-            if dry_run; then
-                would "add asdf plugin $tool"
-            else
-                substep_info "Adding asdf plugin $tool..."
-                if ! asdf plugin add "$tool"; then
-                    substep_error "Failed to add asdf plugin $tool."
-                    result=1
-                    continue
-                fi
-            fi
+            apply "add asdf plugin $tool" asdf plugin add "$tool" || { result=1; continue; }
         fi
 
         # asdf 0.20 (the Go rewrite) no longer has `asdf list <tool>`; `asdf list all` is for versions.
         # `asdf where <tool> <version>` succeeds only when that version is installed.
         if asdf where "$tool" "$version" > /dev/null 2>&1; then
             substep_success "$tool $version is already installed."
-        elif dry_run; then
-            would "install $tool $version with asdf"
         else
-            substep_info "Installing $tool $version with asdf..."
-            if asdf install "$tool" "$version"; then
-                substep_success "Installed $tool $version."
-            else
-                substep_error "Failed to install $tool $version."
-                result=1
-            fi
+            apply "install $tool $version with asdf" asdf install "$tool" "$version" || result=1
         fi
     done < "$tools_file"
 
@@ -115,17 +90,7 @@ setup_asdf() {
     while read -r plugin; do
         [ -n "$plugin" ] || continue
         grep -qxF "$plugin" <<< "$pinned_tools" && continue
-        if dry_run; then
-            would "remove asdf plugin $plugin and its installed versions (not in .tool-versions)"
-        else
-            substep_info "Removing asdf plugin $plugin (not in .tool-versions)..."
-            if asdf plugin remove "$plugin"; then
-                substep_success "Removed asdf plugin $plugin."
-            else
-                substep_error "Failed to remove asdf plugin $plugin."
-                result=1
-            fi
-        fi
+        apply "remove asdf plugin $plugin and its installed versions (not in .tool-versions)" asdf plugin remove "$plugin" || result=1
     done <<< "$installed_plugins"
 
     # `asdf install` shims new binaries; make sure ~/.local/bin is not left with links asdf replaced

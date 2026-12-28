@@ -18,6 +18,8 @@ if [ "$PACKAGE_MANAGER" = brew ]; then
         error "Profile '$PROFILE' uses Homebrew, but it is not installed. See https://brew.sh"
         exit 1
     fi
+    # The Brewfile reads these
+    export HOMEBREW_PROFILE="$PROFILE" HOMEBREW_TERMINAL="$TERMINAL" HOMEBREW_LOCAL_CLUSTER="$LOCAL_CLUSTER"
     if dry_run; then
         # brew upgrade covers everything installed, not only the Brewfile (dependencies and
         # hand-installed packages too), so upgrades come from brew outdated, with versions.
@@ -26,7 +28,7 @@ if [ "$PACKAGE_MANAGER" = brew ]; then
         outdated_names="$(awk '{ name = $1; sub(/.*\//, "", name); print name }' <<< "$outdated")"
         # brew bundle check reports missing and outdated Brewfile entries, one "→ ..." line each.
         # The outdated ones are reported below, so only the missing ones are kept here.
-        HOMEBREW_PROFILE="$PROFILE" HOMEBREW_TERMINAL="$TERMINAL" HOMEBREW_LOCAL_CLUSTER="$LOCAL_CLUSTER" brew bundle check --verbose 2>&1 | while read -r line; do
+        brew bundle check --verbose 2>&1 | while read -r line; do
             case "$line" in
                 "→ "*" needs to be installed or updated.")
                     line="${line#→ }"
@@ -46,7 +48,7 @@ if [ "$PACKAGE_MANAGER" = brew ]; then
         done <<< "$outdated"
     else
         info "Installing Brewfile packages..."
-        HOMEBREW_PROFILE="$PROFILE" HOMEBREW_TERMINAL="$TERMINAL" HOMEBREW_LOCAL_CLUSTER="$LOCAL_CLUSTER" brew bundle
+        brew bundle
         success "Finished installing Brewfile packages."
         # brew bundle only upgrades Brewfile entries, so this catches their dependencies
         # and anything installed by hand
@@ -86,14 +88,7 @@ elif [ "$PACKAGE_MANAGER" = macports ]; then
             continue
         fi
         grep -qxF "$package" <<< "$installed_ports" && continue
-        if dry_run; then
-            would "install $package"
-        else
-            substep_info "Installing $package..."
-            if ! sudo port -N install "$package"; then
-                substep_error "Failed to install $package."
-            fi
-        fi
+        apply "install $package" sudo port -N install "$package"
     done < Portlist
     # Installed on this machine but not listed in Portlist. Only report it: removing a
     # port can take things with it, so that stays a deliberate `sudo port uninstall`.
@@ -128,15 +123,9 @@ elif [ "$PACKAGE_MANAGER" = macports ]; then
     # which would leave root-owned files in the home folder.
     if [ -x "$HOME/.local/bin/mmdc" ]; then
         substep_success "@mermaid-js/mermaid-cli is already installed."
-    elif dry_run; then
-        would "install @mermaid-js/mermaid-cli for mermaid rendering in nvim"
     else
-        substep_info "Installing @mermaid-js/mermaid-cli..."
-        if npm install --global --prefix "$HOME/.local" @mermaid-js/mermaid-cli; then
-            substep_success "Installed @mermaid-js/mermaid-cli."
-        else
-            substep_error "Failed to install @mermaid-js/mermaid-cli."
-        fi
+        apply "install @mermaid-js/mermaid-cli for mermaid rendering in nvim" \
+            npm install --global --prefix "$HOME/.local" @mermaid-js/mermaid-cli
     fi
 
     success "Finished installing Portlist packages."

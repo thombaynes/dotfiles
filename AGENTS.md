@@ -26,7 +26,7 @@ The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them an
 | `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile and links the ssh config for its `SSH_AGENT` to `~/.ssh/config`. |
 | `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |
 | `modules/key-mappings/` | ✅ | Key remapping with `hidutil`. `keyboards.json` holds a global mapping and a profile per keyboard (left Ctrl as F18 for Hammerspoon and Caps Lock as Right Ctrl, K68: Escape as backtick, K2: Alt/Win swap). `keyboard-remap.swift` is a daemon, run by a LaunchAgent, that applies them and re-applies when a keyboard connects. See `modules/key-mappings/CONTEXT.md`. |
-| `modules/macos/` | ❌ | `setup.sh` only: a long list of `defaults write` macOS preferences. |
+| `modules/macos/` | ❌ | macOS preferences. `defaults.yaml` holds the `defaults write` settings; `setup.sh` writes the ones that differ, plus a few that need their own commands (Dock contents, timezone, Spotlight). |
 | `modules/nvim/` | ✅ | Neovim config, with the whole folder symlinked to `~/.config/nvim`. lazy.nvim with `config/` files (options keymaps and autocmds) and `plugins/` specs. See `modules/nvim/CONTEXT.md` for file map. Its `setup.sh` does the symlink. |
 | `modules/oh-my-pi/` | ✅ | Oh My Pi (`omp`, a terminal coding agent forked from pi), for the `personal` profile only. Uses Bedrock models through ergo's LiteLLM proxy. See `modules/oh-my-pi/CONTEXT.md`. |
 | `modules/opencode/` | ❌ | OpenCode TUI settings. `cli.json` is symlinked into `~/.config/opencode/`; provider config in `opencode.json` is managed separately. |
@@ -50,11 +50,11 @@ Root files: `bootstrap.sh` (entry point on a new Mac: installs Homebrew (brew pr
 
 `task` lists the public tasks and modules. `task <module>` runs that module's `setup.sh`, `task all` runs them all in the install order kept in `MODULES`, and `task profile` shows or switches the profile. bootstrap.sh installs go-task before `task all` on a new Mac, since the packages module is what normally supplies it.
 
-`task status` is read-only. It runs each `setup.sh` in a dry run (`DOTFILES_DRY_RUN=1`) and prints one line per module: in sync, the number of changes it would make, or skipped by the profile. `task status-<module>` lists each change. It covers every module except `macos`, which has no dry run yet.
+`task status` is read-only. It runs each `setup.sh` in a dry run (`DOTFILES_DRY_RUN=1`) and prints one line per module: in sync, the number of changes it would make, or skipped by the profile. `task status-<module>` lists each change.
 
 When asked about the state of part of this laptop's config (is something set up, out of date, or would a setup change anything), run `task status` or `task status-<module>` rather than inspecting the files by hand.
 
-A dry run depends on every change in a `setup.sh` going through the helpers in `scripts/functions.sh` (`symlink`, `make_dir`, `write_file`, `clear_broken_symlinks`), or being wrapped in `dry_run` with a `would "..."` report in its place. A plain command would run for real during `task status`.
+A dry run depends on every change in a `setup.sh` going through the helpers in `scripts/functions.sh` (`apply "what" command...` for any single command, `symlink`, `make_dir`, `write_file`, `clear_broken_symlinks`), or being wrapped in `dry_run` with a `would "..."` report in its place. A plain command would run for real during `task status`.
 
 ## Secrets
 

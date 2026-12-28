@@ -32,29 +32,13 @@ if ! command -v go > /dev/null 2>&1; then
     fi
 fi
 
-NEWEST_SOURCE=$(find "$CLI_DIR" -name '*.go' -newer "$BINARY" -print -quit 2>/dev/null)
+build_ergo() { (cd "$CLI_DIR" && go build -o "$BINARY" .); }
 
-needs_build=false
-if [ ! -x "$BINARY" ]; then
-    needs_build=true
-elif [ -n "$NEWEST_SOURCE" ]; then
-    needs_build=true
-elif ! "$BINARY" --version > /dev/null 2>&1; then
-    needs_build=true
-fi
-
-if [ "$needs_build" = true ]; then
-    if dry_run; then
-        would "build $BINARY from $CLI_DIR"
-    else
-        substep_info "Building $BINARY"
-        if (cd "$CLI_DIR" && go build -o "$BINARY" .); then
-            substep_success "Built $BINARY"
-        else
-            substep_error "go build failed"
-            exit 1
-        fi
-    fi
+# Build when it is missing, older than any source file, or doesn't run
+if [ ! -x "$BINARY" ] ||
+    [ -n "$(find "$CLI_DIR" -name '*.go' -newer "$BINARY" -print -quit 2>/dev/null)" ] ||
+    ! "$BINARY" --version > /dev/null 2>&1; then
+    apply "build $BINARY from $CLI_DIR" build_ergo || exit 1
 fi
 
 symlink "$BINARY" "$DESTINATION/ergo"

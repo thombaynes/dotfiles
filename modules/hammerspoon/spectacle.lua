@@ -47,42 +47,33 @@ hs.grid.setGrid(GRID.w .. 'x' .. GRID.h)
 hs.grid.MARGINX = 0
 hs.grid.MARGINY = 0
 
-local pressed = {
-  up = false,
-  down = false,
-  left = false,
-  right = false
-}
+-- Moves the focused window to one side, stepping through the sizes on repeat presses.
+-- dim is the dimension that changes ('w' or 'h'); far is true for the right and bottom sides
+local function nextStep(dim, far)
+  local win = hs.window.focusedWindow()
+  if not win then return end
+  local axis = dim == 'w' and 'x' or 'y'
+  local oppDim = dim == 'w' and 'h' or 'w'
+  local oppAxis = dim == 'w' and 'y' or 'x'
+  local cell = hs.grid.get(win)
 
-function nextStep(dim, offs, cb)
-  if hs.window.focusedWindow() then
-    local axis = dim == 'w' and 'x' or 'y'
-    local oppDim = dim == 'w' and 'h' or 'w'
-    local oppAxis = dim == 'w' and 'y' or 'x'
-    local win = hs.window.frontmostWindow()
-    local id = win:id()
-    local screen = win:screen()
-
-    cell = hs.grid.get(win, screen)
-
-    local nextSize = sizes[1]
-    for i=1,#sizes do
-      if cell[dim] == GRID[dim] / sizes[i] and
-        (cell[axis] + (offs and cell[dim] or 0)) == (offs and GRID[dim] or 0)
-        then
-          nextSize = sizes[(i % #sizes) + 1]
-        break
-      end
+  local nextSize = sizes[1]
+  for i, size in ipairs(sizes) do
+    local offset = far and GRID[dim] - cell[dim] or 0
+    if cell[dim] == GRID[dim] / size and cell[axis] == offset then
+      nextSize = sizes[(i % #sizes) + 1]
+      break
     end
-
-    cb(cell, nextSize)
-    if cell[oppAxis] ~= 0 and cell[oppAxis] + cell[oppDim] ~= GRID[oppDim] then
-      cell[oppDim] = GRID[oppDim]
-      cell[oppAxis] = 0
-    end
-
-    hs.grid.set(win, cell, screen)
   end
+
+  cell[dim] = GRID[dim] / nextSize
+  cell[axis] = far and GRID[dim] - cell[dim] or 0
+  if cell[oppAxis] ~= 0 and cell[oppAxis] + cell[oppDim] ~= GRID[oppDim] then
+    cell[oppDim] = GRID[oppDim]
+    cell[oppAxis] = 0
+  end
+
+  hs.grid.set(win, cell)
 end
 
 local function isBuiltIn(screen)
@@ -100,7 +91,7 @@ local function usableFrame(screen)
 end
 
 -- Hyper + F: full (the usable frame), then 3/4, then 1/2, each centred in the usable frame
-function nextFullScreenStep()
+local function nextFullScreenStep()
   local win = hs.window.focusedWindow()
   if not win then return end
   local area = usableFrame(win:screen())
@@ -124,99 +115,40 @@ function nextFullScreenStep()
   win:setFrame(stepFrame(nextSize))
 end
 
-function fullDimension(dim)
-  if hs.window.focusedWindow() then
-    local win = hs.window.frontmostWindow()
-    local id = win:id()
-    local screen = win:screen()
-    cell = hs.grid.get(win, screen)
-
-    if (dim == 'x') then
-      cell = '0,0 ' .. GRID.w .. 'x' .. GRID.h
-    else
-      cell[dim] = GRID[dim]
-      cell[dim == 'w' and 'x' or 'y'] = 0
-    end
-
-    hs.grid.set(win, cell, screen)
-  end
-end
-
-function prevMonitor()
+local function fullDimension(dim)
   local win = hs.window.focusedWindow()
-  local previousScreen = win:screen():previous()
-  win:moveToScreen(previousScreen)
-end
-
-function nextMonitor()
-  local win = hs.window.focusedWindow()
-  local nextScreen = win:screen():next()
-  win:moveToScreen(nextScreen)
+  if not win then return end
+  local cell = hs.grid.get(win)
+  cell[dim] = GRID[dim]
+  cell[dim == 'w' and 'x' or 'y'] = 0
+  hs.grid.set(win, cell)
 end
 
 -----------------------------------------------
 -- Shortcut bindings
 -----------------------------------------------
 
-hyper:bind({}, "s", function()
-  pressed.down = true
-  if pressed.up then
-    fullDimension('h')
-  else
-    nextStep('h', true, function(cell, nextSize)
-      cell.y = GRID.h - GRID.h / nextSize
-      cell.h = GRID.h / nextSize
-    end)
-  end
-  hyper.triggered = true
-end, function()
-  pressed.down = false
-end)
+local held = {}
 
-hyper:bind({}, "d", function()
-  pressed.right = true
-  if pressed.left then
-    fullDimension('w')
-  else
-    nextStep('w', true, function(cell, nextSize)
-      cell.x = GRID.w - GRID.w / nextSize
-      cell.w = GRID.w / nextSize
-    end)
-  end
-  hyper.triggered = true
-end, function()
-  pressed.right = false
-end)
+-- Hyper + key moves the window to one side. While the opposite side's key is held, it fills that dimension instead
+local function bindSide(key, opposite, dim, far)
+  hyper:bind({}, key, function()
+    held[key] = true
+    if held[opposite] then
+      fullDimension(dim)
+    else
+      nextStep(dim, far)
+    end
+    hyper.triggered = true
+  end, function()
+    held[key] = false
+  end)
+end
 
-hyper:bind({}, "a", function()
-  pressed.left = true
-  if pressed.right then
-    fullDimension('w')
-  else
-    nextStep('w', false, function(cell, nextSize)
-      cell.x = 0
-      cell.w = GRID.w / nextSize
-    end)
-  end
-  hyper.triggered = true
-end, function()
-  pressed.left = false
-end)
-
-hyper:bind({}, "w", function()
-  pressed.up = true
-  if pressed.down then
-      fullDimension('h')
-  else
-    nextStep('h', false, function(cell, nextSize)
-      cell.y = 0
-      cell.h = GRID.h / nextSize
-    end)
-  end
-  hyper.triggered = true
-end, function ()
-  pressed.up = false
-end)
+bindSide("w", "s", "h", false)
+bindSide("s", "w", "h", true)
+bindSide("a", "d", "w", false)
+bindSide("d", "a", "w", true)
 
 hyper:bind({}, "f", function()
   nextFullScreenStep()
@@ -249,21 +181,19 @@ hyper:bind({}, "p", function()
 end)
 
 hyper:bind({"cmd"}, "a", function()
-  nextMonitor()
+  local win = hs.window.focusedWindow()
+  win:moveToScreen(win:screen():next())
   hyper.triggered = true
 end)
 
 hyper:bind({"cmd"}, "d", function()
-  prevMonitor()
+  local win = hs.window.focusedWindow()
+  win:moveToScreen(win:screen():previous())
   hyper.triggered = true
 end)
 
 hyper:bind({}, "i", function()
-  local win = hs.window.frontmostWindow()
-  local id = win:id()
-  local screen = win:screen()
-  cell = hs.grid.get(win, screen)
-  hs.alert.show(cell)
+  hs.alert.show(hs.grid.get(hs.window.frontmostWindow()))
   hyper.triggered = true
 end)
 
