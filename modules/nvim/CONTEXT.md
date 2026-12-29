@@ -26,12 +26,15 @@ nvim/
 ├── setup.sh             Symlinks this folder to `~/.config/nvim` and installs the headless Chrome mermaid-cli needs.
 ├── init.lua             Entry point. Loads config/options, clipboard, keymaps and autocmds, then lazy.nvim.
 ├── lazy-lock.json       lazy.nvim's pinned plugin versions. Written by `:Lazy`; commit it, don't edit it.
+├── autoload/
+│   └── databases.vim    Drives dadbod-ui's tree for config/databases.lua. Vimscript because its objects lose their methods in Lua.
 └── lua/
     ├── config/          Editor behaviour that isn't plugin-specific.
     │   ├── options.lua    Sets mapleader first, then vim options.
     │   ├── clipboard.lua  Shares the system clipboard through a debounced pbcopy provider. See "Keep it VERY FAST" above.
     │   ├── keymaps.lua    Global key mappings, each with a desc for which-key.
     │   ├── autocmds.lua   Autocommands: resize splits, spell check commits, restore cursor, trim trailing whitespace, highlight yanks, reload files changed outside nvim.
+    │   ├── databases.lua  Finds the databases of the current git repo for dadbod: Rails `config/database.yml` (run through a small Ruby script with Rails stubbed, falling back to macOS's Ruby), `.env*` files (NestJS and other Node; parent folders' files are merged in, as in Nx), and the local Postgres server. A spec file prefers the test database. Development and test only: never add production. All async. Also adds Homebrew's or MacPorts' versioned `psql` to nvim's PATH.
     │   ├── helm.lua       Detects Helm filetypes (see LSP + treesitter below) and renders a Helm chart with `helm template` into a scratch split. Finds the chart by walking up to `Chart.yaml`. In a layered tree (`charts/`, `images/images.yaml`, `values/<env>/<region>/{region,<chart>}.yaml`, as in platform-foundations) it passes images + region + chart values, inferring env/region from a values buffer or prompting from a chart file; otherwise passes a `values-*.yaml` from beside the chart (prompts if several). Needs `helm`.
     │   ├── mermaid.lua    Renders a mermaid block (or a whole `.mmd` file) to a PNG with `mmdc` and opens it in Preview. Needs mermaid-cli and its headless Chrome (run `task nvim` after a mermaid-cli upgrade).
     │   ├── openapi.lua    In a yaml/json OpenAPI spec (`openapi:` or `swagger:` near the top), `<leader>ro` builds Redoc HTML with `redocly build-docs` and opens it in the browser. Renders the saved file. Needs redocly-cli.
@@ -42,11 +45,12 @@ nvim/
         ├── blink.lua      blink.cmp completion. Off by default. Enable with <leader>c.
         ├── claudecode.lua claudecode.nvim: lets Claude Code in another tmux pane connect with `/ide`, to see the current file and selection and show its edits as diffs. Never opens Claude inside nvim.
         ├── conform.lua    Formatting for JS/TS/JSON/CSS (prettier), XML (xmllint), JSON (jq) and Ruby (LSP).
+        ├── dadbod.lua     vim-dadbod with dadbod-ui: table browser and SQL runner in its own tab, on what config/databases.lua finds. Uses each database's CLI (`psql`, `sqlite3`, `redis-cli`, `mysql`, `mongosh`).
         ├── dropbar.lua    Breadcrumbs in the winbar (symbols only, from LSP with a treesitter fallback).
         ├── fugitive.lua   Git stuff via vim-fugitive, loaded on its commands.
         ├── fzf.lua        fzf-lua for file, text, buffer, recent-file and symbol lookups. Shares the shell fzf's `FZF_DEFAULT_COMMAND` via the environment (set in `modules/zsh/.zprofile`).
         ├── gitsigns.lua   A bunch of useful git stuff in the window.
-        ├── lualine.lua    Statusline. Shows the relative path, shortening folders to fit the available width.
+        ├── lualine.lua    Statusline. Shows the relative path, shortening folders to fit the available width, and the database a SQL buffer runs against.
         ├── lsp.lua        nvim-lspconfig with mason and blink's capabilities. See the LSP + treesitter section below.
         ├── neo-tree.lua   File tree with Files / Buffers / Git sources, the latter two tinted. Follows the current file and watches the disk. Some customization for speed.
         ├── neotest.lua    neotest with neotest-rspec and neotest-vitest.

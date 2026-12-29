@@ -12,5 +12,13 @@ return {
       -- With autocomplete off the menu only opens via <C-space>
       menu = { auto_show = function() return vim.g.autocomplete end },
     },
+    sources = {
+      -- Tables and columns of the database the buffer is connected to (see dadbod.lua)
+      per_filetype = {
+        sql = { "dadbod", "buffer" },
+        mysql = { "dadbod", "buffer" },
+      },
+      providers = { dadbod = { name = "Database", module = "vim_dadbod_completion.blink" } },
+    },
   },
 }

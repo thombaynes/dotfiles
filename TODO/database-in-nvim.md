@@ -1,4 +1,5 @@
-find a way to connect to sql, nosql, and redis via nvim.
+SQL and redis work in nvim through dadbod (`modules/nvim/lua/config/databases.lua`), sharing the `<leader>D` keys.
 
-share key-mappings between the three to open a window
-
+Left to do:
+- NOSQL - dadbod supports MongoDB and `.env` Mongo URLs are already listed, but it is untested and `mongosh` is not in the Brewfile.
+- DOCKER - Read databases from docker-compose files, for projects with no `.env`.

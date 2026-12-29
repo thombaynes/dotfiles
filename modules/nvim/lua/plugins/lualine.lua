@@ -27,9 +27,10 @@ return {
     return {
       options = { theme = theme },
       sections = {
-        -- No branch or diff (gitsigns covers the changes), and nothing in lualine_x (encoding, fileformat, filetype)
+        -- No branch or diff (gitsigns covers the changes). lualine_x drops encoding, fileformat and filetype, and only
+        -- names the database a SQL buffer runs against (see config/databases.lua)
         lualine_b = { "diagnostics" },
-        lualine_x = {},
+        lualine_x = { function() return require("config.databases").label() end },
         -- Full relative path in the active window. Inactive windows use lualine's default (filename only).
         lualine_c = { { "filename", path = 1 } },
       },

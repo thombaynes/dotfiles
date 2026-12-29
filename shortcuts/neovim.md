@@ -1,6 +1,6 @@
 # Neovim
 
-Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-key, lualine, tmux-navigator, neotest, blink.cmp, conform, render-markdown, markdown-preview, review.nvim, built-in LSP.
+Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-key, lualine, tmux-navigator, neotest, blink.cmp, conform, render-markdown, markdown-preview, review.nvim, dadbod, built-in LSP.
 
 ## Files & Navigation
 
@@ -79,6 +79,16 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 | `r`          | Diff tab: mark file reviewed, go to next     | `]n` / `[n`  | Diff tab: next / prev comment                  |
 | `C`          | Diff tab: copy comments to the clipboard     | `q`          | Diff tab: copy, archive the comments and close |
 | `?`          | Diff tab: all keys                           |              |                                                |
+
+## Databases (dadbod) - development and test databases of the project you are in
+
+| Key          | Action                                                              | Key          | Action                                                    |
+| ------------ | ------------------------------------------------------------------- | ------------ | --------------------------------------------------------- |
+| `<leader>Dd` | Open the project's database (test from a spec file) / back to code  | `<leader>Dp` | Pick from every database in the repo and the local server |
+| `<leader>Dr` | Run the SQL paragraph under the cursor, or the selection (any file) | `<leader>Da` | Run all SQL in the file                                   |
+| `<leader>Dw` | Save the query for this database                                    | `<leader>De` | Edit the values of a query's :name parameters             |
+| `o`          | Database tree: open / close (table > List shows its rows)           | `R`          | Database tree: refresh                                    |
+| `?`          | Database tree: all keys                                             |              |                                                           |
 
 ## Completion (blink.cmp) and formatting
 
