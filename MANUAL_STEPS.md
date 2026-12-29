@@ -30,12 +30,4 @@ The things the modules can't do: logins, macOS permissions and first runs. `task
 
 - **tmux plugins.** `modules/tmux/setup.sh` only clones tpm. Start tmux and press `prefix + I` to install the plugins (resurrect, continuum and the agent sidebar), then reload the config with `prefix + r`. Until you do, sessions are not saved or restored. To check: `ls ~/.tmux/plugins/` lists them, and `~/.local/share/tmux/resurrect/` gets a save within 15 minutes (or straight away with `prefix + Ctrl-s`).
 - **Neovim.** Open `nvim` and wait: lazy.nvim installs the plugins, Mason installs the language servers (`ts_ls`, `ruby_lsp`, `eslint`, `lua_ls`, `helm_ls`), and treesitter compiles its parsers. markdown-preview builds with npm, using the Node from `modules/runtimes`. If Node was missing, run `:Lazy build markdown-preview.nvim` once it is installed. Restart nvim when it's done, then run `:checkhealth` to check.
-- **Mermaid rendering in nvim** (`<leader>rp`). mermaid-cli doesn't ship the headless Chrome it renders with. Install it after installing mermaid-cli, and again after each upgrade:
-  ```
-  # Homebrew
-  "$(brew --prefix mermaid-cli)/libexec/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/.bin/puppeteer" browsers install chrome-headless-shell
-  # MacPorts
-  ~/.local/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/.bin/puppeteer browsers install chrome-headless-shell
-  ```
-  To check: `ls ~/.cache/puppeteer` shows `chrome-headless-shell`.
 - **OpenCode.** Only `cli.json` comes from this repo. Set up the providers in `~/.config/opencode/opencode.json` yourself.

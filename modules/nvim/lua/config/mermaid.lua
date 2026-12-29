@@ -3,9 +3,8 @@
 -- In markdown it renders the ```mermaid block under the cursor
 -- Prompts if the cursor is outside one and the file has several.
 -- In a `.mmd` / `.mermaid` file it renders the whole buffer.
--- mermaid-cli does not ship the headless Chrome that renders the diagram. Install it after installing or upgrading:
---   MacPorts: ~/.local/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/.bin/puppeteer browsers install chrome-headless-shell
---   Homebrew: $(brew --prefix mermaid-cli)/libexec/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/.bin/puppeteer browsers install chrome-headless-shell
+-- mermaid-cli does not ship the headless Chrome that renders the diagram. The nvim setup.sh installs it: run `task nvim`
+-- after installing or upgrading mermaid-cli.
 local renderer = require("config.render")
 local group = vim.api.nvim_create_augroup("config_mermaid", { clear = true })
 

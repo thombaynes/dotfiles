@@ -23,7 +23,7 @@ Honours the principle of speed (see the root `AGENTS.md`). Key repeat is set ver
 ```
 nvim/
 ├── CONTEXT.md           This file.
-├── setup.sh             Symlinks this folder to `~/.config/nvim`.
+├── setup.sh             Symlinks this folder to `~/.config/nvim` and installs the headless Chrome mermaid-cli needs.
 ├── init.lua             Entry point. Loads config/options, clipboard, keymaps and autocmds, then lazy.nvim.
 ├── lazy-lock.json       lazy.nvim's pinned plugin versions. Written by `:Lazy`; commit it, don't edit it.
 └── lua/
@@ -33,7 +33,7 @@ nvim/
     │   ├── keymaps.lua    Global key mappings, each with a desc for which-key.
     │   ├── autocmds.lua   Autocommands: resize splits, spell check commits, restore cursor, trim trailing whitespace, highlight yanks, reload files changed outside nvim.
     │   ├── helm.lua       Detects Helm filetypes (see LSP + treesitter below) and renders a Helm chart with `helm template` into a scratch split. Finds the chart by walking up to `Chart.yaml`. In a layered tree (`charts/`, `images/images.yaml`, `values/<env>/<region>/{region,<chart>}.yaml`, as in platform-foundations) it passes images + region + chart values, inferring env/region from a values buffer or prompting from a chart file; otherwise passes a `values-*.yaml` from beside the chart (prompts if several). Needs `helm`.
-    │   ├── mermaid.lua    Renders a mermaid block (or a whole `.mmd` file) to a PNG with `mmdc` and opens it in Preview. Needs mermaid-cli, plus a one-off headless Chrome install (see the file header).
+    │   ├── mermaid.lua    Renders a mermaid block (or a whole `.mmd` file) to a PNG with `mmdc` and opens it in Preview. Needs mermaid-cli and its headless Chrome (run `task nvim` after a mermaid-cli upgrade).
     │   ├── openapi.lua    In a yaml/json OpenAPI spec (`openapi:` or `swagger:` near the top), `<leader>ro` builds Redoc HTML with `redocly build-docs` and opens it in the browser. Renders the saved file. Needs redocly-cli.
     │   ├── images.lua     Opens image files (png, jpg, gif, webp, pdf...) in Preview instead of loading them as text.
     │   └── lazy.lua       Bootstraps lazy.nvim and imports every spec in lua/plugins/.
@@ -99,4 +99,4 @@ Parsers are installed by `lua/plugins/treesitter.lua`. A FileType autocmd there 
 
 neo-tree's tints are derived from `Normal` on every `ColorScheme` event, so they follow any theme.
 
-Keyboard shortcuts are documented in `shortcuts/neovim.md` at the repo root.
+Keyboard shortcuts are documented in `shortcuts/neovim.md` at the repo root, generated from `shortcuts/src/neovim.txt`: edit that, then run `task shortcuts`.

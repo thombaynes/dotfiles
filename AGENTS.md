@@ -13,33 +13,33 @@ Speed wins when they conflict: cues appear alongside the action and never delay 
 
 ## Folder Structure
 
-The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them and the other root-folder rows alphabetical by path. Install order is in `MODULES` in the `Taskfile.yml`.
+The `modules/<name>/` rows are the modules the `Taskfile.yml` runs; keep them and the other root-folder rows alphabetical by path. Install order is in `MODULES` in the `Taskfile.yml`. ✅ means the folder has a `CONTEXT.md`: read it before changing anything there.
 
 | Path | CONTEXT.md | Contents |
 | --- | --- | --- |
-| `modules/alacritty/` | ❌ | Basic Alacritty config, symlinked. A terminal for older Macs, where it stays fast (no Metal renderer). |
-| `modules/bin/` | ✅ | Small custom scripts, symlinked into `~/.local/bin/` (on the zsh `PATH`). Shell-independent commands go here as bash scripts, not as shell functions. |
-| `modules/claude/` | ✅ | Claude Code setup: personal `CLAUDE.md`, status line, merged `settings.json`, and links to global skills from `~/skillz`. See `modules/claude/CONTEXT.md`. |
-| `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`. |
-| `modules/ergo/` | ✅ | Builds the Go `ergo` CLI from `$HOME_REPO/bedrock/cli` and links it as `~/.local/bin/ergo`. The login forms are evaled by the zsh `ergo` function. |
+| `modules/alacritty/` | ❌ | Alacritty config, symlinked. A terminal for older Macs, where it stays fast (no Metal renderer). `setup.sh` also installs its Nerd Font, and on macOS 12 and older builds a version with extra symbols (`build-font.py`). |
+| `modules/bin/` | ✅ | Small custom scripts, linked into `~/.local/bin/`. Shell-independent commands go here as bash scripts, not as shell functions. |
+| `modules/claude/` | ✅ | Claude Code setup. Change its settings and global instructions here, not in `~/.claude/`. |
+| `modules/duti/` | ❌ | Default-app associations: one file per app bundle ID listing the extensions it opens. `setup.sh` applies them with `duti`, and makes the profile's `DEFAULT_BROWSER` the default browser. |
+| `modules/ergo/` | ✅ | Builds and links the `ergo` CLI. Its login wrapper is in `modules/zsh/functions.zsh`. |
 | `modules/ghostty/` | ✅ | Basic Ghostty config (and shader config for animated cursor movement), all symlinked. The terminal for newer Macs. See `modules/ghostty/CONTEXT.md`. |
-| `modules/git/` | ✅ | Git config and defaults, symlinked into `~`. `setup.sh` generates `~/.gitconfig-local` from the profile and links the ssh config for its `SSH_AGENT` to `~/.ssh/config`. |
-| `modules/hammerspoon/` | ✅ | Hammerspoon Lua config. Used for making a global hyper key, which is like a new modifier for things only this user wants. See `modules/hammerspoon/CONTEXT.md` for the shortcuts. |
-| `modules/key-mappings/` | ✅ | Key remapping with `hidutil`. `keyboards.json` holds a global mapping and a profile per keyboard (left Ctrl as F18 for Hammerspoon and Caps Lock as Right Ctrl, K68: Escape as backtick, K2: Alt/Win swap). `keyboard-remap.swift` is a daemon, run by a LaunchAgent, that applies them and re-applies when a keyboard connects. See `modules/key-mappings/CONTEXT.md`. |
+| `modules/git/` | ✅ | Git and ssh config, commit signing and identity, chosen by the profile. |
+| `modules/hammerspoon/` | ✅ | Global Hyper key and its shortcuts. Needs the left Ctrl to F18 mapping from `modules/key-mappings/`. |
+| `modules/key-mappings/` | ✅ | Key remapping per keyboard, reapplied on reconnect. Left Ctrl becomes F18, the Hyper key in `modules/hammerspoon/`. |
 | `modules/macos/` | ❌ | macOS preferences. `defaults.yaml` holds the `defaults write` settings; `setup.sh` writes the ones that differ, plus a few that need their own commands (Dock contents, timezone, Spotlight). |
-| `modules/nvim/` | ✅ | Neovim config, with the whole folder symlinked to `~/.config/nvim`. lazy.nvim with `config/` files (options keymaps and autocmds) and `plugins/` specs. See `modules/nvim/CONTEXT.md` for file map. Its `setup.sh` does the symlink. |
-| `modules/oh-my-pi/` | ✅ | Oh My Pi (`omp`, a terminal coding agent forked from pi), for the `personal` profile only. Uses Bedrock models through ergo's LiteLLM proxy. See `modules/oh-my-pi/CONTEXT.md`. |
+| `modules/nvim/` | ✅ | Neovim config, set up as a full IDE. See `modules/nvim/CONTEXT.md`. |
+| `modules/oh-my-pi/` | ✅ | Oh My Pi (`omp`), a terminal coding agent. `personal` profile only. |
 | `modules/opencode/` | ❌ | OpenCode TUI settings. `cli.json` is symlinked into `~/.config/opencode/`; provider config in `opencode.json` is managed separately. |
-| `modules/packages/` | ✅ | `Brewfile` of Homebrew formulae and casks, and `Portlist`, the MacPorts equivalent. `setup.sh` uses the profile's `PACKAGE_MANAGER` to choose between them. |
+| `modules/packages/` | ✅ | Everything installed by Homebrew or MacPorts. The profile picks which one; never use the other. |
 | `modules/rex/` | ❌ | Rex config (a terminal multiplexer with persistent sessions). `init.lua` (key bindings, migrated from tmux) is symlinked to `~/.config/rex/init.lua`, and `setup.sh` skips itself when Rex is not installed, and stops if Tailscale (which Rex needs) is missing. Rex and Tailscale come from the `rex-app` and `tailscale-app` casks in the `Brewfile`, for the `personal` profile only (macOS 15+), and every other profile skips this module. |
-| `modules/runtimes/` | ✅ | Language runtimes and their version pins: Ruby and Node with rbenv and nodenv, the less used ones with asdf (see a profile's `.tool-versions` for which). One folder of version files per profile; links this profile's into `~`, installs the versions and removes asdf plugins the profile doesn't pin. The managers come from `modules/packages`. Read its `CONTEXT.md` before adding a runtime. |
-| `modules/skills/` | ✅ | Clones the shared [skillz](https://github.com/thombaynes/skillz) skills into `~/skillz` for the coding agents to share, and links the ones for working in this repo into its agent skills folder (git-ignored). See `modules/skills/CONTEXT.md`. |
-| `modules/tmux/` | ✅ | `.tmux.conf`, symlinked into `~`. `setup.sh` also clones tpm; plugins install with `prefix + I`. Sessions survive reboots (resurrect + continuum, Claude panes reopen). See `modules/tmux/CONTEXT.md`. |
+| `modules/runtimes/` | ✅ | Language runtimes and version pins, per profile. Read its `CONTEXT.md` before adding a runtime. |
+| `modules/skills/` | ✅ | Links shared agent skills into this repo. Edit skills in `~/skillz`, not here. |
+| `modules/tmux/` | ✅ | tmux config, plugins and session restore. |
 | `modules/vscode/` | ❌ | VS Code `settings.json`, symlinked into the app's User folder. |
-| `modules/zsh/` | ✅ | The login shell. `.zprofile` and `.zshrc`, symlinked into `~`, set up to feel like fish: aliases (`aliases.zsh`), functions (`functions.zsh`), abbreviations (`abbreviations.list`), autosuggestions, syntax highlighting, substring history search. `setup.sh` also sets zsh as the login shell. |
-| `profiles/` | ✅ | One file of settings per kind of machine (`auros.sh`, `legacy-personal.sh`, `personal.sh`). `load_profile` links the active one. |
+| `modules/zsh/` | ✅ | The login shell, set up to feel like fish. |
+| `profiles/` | ✅ | Settings per kind of machine. Use these values instead of hard-coding paths or usernames. |
 | `scripts/` | ❌ | `functions.sh`, the shared helpers sourced by every `setup.sh`, including the dry run ones. `status.sh` runs each `setup.sh` in a dry run for `task status`. |
-| `shortcuts/` | ✅ | One-stop keyboard shortcut cheat sheets (`neovim.md`, `rex.md`, `tmux.md`, `zsh.md`, `claude.md`) in a two-column markdown table that prints nicely. Also `workflows.md`, a hand-written file of how-tos that combine them. No `setup.sh`: `task shortcuts` regenerates the sheets (it runs `shortcuts/generate.sh`), and it is not part of `task all` or `bootstrap.sh`. |
+| `shortcuts/` | ✅ | Keyboard shortcut cheat sheets. Edit `src/` and run `task shortcuts`; most of the `.md` files are generated. |
 | `TODO/` | ❌ | A variety of different TODOs in different mark down files |
 
 ## Root files
