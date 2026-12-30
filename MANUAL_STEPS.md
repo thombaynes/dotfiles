@@ -20,7 +20,7 @@ The things the modules can't do: logins, macOS permissions and first runs. `task
 - **GitHub CLI.** `gh auth login`. To check: `gh auth status`.
 - **Claude Code.** Run `claude` once and log in.
 - **AWS for Bedrock** (`ergo`, and `omp` through its proxy). Add the `ergo` profile to `~/.aws/config` (block in `$HOME_REPO/bedrock/README.md`), then `aws login`. To check: `aws sts get-caller-identity --profile ergo`.
-- **Tailscale** (personal profile, needed by Rex). Open Tailscale, allow its VPN configuration and system extension when macOS asks, and log in. To check: `/Applications/Tailscale.app/Contents/MacOS/Tailscale status` shows this Mac as connected.
+- **Tailscale** (personal profile, needed by Rex). Open Tailscale, allow its VPN configuration and system extension when macOS asks, and log in. To check: `tailnet` lists this Mac and your other devices.
 
 ## Apps that need permissions
 
