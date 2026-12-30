@@ -1,7 +1,7 @@
 ## Tmux Setup
-`.tmux.conf` is symlinked into `~`. `setup.sh` also clones tpm to `~/.tmux/plugins/tpm` and compiles the `tmux-256color` terminfo into `~/.terminfo`.
+`.tmux.conf` is symlinked into `~`. `setup.sh` also clones tpm and the plugins into `~/.tmux/plugins/`, and compiles the `tmux-256color` terminfo into `~/.terminfo`.
 
-Plugins are declared at the bottom of `.tmux.conf` and installed by tpm (`prefix + I`), not by `setup.sh`, so `task status` doesn't track them.
+Plugins are declared at the bottom of `.tmux.conf`, one `set -g @plugin 'owner/repo'` line each, which `setup.sh` reads. It installs missing ones but never updates them (`prefix + U` does). If tmux is already running, `prefix + r` loads new ones.
 
 ## Switch cues
 Honours the principle of viewer clarity (see the root `AGENTS.md`). `.tmux-switch-label.sh`, run in the background by hooks, shows a brief label for the window or session switched to (or the pane, while zoomed) and, for panes, a longer-lasting arrow between the pane names in the status bar. Timings are at the top of the script.

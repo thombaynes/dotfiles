@@ -24,6 +24,8 @@ if [ ! -f "$SSH_CONFIG" ]; then
     exit 1
 fi
 make_dir "$HOME/.ssh"
+ensure_mode 700 "$HOME/.ssh"
+[ -f "$SSH_KEY" ] && ensure_mode 600 "$SSH_KEY"
 symlink "$SSH_CONFIG" "$HOME/.ssh/config"
 
 IDENTITY="$SOURCE/.$GIT_IDENTITY-gitconfig"

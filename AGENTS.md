@@ -54,7 +54,7 @@ Root files: `bootstrap.sh` (entry point on a new Mac: installs Homebrew (brew pr
 
 When asked about the state of part of this laptop's config (is something set up, out of date, or would a setup change anything), run `task status` or `task status-<module>` rather than inspecting the files by hand.
 
-A dry run depends on every change in a `setup.sh` going through the helpers in `scripts/functions.sh` (`apply "what" command...` for any single command, `symlink`, `make_dir`, `write_file`, `clear_broken_symlinks`), or being wrapped in `dry_run` with a `would "..."` report in its place. A plain command would run for real during `task status`.
+A dry run depends on every change in a `setup.sh` going through the helpers in `scripts/functions.sh` (`apply "what" command...` for any single command, `symlink`, `make_dir`, `ensure_mode`, `write_file`, `clear_broken_symlinks`), or being wrapped in `dry_run` with a `would "..."` report in its place. A plain command would run for real during `task status`.
 
 ## Secrets
 

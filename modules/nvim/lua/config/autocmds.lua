@@ -17,7 +17,8 @@ autocmd({ "FocusGained", "BufEnter" }, {
 autocmd("TextYankPost", {
   group = group,
   desc = "Briefly highlight yanked text",
-  callback = function() vim.hl.on_yank() end,
+  -- hl_op replaces on_yank from nvim 0.13
+  callback = function() (vim.hl.hl_op or vim.hl.on_yank)() end,
 })
 
 autocmd("FileType", {

@@ -12,7 +12,7 @@ vars:
     - zsh           # Login shell and zsh config, including the abbreviations list
     - runtimes      # Ruby, Node (rbenv, nodenv) and the asdf runtimes, with managers from packages. Before nvim (builds with Node) and ergo (Go)
     - git           # Config and the SSH signing key setup
-    - tmux          # Clones tpm
+    - tmux          # Config, tpm and its plugins
     - rex           # Rex config. Skips itself when Rex (rex-app cask, from packages) is not installed
     - nvim          # nvim and plugins and custom scripts
     - opencode      # OpenCode TUI settings, symlinked into ~/.config/opencode

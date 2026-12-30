@@ -10,6 +10,8 @@ The one-time setup for either is in the root `README.md`.
 
 With 1Password, `setup.sh` writes a missing `$SSH_KEY.pub` from the agent when it offers exactly one key.
 
+`setup.sh` keeps `~/.ssh` at mode 700, and the private key file, if there is one, at 600.
+
 Machine-specific identity (name, email) lives in `.personal-gitconfig` and `.auros-gitconfig`. The profile's `GIT_IDENTITY` picks one, so profiles can share an identity.
 
 `setup.sh [<profile>]` generates `~/.gitconfig-local`, which `.gitconfig` includes: an include of the profile's identity file plus `user.signingkey` and, for 1Password, the signing program. The profile comes from `profiles/`; passing a name switches it.

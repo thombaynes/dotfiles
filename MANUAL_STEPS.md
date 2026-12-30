@@ -28,6 +28,5 @@ The things the modules can't do: logins, macOS permissions and first runs. `task
 
 ## First runs
 
-- **tmux plugins.** `modules/tmux/setup.sh` only clones tpm. Start tmux and press `prefix + I` to install the plugins (resurrect, continuum and the agent sidebar), then reload the config with `prefix + r`. Until you do, sessions are not saved or restored. To check: `ls ~/.tmux/plugins/` lists them, and `~/.local/share/tmux/resurrect/` gets a save within 15 minutes (or straight away with `prefix + Ctrl-s`).
 - **Neovim.** Open `nvim` and wait: lazy.nvim installs the plugins, Mason installs the language servers (`ts_ls`, `ruby_lsp`, `eslint`, `lua_ls`, `helm_ls`), and treesitter compiles its parsers. markdown-preview builds with npm, using the Node from `modules/runtimes`. If Node was missing, run `:Lazy build markdown-preview.nvim` once it is installed. Restart nvim when it's done, then run `:checkhealth` to check.
 - **OpenCode.** Only `cli.json` comes from this repo. Set up the providers in `~/.config/opencode/opencode.json` yourself.

@@ -73,6 +73,12 @@ make_dir() {
     dry_run || mkdir -p "$@"
 }
 
+# chmod, when the permissions differ: ensure_mode 700 "$HOME/.ssh"
+ensure_mode() {
+    # macOS's own stat, as coreutils' takes different options
+    [ "$(/usr/bin/stat -Lf %Lp "$2" 2>/dev/null)" = "$1" ] || apply "chmod $1 $2" chmod "$1" "$2"
+}
+
 # Prints a secret from 1Password, for a setup.sh that needs one: TOKEN="$(read_secret "op://Vault/Item/field")" || exit 1
 # 1Password may ask for approval, so never call it in a dry run. Don't print the value or write it into this repo.
 read_secret() {
