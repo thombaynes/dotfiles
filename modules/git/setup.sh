@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 
@@ -14,8 +13,7 @@ DESTINATION="$HOME"
 
 info "Configuring git..."
 
-find . -name ".git*" | while read fn; do
-    fn=$(basename $fn)
+for fn in .git*; do
     symlink "$SOURCE/$fn" "$DESTINATION/$fn"
 done
 

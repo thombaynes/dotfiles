@@ -5,8 +5,7 @@
 #   status.sh -v module...  also every change, as each setup.sh reports it
 # Exits 1 when anything would change.
 
-DIR=$(dirname "$0")
-cd "$DIR/.."
+cd "$(dirname "$0")/.." || exit 1
 
 . scripts/functions.sh
 

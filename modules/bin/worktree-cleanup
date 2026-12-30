@@ -63,34 +63,24 @@ for d in "$HOME_REPO" "$HOME_REPO"/repos/*/ "$HOME_REPO"/legacy-repos/*/; do
     default=$(git -C "$d" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
     [ -n "$default" ] || continue
 
-    n=0
-    path=
-    while IFS= read -r line; do
-        case $line in
-            'worktree '*)
-                n=$((n + 1))
-                path=${line#worktree }
-                ;;
-            'branch '*)
-                # The first entry is the main checkout, which is never removed.
-                [ "$n" -gt 1 ] || continue
-                branch=${line#branch refs/heads/}
+    # The main checkout comes first in the list, and is never removed
+    main=$(git -C "$d" worktree list --porcelain | sed -n '1s/^worktree //p')
+    while IFS=$'\t' read -r branch path; do
+        [ -n "$path" ] && [ "$path" != "$main" ] || continue
 
-                reason=
-                if git -C "$d" merge-base --is-ancestor "$branch" "$default"; then
-                    reason=merged
-                elif [ -n "$time" ] && [ "$(git -C "$d" log -1 --format=%ct "$branch")" -lt "$cutoff" ]; then
-                    reason=stale
-                fi
-                [ -n "$reason" ] || continue
+        reason=
+        if git -C "$d" merge-base --is-ancestor "$branch" "$default"; then
+            reason=merged
+        elif [ -n "$time" ] && [ "$(git -C "$d" log -1 --format=%ct "$branch")" -lt "$cutoff" ]; then
+            reason=stale
+        fi
+        [ -n "$reason" ] || continue
 
-                if [ -n "$remove" ]; then
-                    echo "removing ($reason): $path ($branch)"
-                    git -C "$d" worktree remove "${force_flag[@]}" "$path" && git -C "$d" branch -d "$branch"
-                else
-                    echo "$reason: $path ($branch)"
-                fi
-                ;;
-        esac
-    done < <(git -C "$d" worktree list --porcelain)
+        if [ -n "$remove" ]; then
+            echo "removing ($reason): $path ($branch)"
+            git -C "$d" worktree remove "${force_flag[@]}" "$path" && git -C "$d" branch -d "$branch"
+        else
+            echo "$reason: $path ($branch)"
+        fi
+    done < <(git -C "$d" for-each-ref --format='%(refname:lstrip=2)%09%(worktreepath)' refs/heads)
 done

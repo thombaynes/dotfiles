@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
+#
+# First step on a new Mac: sets the profile, installs the package manager and go-task, then runs every module.
+#
+# Bash 3.2 only: a new Mac has nothing newer until the packages module installs bash 5. So no associative arrays,
+# mapfile, ${var,,} or ${ cmd; } here, or in what runs before then: scripts/functions.sh, scripts/status.sh and
+# modules/packages/setup.sh. The other modules can use bash 5.
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . scripts/functions.sh
 
@@ -49,6 +54,9 @@ if [ "$PACKAGE_MANAGER" = brew ]; then
     fi
 fi
 
+# First on the PATH, so the modules after packages run on its bash 5 rather than macOS's 3.2
+[ "$PACKAGE_MANAGER" = macports ] && PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+
 # The modules run through Task (go-task). The packages module keeps it installed, but the first run needs it before task all.
 if ! command -v task > /dev/null 2>&1; then
     info "Installing go-task..."
@@ -57,7 +65,6 @@ if ! command -v task > /dev/null 2>&1; then
             brew install go-task || { error "Failed to install go-task with Homebrew."; exit 1; }
             ;;
         macports)
-            PATH="$PATH:/opt/local/bin"
             sudo port -N install go-task || { error "Failed to install go-task with MacPorts."; exit 1; }
             ;;
         *)

@@ -13,6 +13,7 @@ ruby-build
 # General
 alacritty
 asdf
+bash
 claude-code
 coreutils
 curl

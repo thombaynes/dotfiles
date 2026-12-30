@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 
@@ -14,8 +13,8 @@ fi
 
 info "Setting default applications using duti..."
 
-# Bundle IDs aren't case-sensitive, so compare the current one without case
-shopt -s nocasematch
+# Bundle IDs aren't case-sensitive
+same_id() { [[ ${1,,} == "${2,,}" ]]; }
 
 # Counts the defaults that failed. The loop reads from a process substitution, not a pipe, so it can set this
 PROBLEMS=0
@@ -28,7 +27,7 @@ while read fn; do
     fi
     while read -r ext || [ -n "$ext" ]; do
         # duti -x prints the current app's name, path and bundle ID
-        if [[ "$(duti -x "$ext" 2>/dev/null | sed -n 3p)" == "$fn" ]]; then
+        if same_id "$(duti -x "$ext" 2>/dev/null | sed -n 3p)" "$fn"; then
             continue
         elif dry_run; then
             would "open $ext with $fn"
@@ -49,7 +48,7 @@ elif [ -z "$(mdfind "kMDItemCFBundleIdentifier == '$BROWSER_ID'" | head -1)" ]; 
 else
     for scheme in http https; do
         # duti -d prints the bundle ID of the current handler
-        if [[ "$(duti -d $scheme 2>/dev/null)" == "$BROWSER_ID" ]]; then
+        if same_id "$(duti -d $scheme 2>/dev/null)" "$BROWSER_ID"; then
             continue
         elif dry_run; then
             would "open $scheme links with $BROWSER_ID"
@@ -60,8 +59,6 @@ else
         fi
     done
 fi
-
-shopt -u nocasematch
 
 if [ "$PROBLEMS" -eq 0 ]; then
     success "Successfully set all default applications."

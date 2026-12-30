@@ -10,7 +10,7 @@ Sets up `~/.claude/` for Claude Code. Run with `task claude`, after `task skills
 
 ## settings.jsonc is merged, not linked
 
-Claude Code rewrites `settings.json` itself, so `setup.sh` strips the `//` comment lines and merges the subset in with `jq`: objects key by key, arrays unioned. Comments must be on their own line. Change a managed setting in `modules/claude/settings.jsonc`, not in `~/.claude/settings.json`.
+Claude Code rewrites `settings.json` itself, so `setup.sh` strips the `//` comment lines and merges the subset in with `jq`: objects key by key, arrays unioned. It also replaces `@BASH@` with the path of the package manager's bash. Comments must be on their own line. Change a managed setting in `modules/claude/settings.jsonc`, not in `~/.claude/settings.json`.
 
 ## Minimal tooling
 

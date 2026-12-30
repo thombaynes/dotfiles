@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 
@@ -36,6 +35,19 @@ done
 # The reason for each managed setting is in a comment beside it in settings.jsonc. JSON has no comments, so whole-line
 # // comments are stripped before jq parses it.
 MANAGED_SETTINGS="$(grep -v '^[[:space:]]*//' "$SOURCE/settings.jsonc")"
+
+# Claude Code's shell is the profile's package manager's bash (see modules/packages), or macOS's until that is installed
+if [ "$PACKAGE_MANAGER" = brew ]; then
+    BASH_PATH="$(brew --prefix 2>/dev/null || echo /opt/homebrew)/bin/bash"
+else
+    BASH_PATH=/opt/local/bin/bash
+fi
+if [ ! -x "$BASH_PATH" ]; then
+    substep_error "$BASH_PATH is not installed, so Claude Code will use /bin/bash. Run task packages, then task claude."
+    BASH_PATH=/bin/bash
+fi
+MANAGED_SETTINGS="${MANAGED_SETTINGS//@BASH@/$BASH_PATH}"
+
 # Merge into a temp file and only write when that changes something. A missing settings.json merges as an empty one.
 CURRENT="$(cat "$SETTINGS" 2>/dev/null || echo '{}')"
 MERGED="$(mktemp)"

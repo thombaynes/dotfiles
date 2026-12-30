@@ -48,7 +48,7 @@ dry_run() {
 
 # Reports a change found in a dry run. scripts/status.sh counts these lines
 would() {
-    coloredEcho "Would $1" yellow "===="
+    coloredEcho "Would $1" 3 "===="
 }
 
 # Makes one change, or only reports it in a dry run: apply "install Ruby 3.4.1" rbenv install 3.4.1
@@ -95,26 +95,29 @@ symlink() {
         would "symlink $2 to $1"
         return
     fi
-    OVERWRITTEN=""
+    local overwritten="" backup="$2.bak"
     if [ -h "$2" ]; then
         # An old link: nothing to lose, just replace it
-        OVERWRITTEN="(Replaced old link)"
+        overwritten="(Replaced old link)"
         if ! rm "$2"; then
             substep_error "Failed to remove existing link at $2."
+            return 1
         fi
     elif [ -e "$2" ]; then
         # A real file or directory: move it aside rather than deleting it
-        BACKUP="$2.bak"
-        [ -e "$BACKUP" ] && BACKUP="$2.bak.$(date +%Y%m%d%H%M%S)"
-        OVERWRITTEN="(Existing moved to $BACKUP)"
-        if ! mv "$2" "$BACKUP"; then
-            substep_error "Failed to move existing file(s) at $2 to $BACKUP."
+        [ -e "$backup" ] && backup="$2.bak.$(date +%Y%m%d%H%M%S)"
+        overwritten="(Existing moved to $backup)"
+        if ! mv "$2" "$backup"; then
+            substep_error "Failed to move existing file(s) at $2 to $backup."
+            # Linking anyway would put the link inside an existing folder
+            return 1
         fi
     fi
     if ln -s "$1" "$2"; then
-        substep_success "Symlinked $2 to $1. $OVERWRITTEN"
+        substep_success "Symlinked $2 to $1. $overwritten"
     else
         substep_error "Symlinking $2 to $1 failed."
+        return 1
     fi
 }
 
@@ -151,50 +154,36 @@ clear_broken_symlinks() {
 }
 
 # Took these printing functions from https://github.com/Sajjadhosn/dotfiles
+# coloredEcho message color arrow, where color is an ANSI number: 1 red, 2 green, 3 yellow, 4 blue
 coloredEcho() {
-    local exp="$1";
-    local color="$2";
-    local arrow="$3";
-    if ! [[ $color =~ ^[0-9]$ ]] ; then
-       case $(echo $color | tr '[:upper:]' '[:lower:]') in
-        black) color=0 ;;
-        red) color=1 ;;
-        green) color=2 ;;
-        yellow) color=3 ;;
-        blue) color=4 ;;
-        magenta) color=5 ;;
-        cyan) color=6 ;;
-        white|*) color=7 ;; # white or invalid color
-       esac
-    fi
-    tput bold;
-    tput setaf "$color";
-    echo "$arrow $exp";
-    tput sgr0;
+    tput bold
+    tput setaf "$2"
+    echo "$3 $1"
+    tput sgr0
 }
 
 info() {
-    coloredEcho "$1" blue "========>"
+    coloredEcho "$1" 4 "========>"
 }
 
 success() {
     # Every setup.sh ends with a "Finished" message, which isn't true in a dry run
     dry_run && return
-    coloredEcho "$1" green "========>"
+    coloredEcho "$1" 2 "========>"
 }
 
 error() {
-    coloredEcho "$1" red "========>"
+    coloredEcho "$1" 1 "========>"
 }
 
 substep_info() {
-    coloredEcho "$1" blue "===="
+    coloredEcho "$1" 4 "===="
 }
 
 substep_success() {
-    coloredEcho "$1" green "===="
+    coloredEcho "$1" 2 "===="
 }
 
 substep_error() {
-    coloredEcho "$1" red "===="
+    coloredEcho "$1" 1 "===="
 }

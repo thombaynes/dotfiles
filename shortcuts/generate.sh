@@ -64,33 +64,32 @@ render() {
     ' "$1"
 }
 
+# Lists the bindings on stdin (one per line) that src/<tool>.txt doesn't have. Returns 1 if there are any
+report() {
+    local key result=0
+    while IFS= read -r key; do
+        [ -n "$key" ] || continue
+        grep -qF -- "$key" "$SRC/$1.txt" || { echo "$1: $key"; result=1; }
+    done
+    return "$result"
+}
+
 check() {
-    missing=0
-    # $1 tool, $2 file of bindings found in the config (one per line)
-    report() {
-        while IFS= read -r key; do
-            [ -n "$key" ] || continue
-            grep -qF -- "$key" "$SRC/$1.txt" || { echo "$1: $key"; missing=1; }
-        done < "$2"
-    }
-    tmp=$(mktemp)
+    local missing=0
 
     # tmux: bind / bind-key lines; the key is the first non-flag argument after any -T <table>
     grep -E '^[[:space:]]*bind(-key)?[[:space:]]' "$ROOT/modules/tmux/.tmux.conf" | awk '
         { for (i = 2; i <= NF; i++) {
             if ($i == "-T") { i++; continue }
             if ($i ~ /^-./) continue
-            k = $i; gsub(/^[\x27"]|[\x27"]$/, "", k); if (k == "\\\\") k = "\\"; print k; break } }' | sort -u > "$tmp"
-    report tmux "$tmp"
+            k = $i; gsub(/^[\x27"]|[\x27"]$/, "", k); if (k == "\\\\") k = "\\"; print k; break } }' | sort -u | report tmux || missing=1
 
     # neovim: map() helpers (plugins and config/keymaps.lua), and lazy.nvim `keys` specs
     {
         grep -hE 'map\("[^"]+"|keys = \{ \{ "[^"]+"' "$ROOT"/modules/nvim/lua/plugins/*.lua | sed -E 's/.*(map\(|\{ \{ )"([^"]+)".*/\2/'
         grep -hE 'map\("[a-z]+", "[^"]+"' "$ROOT"/modules/nvim/lua/config/keymaps.lua | sed -E 's/.*map\("[a-z]+", "([^"]+)".*/\1/'
-    } | sed -E 's/<[Ll]eader>/<leader>/; s/<[MmDd]-(.)>/Alt-\1/' | sort -u > "$tmp"
-    report neovim "$tmp"
+    } | sed -E 's/<[Ll]eader>/<leader>/; s/<[MmDd]-(.)>/Alt-\1/' | sort -u | report neovim || missing=1
 
-    rm -f "$tmp"
     if [ "$missing" = 0 ]; then echo "Every binding found in the configs is documented."; fi
 }
 

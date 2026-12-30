@@ -3,8 +3,7 @@
 # macOS preferences. Most are in defaults.yaml; the ones `defaults write` can't set on its own are below.
 # Only writes what differs, so a rerun that changes nothing needs no restart.
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 
@@ -100,8 +99,11 @@ fi
 # The Dock reopens by itself with the new settings
 [ -n "$DOCK_CHANGED" ] && ! dry_run && killall Dock
 
+# Where this Mac is now, from its public IP address. Offline, or if the answer isn't a timezone, use the default.
 # See `sudo systemsetup -listtimezones` for other values. macOS 12 prints a harmless Error:-99 for both systemsetup commands
-TIMEZONE="America/Vancouver"
+DEFAULT_TIMEZONE="America/Vancouver"
+TIMEZONE="$(curl -fsS --max-time 2 https://ipinfo.io/timezone 2>/dev/null)"
+[[ -n $TIMEZONE && -f /usr/share/zoneinfo/$TIMEZONE ]] || TIMEZONE="$DEFAULT_TIMEZONE"
 set_timezone() { sudo systemsetup -settimezone "$TIMEZONE" > /dev/null 2>&1; }
 [[ "$(readlink /etc/localtime)" == */"$TIMEZONE" ]] || apply "set the timezone to $TIMEZONE" set_timezone
 

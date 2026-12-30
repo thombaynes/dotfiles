@@ -4,8 +4,7 @@
 # Links each manager's global version file from the profile's folder into ~, then installs those versions.
 # The rbenv, nodenv and asdf binaries come from the profile's package manager (modules/packages).
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 
@@ -61,14 +60,14 @@ setup_asdf() {
 
     check_manager asdf "the versions in .tool-versions" || return 1
 
-    local installed_plugins tool version result=0
+    local installed_plugins tool version plugin result=0
+    local -A pinned=()
     installed_plugins="$(asdf plugin list 2>/dev/null || true)"
 
-    while read -r tool version; do
-        [ -n "$tool" ] || continue
-        case "$tool" in
-            \#*) continue ;;
-        esac
+    # Read on fd 3, so asdf can't swallow lines from stdin. A tool missed here would have its plugin removed below
+    while read -r tool version <&3 || [ -n "$tool" ]; do
+        [[ -z $tool || $tool == \#* ]] && continue
+        pinned[$tool]=1
 
         if ! grep -qx "$tool" <<< "$installed_plugins"; then
             apply "add asdf plugin $tool" asdf plugin add "$tool" || { result=1; continue; }
@@ -81,17 +80,14 @@ setup_asdf() {
         else
             apply "install $tool $version with asdf" asdf install "$tool" "$version" || result=1
         fi
-    done < "$tools_file"
+    done 3< "$tools_file"
 
     # A plugin the profile no longer pins only leaves shims behind that fail with "No version is set",
     # so remove it. `asdf plugin remove` also deletes every version installed with it.
-    local pinned_tools plugin
-    pinned_tools="$(awk '$1 !~ /^#/ && NF { print $1 }' "$tools_file")"
-    while read -r plugin; do
-        [ -n "$plugin" ] || continue
-        grep -qxF "$plugin" <<< "$pinned_tools" && continue
+    for plugin in $installed_plugins; do
+        [ -n "${pinned[$plugin]}" ] && continue
         apply "remove asdf plugin $plugin and its installed versions (not in .tool-versions)" asdf plugin remove "$plugin" || result=1
-    done <<< "$installed_plugins"
+    done
 
     # `asdf install` shims new binaries; make sure ~/.local/bin is not left with links asdf replaced
     clear_broken_symlinks "$HOME/.local/bin"

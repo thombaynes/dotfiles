@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 
@@ -17,7 +16,7 @@ info "Setting up Visual Studio Code..."
 substep_info "Creating Visual Studio Code folders..."
 make_dir "$DESTINATION"
 
-find * -not -name "$(basename ${0})" -type f | while read fn; do
+for fn in *.json; do
     symlink "$SOURCE/$fn" "$DESTINATION/$fn"
 done
 

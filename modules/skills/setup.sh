@@ -3,8 +3,7 @@
 # Clone the shared agent skills into ~/skillz, and link the ones this repo uses into .opencode/skills. Both OpenCode and
 # Claude Code use them (.claude/skills links to .opencode/skills).
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 

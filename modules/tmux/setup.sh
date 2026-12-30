@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 
@@ -12,8 +11,7 @@ DESTINATION="$HOME"
 
 info "Setting up Tmux..."
 
-find . -name ".tmux*" | while read fn; do
-    fn=$(basename $fn)
+for fn in .tmux*; do
     symlink "$SOURCE/$fn" "$DESTINATION/$fn"
 done
 

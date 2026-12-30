@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 
@@ -13,7 +12,8 @@ DESTINATION="$HOME/.local/bin"
 info "Linking scripts into $DESTINATION..."
 
 make_dir "$DESTINATION"
-find * -not -name "$(basename ${0})" -not -name CONTEXT.md -type f -depth 0 | while read fn; do
+for fn in *; do
+    [[ $fn == setup.sh || $fn == CONTEXT.md || ! -f $fn ]] && continue
     symlink "$SOURCE/$fn" "$DESTINATION/$fn"
 done
 

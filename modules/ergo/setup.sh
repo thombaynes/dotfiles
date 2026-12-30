@@ -3,8 +3,7 @@
 # Build the Ergo Go CLI from the home repo and link it into ~/.local/bin.
 # Source: $HOME_REPO/bedrock/cli (profile HOME_REPO). The Go runtime comes from asdf, set up by the runtimes module.
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 

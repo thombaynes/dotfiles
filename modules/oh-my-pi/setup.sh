@@ -3,8 +3,7 @@
 # Oh My Pi (omp), a terminal coding agent forked from pi. omp is installed by the packages module, from the
 # can1357/tap tap in the Brewfile, for the personal profile only. Its user config lives in ~/.omp/agent.
 
-DIR=$(dirname "$0")
-cd "$DIR"
+cd "$(dirname "$0")" || exit 1
 
 . ../../scripts/functions.sh
 
