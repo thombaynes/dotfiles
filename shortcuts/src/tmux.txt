@@ -41,6 +41,7 @@ q | Leave copy mode
 
 ## Misc
 Prefix r | Reload tmux config
+Prefix u | Pick a link from this pane and open it
 Prefix e | Toggle agent sidebar in this window
 Prefix E | Toggle agent sidebar everywhere
 Prefix I | TPM: install plugins
