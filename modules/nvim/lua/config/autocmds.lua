@@ -53,12 +53,39 @@ autocmd("BufWritePre", {
   end,
 })
 
--- TEMPORARY: nvim 0.13.0 has been segfaulting while showing a long Lua message (stack ends in nvim_echo, wait_return).
--- Log every Lua nvim_echo (vim.notify goes through it too) with its caller, so after a crash the tail of the log
--- names the plugin. The log is ~/.local/state/nvim/logs/echo.log. Remove once the culprit is known.
+-- Hold Lua messages (nvim_echo, and vim.notify, which uses it) while nvim is suspended with Ctrl-Z, and show them on
+-- resume. The editor process keeps running then, and nvim 0.13.0 segfaults on resume if a message too long for the
+-- command line arrived with no UI attached. Remove once that is fixed in nvim.
+-- Every message is also logged with its caller to ~/.local/state/nvim/logs/echo.log.
 do
   local path = vim.fn.stdpath("log") .. "/echo.log"
   local echo = vim.api.nvim_echo
+  local suspended, held = false, {}
+
+  autocmd("UILeave", {
+    group = group,
+    desc = "Start holding messages when the last UI detaches",
+    callback = function()
+      -- The leaving UI may still be listed, so look again once it has gone
+      suspended = true
+      vim.schedule(function() suspended = #vim.api.nvim_list_uis() == 0 end)
+    end,
+  })
+  autocmd("UIEnter", {
+    group = group,
+    desc = "Show the messages held while suspended",
+    callback = function()
+      suspended = false
+      local messages = held
+      held = {}
+      vim.schedule(function()
+        for _, message in ipairs(messages) do
+          echo(unpack(message, 1, 3))
+        end
+      end)
+    end,
+  })
+
   vim.api.nvim_echo = function(chunks, history, opts)
     pcall(function()
       local text = {}
@@ -79,6 +106,10 @@ do
         f:close()
       end
     end)
+    if suspended then
+      held[#held + 1] = { chunks, history, opts }
+      return -1
+    end
     return echo(chunks, history, opts)
   end
 end

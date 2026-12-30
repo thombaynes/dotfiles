@@ -33,7 +33,7 @@ nvim/
     │   ├── options.lua    Sets mapleader first, then vim options.
     │   ├── clipboard.lua  Shares the system clipboard through a debounced pbcopy provider. See "Keep it VERY FAST" above.
     │   ├── keymaps.lua    Global key mappings, each with a desc for which-key.
-    │   ├── autocmds.lua   Autocommands: resize splits, spell check commits, restore cursor, trim trailing whitespace, highlight yanks, reload files changed outside nvim.
+    │   ├── autocmds.lua   Autocommands: resize splits, spell check commits, restore cursor, trim trailing whitespace, highlight yanks, reload files changed outside nvim. Also logs Lua messages and holds them while nvim is suspended (works around an nvim crash on resume).
     │   ├── databases.lua  Finds the databases of the current git repo for dadbod: Rails `config/database.yml` (run through a small Ruby script with Rails stubbed, falling back to macOS's Ruby), `.env*` files (NestJS and other Node; parent folders' files are merged in, as in Nx), and the local Postgres server. A spec file prefers the test database. Development and test only: never add production. All async. Also adds Homebrew's or MacPorts' versioned `psql` to nvim's PATH.
     │   ├── helm.lua       Detects Helm filetypes (see LSP + treesitter below) and renders a Helm chart with `helm template` into a scratch split. Finds the chart by walking up to `Chart.yaml`. In a layered tree (`charts/`, `images/images.yaml`, `values/<env>/<region>/{region,<chart>}.yaml`, as in platform-foundations) it passes images + region + chart values, inferring env/region from a values buffer or prompting from a chart file; otherwise passes a `values-*.yaml` from beside the chart (prompts if several). Needs `helm`.
     │   ├── mermaid.lua    Renders a mermaid block (or a whole `.mmd` file) to a PNG with `mmdc` and opens it in Preview. Needs mermaid-cli and its headless Chrome (run `task nvim` after a mermaid-cli upgrade).
@@ -78,7 +78,7 @@ Language servers come from `lua/plugins/lsp.lua`, installed by mason (`ensure_in
 
 ### Treesitter parsers
 
-Parsers are installed by `lua/plugins/treesitter.lua`. A FileType autocmd there starts treesitter highlighting, indent and folds for the filetypes below (nvim starts it for markdown itself). Files open unfolded, except Ruby and JS/TS spec files, which open as an outline: everything folded, with each `describe`/`context` opened one level so its `it` lines show. If a file has no colour, run `:TSInstall! <lang>`.
+Parsers are installed by `lua/plugins/treesitter.lua`. A FileType autocmd there starts treesitter highlighting, indent and folds for the filetypes below (nvim starts it for markdown itself). Files open unfolded, except Ruby and JS/TS spec files, which open as an outline: everything folded, with each `describe`/`context` opened one level so its `it` lines show. Folds are set on first open only, not when a file reloads from disk. If a file has no colour, run `:TSInstall! <lang>`.
 
 | Language / template | Specifics |
 | --- | --- |

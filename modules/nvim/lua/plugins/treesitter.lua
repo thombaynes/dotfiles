@@ -4,7 +4,7 @@
 -- - Everything folded: `it` bodies, and setup (beforeEach/beforeAll/let/helpers) inside a describe.
 -- - Each describe/context opened one level, so its direct children show as one folded line each (the `it` text).
 -- - Nested describes are opened too, at any depth.
--- - zR / zo still work as normal afterwards.
+-- - zR / zo still work as normal afterwards, and a reload from disk leaves the folds alone. zS brings the outline back.
 --
 -- By hand this is `zM`, then `zo` on each describe line. That's what this does: foldlevel 0 closes everything, then
 -- each describe line gets foldopen until its own fold is open (which also opens any closed folds around it).
@@ -82,6 +82,12 @@ return {
           vim.notify(("treesitter: no highlights query for %s (try :TSInstall! %s)"):format(lang, lang), vim.log.levels.WARN)
         end
         vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        -- FileType also fires when a file reloads after changing on disk. Only set folds up on first open: a reload would
+        -- reset them, and the syntax tree is still the old one then, so the outline query can fail and break the reload.
+        if vim.b[args.buf].folds_set_up then
+          return
+        end
+        vim.b[args.buf].folds_set_up = true
         -- Fold by syntax (describe/it blocks, functions, objects). Files open unfolded; spec files open as an outline
         -- (see fold_spec_outline). zM closes all, zR opens all. foldtext "" keeps the folded line's own highlighting.
         vim.wo[0][0].foldmethod = "expr"
@@ -90,6 +96,7 @@ return {
         vim.wo[0][0].foldlevel = 99
         if is_spec(args.buf) then
           fold_spec_outline(args.buf, lang)
+          vim.keymap.set("n", "zS", function() fold_spec_outline(args.buf, lang) end, { buffer = args.buf, desc = "Fold to spec outline" })
         end
       end,
     })

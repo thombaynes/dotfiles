@@ -1,6 +1,45 @@
+-- Wrap the deleted lines of the inline diffs (<leader>hD, <leader>hu) as the added ones wrap. They are virtual lines, which
+-- gitsigns always cuts off at the window edge, with no option for it. This wraps an internal gitsigns function, so an
+-- update could undo it: the lines would then be cut off again.
+local function wrap_deleted_lines()
+  local ok, preview = pcall(require, "gitsigns.deleted_preview")
+  local place = ok and preview.place_inline_preview_lines
+  if not place then
+    return
+  end
+  preview.place_inline_preview_lines = function(bufnr, ns, ...)
+    local id = place(bufnr, ns, ...)
+    local mark = vim.api.nvim_buf_get_extmark_by_id(bufnr, ns, id, { details = true })
+    local details = mark[3]
+    if not details or not details.virt_lines then
+      return id
+    end
+    for _, line in ipairs(details.virt_lines) do
+      -- Gitsigns pads lines with spaces to colour the whole row, which would wrap into blank rows. An empty last chunk
+      -- colours to the edge instead.
+      local last = line[#line]
+      if last then
+        last[1] = last[1]:gsub("%s+$", "")
+        line[#line + 1] = { "", last[2] }
+      end
+    end
+    return vim.api.nvim_buf_set_extmark(bufnr, ns, mark[1], mark[2], {
+      id = id,
+      virt_lines = details.virt_lines,
+      virt_lines_above = details.virt_lines_above,
+      virt_lines_leftcol = details.virt_lines_leftcol,
+      virt_lines_overflow = "auto", -- follow 'wrap'
+    })
+  end
+end
+
 return {
   "lewis6991/gitsigns.nvim",
   event = { "BufReadPre", "BufNewFile" },
+  config = function(_, opts)
+    require("gitsigns").setup(opts)
+    wrap_deleted_lines()
+  end,
   opts = {
     -- Show the git state of each line in the sign column: added, changed, removed.
     signcolumn = true,

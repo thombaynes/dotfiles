@@ -37,12 +37,12 @@ Leader is `Space`. Plugins: lazy.nvim, fugitive, gitsigns, fzf, neo-tree, which-
 
 ## Folding (treesitter file types; files open unfolded, specs open as an outline of `it` lines)
 
-| Key         | Action                                 | Key         | Action                          |
-| ----------- | -------------------------------------- | ----------- | ------------------------------- |
-| `za`        | Toggle fold under cursor               | `zc` / `zo` | Close / open fold under cursor  |
-| `zC` / `zO` | Close / open fold and its nested folds | `zM` / `zR` | Close / open all folds          |
-| `zm` / `zr` | Close / open one more level            | `zj` / `zk` | Next fold start / prev fold end |
-| `[z` / `]z` | Start / end of current fold            |             |                                 |
+| Key         | Action                                 | Key         | Action                         |
+| ----------- | -------------------------------------- | ----------- | ------------------------------ |
+| `za`        | Toggle fold under cursor               | `zc` / `zo` | Close / open fold under cursor |
+| `zC` / `zO` | Close / open fold and its nested folds | `zM` / `zR` | Close / open all folds         |
+| `zS`        | Back to the outline (spec files)       | `zm` / `zr` | Close / open one more level    |
+| `zj` / `zk` | Next fold start / prev fold end        | `[z` / `]z` | Start / end of current fold    |
 
 ## LSP
 
