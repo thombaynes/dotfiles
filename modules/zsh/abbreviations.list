@@ -130,4 +130,7 @@ tfsl    tofu state list
 tfsm    tofu state mv
 t       task
 ts      task status
+tsdoff  tailscale set --accept-dns=false # Stop using the tailnet's DNS (the Pi-hole) on this machine
+tsdon   tailscale set --accept-dns=true
+tss     tailscale status # Devices on the tailnet
 wtc     worktree-cleanup

@@ -16,8 +16,8 @@ The login shell. `.zprofile` and `.zshrc` are symlinked into `~` and `starship.t
 
 ## Adding things
 
-- **Abbreviation**: add a `name expansion` line to `abbreviations.list` (see the comments at its top), then open a new shell and run `shortcuts/generate.sh`.
-- **Command**: a bash script in `modules/bin/` (run `task bin` to link it), so it works in every shell. Add it to the Scripts section of `shortcuts/src/zsh.txt` and run `shortcuts/generate.sh`.
+- **Abbreviation** (try this first): add a `name expansion` line to `abbreviations.list` (see the comments at its top), then open a new shell and run `shortcuts/generate.sh`.
+- **Command**, only when an abbreviation can't do it (see Principles in the root `AGENTS.md`): a bash script in `modules/bin/` (run `task bin` to link it), so it works in every shell. Add it to the Scripts section of `shortcuts/src/zsh.txt` and run `shortcuts/generate.sh`.
 - **Environment variable or `PATH` entry**: `.zprofile`. It runs for login shells, which is every terminal tab and tmux pane on macOS. It is not `.zshenv` because macOS's `/etc/zprofile` reorders `PATH` after `.zshenv`.
 
 ## Folder structure
