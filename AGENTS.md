@@ -8,8 +8,9 @@ Make changes only if requested. Agents DO NOT commit - only humans do. When crea
 
 - **Principle of speed.** Nothing may make the user wait or drop keystrokes. See "Keep it VERY FAST" in `modules/nvim/CONTEXT.md`.
 - **Principle of viewer clarity.** Someone watching should be able to follow what is happening, even at full speed. When an action changes what is on screen (switching, zooming, opening), show what it changed to, and let that cue linger after the action is done.
+- **Principle of least code.** Prefer an abbreviation to a new command or function. Don't wrap another CLI's API in one of our own: use its commands directly, and abbreviate the long ones. Write a script only for logic an abbreviation can't hold.
 
-Speed wins when they conflict: cues appear alongside the action and never delay it or capture input.
+Speed wins over clarity when they conflict: cues appear alongside the action and never delay it or capture input.
 
 ## Folder Structure
 
